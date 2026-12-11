@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cast Hall, a museum of plaster casts</title>
+<meta name="description" content="Plaster casts of sculpture from thirty centuries, free to visit, with drawing evenings every Thursday.">
+<meta name="theme-color" content="#5a1d1b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%235a1d1b%22/%3E%3Crect x=%226%22 y=%226%22 width=%2220%22 height=%2220%22 fill=%22%23efebe4%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Design Atlas template: bas-relief x a museum of plaster casts. The walls are gallery red, the casts are plaster. */
+:root{
+  --wall:#5a1d1b; --wall-deep:#431412; --wall-light:#6e2a26;
+  --plaster:#efebe4; --plaster-shade:#d8d1c6; --plaster-ink:#2a2421;
+  --slate:#3b4146; --charcoal-paper:#d9d6d0; --label:#fbfaf7;
+  --open:#2f6b4f; --closed:#7a3a2e; --focus:#f1c27d;
+  color-scheme:light dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+body{background:var(--wall);color:var(--plaster);font:400 1.0625rem/1.6 "Libre Franklin",system-ui,sans-serif}
+::selection{background:var(--plaster);color:var(--wall)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.light :focus-visible{outline-color:var(--wall)}
+a{color:inherit;text-underline-offset:.22em}
+.skip{position:absolute;left:-999px;top:8px;background:var(--label);color:var(--plaster-ink);padding:8px 12px;z-index:9}
+.skip:focus{left:8px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:Marcellus,"Trajan Pro",serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+p{margin:0;text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0 18px;gap:24px}
+.mark{font:400 1.2rem/1 Marcellus,serif;letter-spacing:.06em;text-decoration:none}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:500;font-size:.95rem}
+nav a:hover{text-decoration:underline}
+
+/* the frieze */
+.frieze{position:relative;aspect-ratio:3.3;width:100%;background:var(--plaster-shade);box-shadow:0 30px 60px -30px rgba(0,0,0,.6),0 2px 0 rgba(0,0,0,.25)}
+.frieze canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.frieze .still{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(2rem,8vw,6.4rem)/1 Marcellus,serif;letter-spacing:.08em;color:#cfc7bb;text-shadow:-2px -2px 0 #fff,3px 3px 5px rgba(0,0,0,.35)}
+.torch-hint{position:absolute;left:16px;bottom:12px;font-size:.82rem;color:#4b423d;background:rgba(239,235,228,.85);padding:4px 10px}
+
+.under{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;padding:36px 0 96px;align-items:start}
+.under h1{font-size:clamp(2.1rem,3.5vw,3.1rem)}
+.lede{margin-top:18px;font-size:1.2rem;max-width:40ch;color:#ead9d3}
+.actions{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;font:600 1rem/1 "Libre Franklin",sans-serif;text-decoration:none;border:2px solid var(--plaster);transition:background-color .15s ease-out,color .15s ease-out,transform .12s ease-out;cursor:pointer}
+.btn-primary{background:var(--plaster);color:var(--wall)}
+.btn-primary:hover{background:#fff}
+.btn:active{transform:scale(.97)}
+.btn-quiet{background:transparent;color:var(--plaster)}
+.btn-quiet:hover{background:rgba(239,235,228,.12)}
+
+/* a museum label that tells the time */
+.label{background:var(--label);color:var(--plaster-ink);padding:24px 26px 22px;box-shadow:0 12px 30px -16px rgba(0,0,0,.7)}
+.label .state{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.05rem}
+.label .state i{width:12px;height:12px;border-radius:50%;background:var(--open);display:inline-block}
+.label.is-closed .state i{background:var(--closed);border-radius:2px}
+.label .when{font:400 1.7rem/1.2 Marcellus,serif;margin-top:6px}
+.ruler{margin-top:18px;position:relative;height:40px}
+.ruler .bar{position:absolute;left:0;right:0;top:8px;height:8px;background:#e5e0d8}
+.ruler .open{position:absolute;top:8px;height:8px;background:var(--plaster-ink)}
+.ruler .now{position:absolute;top:0;width:2px;height:24px;background:var(--closed)}
+.ruler .ticks{position:absolute;left:0;right:0;top:22px;display:flex;justify-content:space-between;font-size:.78rem;color:#5d544e}
+.label .meta{margin-top:14px;font-size:.9rem;color:#5d544e}
+.label .acc{margin-top:14px;font-size:.78rem;color:#6d645d;letter-spacing:.02em}
+
+/* light sections */
+.light{background:var(--plaster);color:var(--plaster-ink)}
+.on{padding:104px 0}
+.on-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.on h2,.draw h2,.visit h2{font-size:clamp(2rem,3.4vw,3rem)}
+.on-head p{max-width:44ch;color:#5d544e}
+.shows{margin-top:56px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start}
+.show{display:grid;gap:18px}
+.show .plinth{aspect-ratio:4/3;background:linear-gradient(#e6e0d6,#d6cec2);display:grid;place-items:center;position:relative;overflow:hidden}
+.show:nth-child(2) .plinth{aspect-ratio:1}
+.show .plinth canvas{width:100%;height:100%;display:block}
+.slot{position:absolute;inset:auto 12px 12px auto;font-size:.78rem;color:#5d544e;background:rgba(251,250,247,.9);padding:4px 8px}
+.show h3{font-size:1.6rem}
+.show .dates{font-weight:600;font-size:.95rem}
+.show p{color:#4d4540;max-width:52ch}
+.objlabel{border-left:3px solid var(--plaster-ink);padding-left:14px;font-size:.9rem;color:#4d4540}
+
+.draw{background:var(--charcoal-paper);color:var(--plaster-ink);padding:104px 0}
+.draw-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.draw p{margin-top:16px;max-width:46ch;color:#433b36}
+.draw ul{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.draw li{display:grid;grid-template-columns:9ch 1fr;gap:12px}
+.draw li b{font-weight:600}
+.sheet{background:#f2efe9;aspect-ratio:3/4;box-shadow:0 1px 0 rgba(0,0,0,.08),0 24px 40px -28px rgba(0,0,0,.6);transform:rotate(-1.2deg);position:relative}
+.sheet svg{width:100%;height:100%;display:block}
+.draw .btn-primary{background:var(--plaster-ink);color:var(--label);border-color:var(--plaster-ink);margin-top:28px}
+.draw .btn-primary:hover{background:#000}
+
+.visit{padding:104px 0 72px}
+.visit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:40px}
+.visit h3{font:600 1rem/1.4 "Libre Franklin",sans-serif;margin-bottom:10px}
+.visit p,.visit td{color:#ead9d3}
+.visit table{border-collapse:collapse;width:100%}
+.visit td{padding:3px 0}
+.visit td+td{text-align:right}
+.visit tr.today td{color:#fff;font-weight:600}
+footer{padding:28px 0 48px;font-size:.88rem;color:#d7bfb8;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (hover:hover) and (pointer:fine){.torch-hint{display:block}}
+@media not ((hover:hover) and (pointer:fine)){.torch-hint{display:none}}
+@media (max-width:900px){
+  .under,.shows,.draw-grid{grid-template-columns:minmax(0,1fr)}
+  .under{gap:32px}
+  .visit-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .frieze{aspect-ratio:1.5}
+  .sheet{max-width:380px}
+}
+@media (max-width:560px){
+  nav{display:none}
+  .btn{width:100%}
+  .on,.draw,.visit{padding:72px 0}
+  .frieze{aspect-ratio:1.1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-color-scheme:dark){.light{background:#e7e2da}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header>
+    <a class="mark" href="#">THE CAST HALL</a>
+    <nav aria-label="Main"><ul><li><a href="#on">What is on</a></li><li><a href="#draw">Drawing evenings</a></li><li><a href="#visit">Visit</a></li></ul></nav>
+  </header>
+</div>
+
+<main id="main">
+<div class="wrap">
+  <div class="frieze" id="frieze">
+    <div class="still" aria-hidden="true">THE CAST HALL</div>
+    <canvas id="relief" aria-hidden="true"></canvas>
+    <p class="torch-hint">Move over the panel to hold a lamp to it</p>
+  </div>
+  <section class="under" aria-labelledby="h1">
+    <div>
+      <h1 id="h1">A museum of plaster casts in Kelmore, free to visit</h1>
+      <p class="lede">Eight hundred casts of sculpture from thirty centuries, in one long hall lit from the side.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#visit">Plan your visit</a>
+        <a class="btn btn-quiet" href="#draw">Book a drawing evening</a>
+      </div>
+    </div>
+    <aside class="label" id="label" aria-labelledby="state">
+      <p class="state" id="state"><i aria-hidden="true"></i><span>Open now</span></p>
+      <p class="when num" id="when">Today, 10:00 to 17:00</p>
+      <div class="ruler" aria-hidden="true"><div class="bar"></div><div class="open" id="r-open"></div><div class="now" id="r-now"></div><div class="ticks num"><span>08</span><span>12</span><span>16</span><span>20</span><span>22</span></div></div>
+      <p class="meta">The light on the panel above follows the day: low from the east when the doors open, low from the west when they close.</p>
+      <p class="acc num" data-fill>Entry free. Donations kept at the door.</p>
+    </aside>
+  </section>
+</div>
+
+<section class="light on" id="on" aria-labelledby="h-on">
+  <div class="wrap">
+    <div class="on-head">
+      <h2 id="h-on">What is on in the hall</h2>
+      <p>Two displays this season, both in the long gallery. These are example listings to replace with your own.</p>
+    </div>
+    <div class="shows">
+      <article class="show">
+        <div class="plinth"><canvas data-relief="shell" aria-hidden="true"></canvas><span class="slot">Photograph of the display goes here</span></div>
+        <p class="dates num" data-fill>14 March to 30 August</p>
+        <h3>Hands, cast from life</h3>
+        <p>Sixty casts of hands, from a sculptor's studio moulds to a surgeon's teaching set, hung at the height you would shake them.</p>
+        <p class="objlabel num">Plaster, 1860 to 1931. Gallery 2, east wall. Accession numbers C.104 to C.163.</p>
+      </article>
+      <article class="show">
+        <div class="plinth"><canvas data-relief="rosette" aria-hidden="true"></canvas><span class="slot">Photograph goes here</span></div>
+        <p class="dates num" data-fill>Every day</p>
+        <h3>How a piece mould works</h3>
+        <p>A cast taken apart along its seams, so you can see the forty pieces it came out of.</p>
+        <p class="objlabel num">Plaster and shellac. Gallery 1, centre.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="draw" id="draw" aria-labelledby="h-draw">
+  <div class="wrap draw-grid">
+    <div>
+      <h2 id="h-draw">Drawing evenings, every Thursday</h2>
+      <p>The hall stays open until nine. Easels, boards and charcoal are set out among the casts; bring paper or buy a sheet at the door.</p>
+      <ul class="num" data-fill>
+        <li><b>18:00</b><span>Doors open, easels out</span></li>
+        <li><b>18:30</b><span>Ten minutes on raking light, for anyone new</span></li>
+        <li><b>20:45</b><span>Last call, boards back</span></li>
+      </ul>
+      <a class="btn btn-primary" href="#visit">Reserve an easel</a>
+    </div>
+    <div class="sheet" aria-hidden="true">
+      <svg viewBox="0 0 300 400" id="sketch"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="visit wrap" id="visit" aria-labelledby="h-visit">
+  <h2 id="h-visit">Visit</h2>
+  <div class="visit-grid">
+    <div><h3>Opening hours</h3><table class="num" id="hours"><tbody></tbody></table></div>
+    <div><h3>Finding the hall</h3><p data-fill>Kelmore, Museum Street. Address to add.<br>Ten minutes on foot from the station.</p></div>
+    <div><h3>Access</h3><p>One level, step free from the side door. Folding stools at the entrance; take one into the hall.</p></div>
+  </div>
+</section>
+</main>
+<div class="wrap"><footer><span>The Cast Hall, Kelmore</span><span>A Design Atlas template. Marked facts are examples.</span></footer></div>
+
+<script>
+/* Opening hours in the museum's own time zone. Replace with your own. */
+const TZ = 'Europe/Berlin';
+const HOURS = { 0:[10,17], 1:null, 2:[10,17], 3:[10,17], 4:[10,21], 5:[10,17], 6:[10,17] };   // Sunday = 0
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function museumNow(){
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+  const get = t => parts.find(p => p.type === t).value;
+  const wd = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(get('weekday'));
+  return { day: wd, h: +get('hour') + +get('minute')/60 };
+}
+const pad = h => String(Math.floor(h)).padStart(2,'0') + ':' + String(Math.round((h%1)*60)).padStart(2,'0');
+function status(){
+  const n = museumNow(), hrs = HOURS[n.day];
+  const open = !!hrs && n.h >= hrs[0] && n.h < hrs[1];
+  let next = '';
+  if (!open){ for (let i = 0; i < 8; i++){ const d = (n.day + i) % 7, h = HOURS[d]; if (h && (i > 0 || n.h < h[0])){ next = (i === 0 ? 'today' : i === 1 ? 'tomorrow' : DAYS[d]) + ' at ' + pad(h[0]); break; } } }
+  return { n, hrs, open, next, p: open ? (n.h - hrs[0]) / (hrs[1] - hrs[0]) : null };
+}
+function paintLabel(){
+  const s = status(), el = document.getElementById('label');
+  el.classList.toggle('is-closed', !s.open);
+  document.querySelector('#state span').textContent = s.open ? 'Open now' : 'Closed now';
+  document.getElementById('when').textContent = s.open ? 'Today until ' + pad(s.hrs[1]) : 'Opens ' + s.next;
+  const lo = 8, hi = 22, pct = h => ((h - lo) / (hi - lo) * 100) + '%';
+  const ro = document.getElementById('r-open');
+  if (s.hrs){ ro.style.left = pct(s.hrs[0]); ro.style.width = ((s.hrs[1]-s.hrs[0])/(hi-lo)*100) + '%'; ro.hidden = false; } else ro.hidden = true;
+  document.getElementById('r-now').style.left = pct(Math.min(Math.max(s.n.h, lo), hi));
+  const tb = document.querySelector('#hours tbody');
+  tb.innerHTML = [1,2,3,4,5,6,0].map(d => `<tr class="${d === s.n.day ? 'today' : ''}"><td>${DAYS[d]}</td><td>${HOURS[d] ? pad(HOURS[d][0]) + ' to ' + pad(HOURS[d][1]) : 'Closed'}</td></tr>`).join('');
+  return s;
+}
+
+/* The signature: a plaster frieze carved as a height map and lit by raking light.
+   The light is the day: its angle follows the opening hours. A pointer can hold a lamp to it. */
+const Relief = (() => {
+  const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision highp float;varying vec2 v;uniform sampler2D h;uniform vec2 px;uniform vec3 L;uniform vec3 lc;uniform float amb;uniform float depth;
+    float H(vec2 u){return texture2D(h,u).r;}
+    float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    void main(){
+      vec2 u=vec2(v.x,1.-v.y);
+      float c=H(u);
+      float dx=H(u+vec2(px.x,0.))-H(u-vec2(px.x,0.));
+      float dy=H(u+vec2(0.,px.y))-H(u-vec2(0.,px.y));
+      vec3 n=normalize(vec3(-dx*depth,dy*depth,1.));
+      vec3 l=normalize(L);
+      float d=max(dot(n,l),0.);
+      // march toward the light for cast shadows
+      float sh=1.; vec2 dir=normalize(vec2(l.x,-l.y))*px*1.5; float rise=l.z/max(length(l.xy),.05)*1.5/depth*1.;
+      for(int i=1;i<28;i++){ float fi=float(i); float hs=H(u+dir*fi); float ray=c+rise*fi*.03; if(hs>ray+.004){ sh-=.075; } }
+      sh=clamp(sh,0.,1.);
+      float grain=(hash(floor(u/px))-.5)*.05;
+      vec3 plaster=vec3(.937,.922,.894)*(1.+grain)*(.92+.08*c);
+      vec3 col=plaster*min(vec3(1.06),amb+(1.-amb)*d*sh*lc*1.45);
+      gl_FragColor=vec4(col,1.);
+    }`;
+  function make(canvas, buildHeight){
+    const gl = canvas.getContext('webgl', { preserveDrawingBuffer: false });
+    if (!gl) return null;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    const U = n => gl.getUniformLocation(pr, n);
+    const st = { gl, canvas, w: 0, h: 0 };
+    st.resize = () => {
+      const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(canvas.clientWidth * d), hh = Math.round(canvas.clientHeight * d);
+      if (w === st.w && hh === st.h) return; st.w = canvas.width = w; st.h = canvas.height = hh;
+      const hm = buildHeight(w, hh); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, hm);
+    };
+    st.draw = (L, lc, amb) => {
+      gl.viewport(0, 0, st.w, st.h); gl.uniform2f(U('px'), 1/st.w, 1/st.h); gl.uniform3f(U('L'), L[0], L[1], L[2]);
+      gl.uniform3f(U('lc'), lc[0], lc[1], lc[2]); gl.uniform1f(U('amb'), amb); gl.uniform1f(U('depth'), 9.0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+    return st;
+  }
+  // blurred copy through the shadow trick, which every browser supports
+  function soft(c, draw, blur, color){ c.save(); c.shadowColor = color; c.shadowBlur = blur; c.shadowOffsetX = 20000; c.translate(-20000, 0); draw(); c.restore(); }
+  function frieze(w, h){
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d');
+    c.fillStyle = 'rgb(70,70,70)'; c.fillRect(0, 0, w, h);
+    const s = Math.min(w / 1240, h / 450) * (w < 700 ? 1.35 : 1), m = Math.round(h * 0.11);
+    // mouldings: a fillet and a row of egg and dart along top and bottom
+    for (const y0 of [0, h - m]){
+      const top = y0 === 0;
+      const lg = c.createLinearGradient(0, y0, 0, y0 + m);
+      lg.addColorStop(0, top ? 'rgb(150,150,150)' : 'rgb(90,90,90)'); lg.addColorStop(1, top ? 'rgb(90,90,90)' : 'rgb(150,150,150)');
+      c.fillStyle = lg; c.fillRect(0, y0, w, m);
+      const ey = y0 + m * 0.55, ew = Math.max(22, 46 * s), eh = m * 0.36;
+      for (let x = ew * 0.5; x < w; x += ew){
+        const eg = c.createRadialGradient(x - ew*.08, ey - eh*.2, 1, x, ey, ew * 0.42);
+        eg.addColorStop(0, 'rgb(235,235,235)'); eg.addColorStop(.7, 'rgb(170,170,170)'); eg.addColorStop(1, 'rgb(90,90,90)');
+        c.fillStyle = eg; c.beginPath(); c.ellipse(x, ey, ew * 0.32, eh, 0, 0, Math.PI*2); c.fill();
+        c.fillStyle = 'rgb(175,175,175)'; c.beginPath(); c.moveTo(x + ew*.5, ey - eh*.9); c.lineTo(x + ew*.5 - ew*.07, ey); c.lineTo(x + ew*.5, ey + eh*1.05); c.lineTo(x + ew*.5 + ew*.07, ey); c.closePath(); c.fill();
+      }
+      c.fillStyle = 'rgb(55,55,55)'; c.fillRect(0, top ? y0 + m - 3 : y0, w, 3);
+    }
+    // a mould seam: the hand of the caster, slightly wandering
+    c.strokeStyle = 'rgb(84,84,84)'; c.lineWidth = Math.max(1, 1.4*s); c.beginPath();
+    for (let y = 0; y <= h; y += 6){ const x = w * 0.71 + Math.sin(y * 0.03) * 3 + Math.sin(y * 0.11) * 1.2; y ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
+    // the letters, raised: a soft shoulder and a flat face
+    const lines = w / h < 1.9 ? ['THE CAST', 'HALL'] : ['THE CAST HALL'];
+    c.font = '400 100px Marcellus, serif'; if ('letterSpacing' in c) c.letterSpacing = '8px';
+    const widest = Math.max(...lines.map(t => c.measureText(t).width));
+    const fs = Math.min(lines.length > 1 ? h * 0.27 : h * 0.36, (w * 0.84) / widest * 100);
+    c.font = `400 ${fs}px Marcellus, serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const step = fs * 1.02, y0 = h / 2 - (lines.length - 1) * step / 2 + fs * 0.04;
+    const ls = Math.round(fs * 0.08);
+    const drawText = (col) => { c.fillStyle = col; lines.forEach((t, i) => { if ('letterSpacing' in c) c.letterSpacing = ls + 'px'; c.fillText(t, w / 2, y0 + i * step); }); };
+    soft(c, () => drawText('rgb(255,255,255)'), fs * 0.09, 'rgba(255,255,255,.9)');
+    soft(c, () => drawText('rgb(255,255,255)'), fs * 0.03, 'rgba(255,255,255,.8)');
+    drawText('rgb(255,255,255)');
+    return cv;
+  }
+  // small reliefs for the listings: a hand and a rosette, drawn as heights
+  function shell(w, h){
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d');
+    c.fillStyle = 'rgb(60,60,60)'; c.fillRect(0, 0, w, h);
+    const s = Math.min(w, h) / 400; c.translate(w * 0.5, h * 0.78); c.scale(s, s);
+    const ribs = 13, R0 = 250;
+    for (let i = 0; i < ribs; i++){            // each rib a soft ridge fanning from the hinge
+      const a = -Math.PI * 0.92 + i / (ribs - 1) * Math.PI * 0.84, len = R0 * (0.86 + 0.14 * Math.sin(i / (ribs - 1) * Math.PI));
+      c.save(); c.rotate(a);
+      const lg = c.createLinearGradient(0, -16, 0, 16); lg.addColorStop(0, 'rgb(90,90,90)'); lg.addColorStop(.5, 'rgb(240,240,240)'); lg.addColorStop(1, 'rgb(90,90,90)');
+      c.fillStyle = lg; c.beginPath(); c.moveTo(20, -3); c.lineTo(len, -17); c.quadraticCurveTo(len + 14, 0, len, 17); c.lineTo(20, 3); c.closePath(); c.fill(); c.restore();
+    }
+    c.fillStyle = 'rgb(200,200,200)'; c.beginPath(); c.roundRect(-46, -8, 92, 34, 8); c.fill();   // the hinge
+    return cv;
+  }
+  function rosette(w, h){
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d');
+    c.fillStyle = 'rgb(60,60,60)'; c.fillRect(0, 0, w, h);
+    const s = Math.min(w, h) / 400; c.translate(w/2, h/2); c.scale(s, s);
+    for (let ring = 0; ring < 3; ring++){
+      const n = [16, 12, 8][ring], r = [150, 100, 55][ring], pl = [58, 48, 40][ring];
+      for (let i = 0; i < n; i++){
+        const a = i / n * Math.PI * 2 + ring * 0.2;
+        c.save(); c.rotate(a); c.translate(r, 0);
+        const pg = c.createRadialGradient(0, 0, 2, 0, 0, pl * 0.6); pg.addColorStop(0, 'rgb(240,240,240)'); pg.addColorStop(1, 'rgb(80,80,80)');
+        c.fillStyle = pg; c.beginPath(); c.ellipse(0, 0, pl * 0.55, pl * 0.26, 0, 0, Math.PI*2); c.fill(); c.restore();
+      }
+    }
+    const cg = c.createRadialGradient(-6, -6, 2, 0, 0, 30); cg.addColorStop(0, '#fff'); cg.addColorStop(1, 'rgb(120,120,120)');
+    c.fillStyle = cg; c.beginPath(); c.arc(0, 0, 28, 0, Math.PI*2); c.fill();
+    return cv;
+  }
+  return { make, frieze, shell, rosette };
+})();
+
+(async () => {
+  try { await document.fonts.load('400 100px Marcellus'); } catch (e) {}
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const canvas = document.getElementById('relief');
+  const R = Relief.make(canvas, Relief.frieze);
+  if (!R){ return; } // the still lettering stays as the fallback
+  document.querySelector('.frieze .still').remove();
+  let s = paintLabel();
+  // the day's light: low from the east at opening, higher at noon, low from the west at closing
+  function dayLight(){
+    if (!s.open) return { L: [0.15, 0.55, 0.7], c: [0.62, 0.7, 0.86], a: 0.32 };
+    const p = s.p, az = Math.PI * (1 - p);
+    return { L: [Math.cos(az), 0.35, 0.22 + 0.42 * Math.sin(p * Math.PI)], c: [1.08, 0.98, 0.86], a: 0.42 };
+  }
+  let cur = dayLight(), target = cur, torch = false;
+  R.resize(); R.draw(cur.L, cur.c, cur.a);
+  let raf = 0;
+  function settle(){
+    raf = 0; const k = reduce ? 1 : 0.14; let moving = false;
+    cur = { L: cur.L.map((v, i) => { const d = target.L[i] - v; if (Math.abs(d) > .002) moving = true; return v + d * k; }), c: target.c, a: cur.a + (target.a - cur.a) * k };
+    R.draw(cur.L, cur.c, cur.a);
+    if (moving) raf = requestAnimationFrame(settle);
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(settle); };
+  if (fine){
+    canvas.parentElement.addEventListener('pointermove', e => {
+      const r = canvas.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1;
+      torch = true; target = { L: [-x * 1.2, y * 1.2, 0.26], c: [1.12, 1.0, 0.84], a: 0.3 }; kick();
+    });
+    canvas.parentElement.addEventListener('pointerleave', () => { torch = false; target = dayLight(); kick(); });
+  }
+  addEventListener('resize', () => { R.resize(); R.draw(cur.L, cur.c, cur.a); });
+  setInterval(() => { s = paintLabel(); if (!torch){ target = dayLight(); kick(); } }, 60000);
+
+  // the two listing plinths, lit once from the upper left
+  document.querySelectorAll('[data-relief]').forEach(cv => {
+    const r = Relief.make(cv, Relief[cv.dataset.relief]); if (!r) return;
+    const go = () => { r.resize(); r.draw([-0.75, -0.55, 0.42], [1.05, 1.0, 0.92], 0.38); };
+    go(); addEventListener('resize', go);
+  });
+})();
+
+/* a charcoal study of the egg and dart, drawn line by line with a wobble */
+(() => {
+  const svg = document.getElementById('sketch'); let seed = 3;
+  const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const wob = (pts, w, o) => `<path d="M${pts.map(([x, y]) => `${(x + (r()-.5)*1.6).toFixed(1)} ${(y + (r()-.5)*1.6).toFixed(1)}`).join(' L')}" fill="none" stroke="#2a2421" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
+  let out = '';
+  for (let k = 0; k < 3; k++){
+    const cx = 62 + k * 84, cy = 190;
+    for (let pass = 0; pass < 2; pass++){
+      const pts = []; for (let a = 0; a <= Math.PI * 2 + .2; a += .25) pts.push([cx + Math.cos(a) * 28, cy + Math.sin(a) * 42]);
+      out += wob(pts, pass ? .8 : 1.6, pass ? .5 : .85);
+    }
+    for (let i = 0; i < 14; i++){ const y = cy + 4 + i * 2.8; out += wob([[cx - 6 - i * .8, y + 6], [cx - 24 + i * .3, y - 4]], .7, .55); }
+    out += wob([[cx + 42, cy - 42], [cx + 38, cy], [cx + 42, cy + 44]], 1.4, .85);
+  }
+  out += wob([[18, 132], [282, 130]], 1.5, .85) + wob([[18, 142], [282, 141]], .8, .6) + wob([[18, 250], [282, 252]], 1.5, .85);
+  out += wob([[226, 60], [262, 82]], 1, .7) + wob([[262, 82], [252, 70]], 1, .7) + `<text x="196" y="52" font-family="Libre Franklin, sans-serif" font-size="10" fill="#4d4540">lamp</text>`;
+  out += `<text x="24" y="372" font-family="Libre Franklin, sans-serif" font-size="12" fill="#4d4540">Egg and dart, cornice cast C.022. Thursday study.</text>`;
+  svg.innerHTML = out;
+})();
+</script>
+</body>
+</html>

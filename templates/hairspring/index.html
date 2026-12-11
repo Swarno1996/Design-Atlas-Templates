@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werkstatt Unruh, watch servicing and repair</title>
+<meta name="description" content="A one person bench for mechanical watches: serviced, regulated and returned with their timegrapher printout.">
+<meta name="theme-color" content="#e6e8e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23e6e8e7%22 stroke=%22%231a1c1e%22 stroke-width=%222%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22none%22 stroke=%22%2323307a%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Design Atlas template: crystal, glass, spiral x a watch repair bench. Tokens named from the bench. */
+:root{
+  --rhodium:#e6e8e7; --rhodium-deep:#cfd3d2; --paper:#fbfbf8; --mat:#a9b9ad; --mat-deep:#7f9485;
+  --graphite:#1a1c1e; --graphite-2:#4a4f53; --graphite-3:#6b7176;
+  --blued:#23307a; --blued-hover:#1a2563; --blued-press:#131c4d; --ruby:#8e1f33; --oil:#b98a2e;
+  --surface:var(--rhodium); --ink:var(--graphite); --ink-muted:var(--graphite-2); --accent:var(--blued); --on-accent:#fff;
+  --focus:#23307a; --s:8px; --radius:2px; --measure:62ch;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip;background:var(--surface);color:var(--ink)}
+body{font:400 1.0625rem/1.6 Jost, "Futura", system-ui, sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--blued);color:#fff}
+a{color:var(--blued);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--blued-hover);text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:9}
+.skip:focus{left:8px}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:"Bodoni Moda", Didot, serif;font-weight:500;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+p{margin:0;text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.mark{display:flex;align-items:center;gap:10px;font:500 1.05rem/1 "Bodoni Moda",serif;color:var(--ink);text-decoration:none}
+.mark svg{width:28px;height:28px}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
+nav a:hover{text-decoration:underline}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;min-height:min(760px,calc(100svh - 72px));padding:8px 0 48px}
+.hero h1{font-size:clamp(2.6rem,5.4vw,4.6rem)}
+.hero h1 em{font-style:italic;font-weight:400}
+.lede{margin-top:20px;font-size:1.2rem;max-width:34ch;color:var(--ink-muted)}
+.fact{margin-top:28px;display:flex;gap:28px;flex-wrap:wrap}
+.fact div{display:grid}
+.fact b{font:500 1.9rem/1 "Bodoni Moda",serif}
+.fact span{font-size:.9rem;color:var(--ink-muted)}
+.actions{margin-top:32px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:var(--radius);font:500 1rem/1 Jost,sans-serif;text-decoration:none;border:1px solid var(--blued);cursor:pointer;transition:background-color .15s ease-out, color .15s ease-out, transform .12s ease-out}
+.btn-primary{background:var(--blued);color:var(--on-accent)}
+.btn-primary:hover{background:var(--blued-hover);color:#fff}
+.btn-primary:active{background:var(--blued-press);transform:scale(.97)}
+.btn-quiet{background:transparent;color:var(--blued)}
+.btn-quiet:hover{background:rgba(35,48,122,.08)}
+
+.instrument{position:relative;justify-self:center;width:min(560px,100%);aspect-ratio:1}
+.instrument canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.instrument .still{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,#dfe2e1 0 46%,#b9bebd 47% 49%,#8d9392 50%,transparent 51%)}
+.pause{position:absolute;right:2%;bottom:2%;min-height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1px solid var(--graphite-3);background:rgba(251,251,248,.86);font:500 .85rem/1 Jost,sans-serif;color:var(--ink);cursor:pointer}
+.pause:hover{background:#fff}
+
+/* prices: a list that reads like a repair docket */
+.prices{background:var(--paper);padding:112px 0}
+.prices-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:64px;align-items:start}
+.prices h2,.trace h2,.book h2,.visit h2{font-size:clamp(2rem,3.4vw,3rem)}
+.prices .intro p{margin-top:16px;color:var(--ink-muted);max-width:36ch}
+table{width:100%;border-collapse:collapse}
+caption{text-align:left;font-size:.9rem;color:var(--ink-muted);padding-bottom:12px}
+th{font-weight:500;text-align:left;font-size:.9rem;color:var(--ink-muted);padding:0 0 10px}
+td{padding:14px 0 22px;vertical-align:baseline}
+tbody td:first-child{font:500 1.25rem/1.25 "Bodoni Moda",serif;padding-right:16px}
+td small{display:block;font:400 .92rem/1.4 Jost,sans-serif;color:var(--ink-muted);margin-top:4px}
+td.p{text-align:right;font:500 1.35rem/1 "Bodoni Moda",serif;white-space:nowrap}
+th.p{text-align:right}
+td.t{color:var(--ink-muted);white-space:nowrap;padding-left:16px}
+tfoot td{font:400 .9rem/1.5 Jost,sans-serif;color:var(--ink-muted);padding-top:24px;box-shadow:inset 0 2px 0 var(--graphite)}
+
+/* the timegrapher: a printout on thermal paper */
+.trace{padding:112px 0 120px}
+.trace-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end}
+.trace-head p{color:var(--ink-muted);max-width:44ch}
+.strips{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.strip{background:var(--paper);padding:18px 18px 20px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 24px -18px rgba(26,28,30,.5);transform:rotate(var(--tilt,0deg))}
+.strip h3{font-size:1.3rem}
+.strip .who{font-size:.9rem;color:var(--ink-muted);margin-top:2px}
+.strip svg{display:block;width:100%;height:auto;margin-top:14px}
+.readings{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 12px;margin-top:12px;font-size:.92rem}
+.readings dt{color:var(--ink-muted)}
+.readings dd{margin:0;text-align:right}
+.readings .after{color:var(--blued);font-weight:500}
+.readings .h{color:var(--ink-muted);font-size:.8rem;text-align:right}
+
+/* booking on the bench mat */
+.book{background:var(--mat);padding:112px 0}
+.book-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px}
+.book .intro p{margin-top:16px;max-width:38ch}
+form{background:var(--paper);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:20px;border-radius:var(--radius)}
+.field{display:grid;gap:6px;min-width:0;align-content:start}
+.field.wide{grid-column:1/-1}
+label{font-weight:500;font-size:.95rem}
+input,select,textarea{font:400 1rem/1.4 Jost,sans-serif;color:var(--ink);background:#fff;border:1px solid #9aa2a6;border-radius:var(--radius);padding:12px;min-height:48px;width:100%}
+input:hover,select:hover,textarea:hover{border-color:var(--graphite-2)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--blued)}
+textarea{min-height:120px;resize:vertical}
+.hint{font-size:.85rem;color:var(--ink-muted)}
+.form-foot{grid-column:1/-1;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#status{font-size:.95rem}
+
+.visit{padding:96px 0 72px}
+.visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:40px}
+.visit h3{font:500 1.05rem/1.3 Jost,sans-serif;margin-bottom:8px}
+.visit p,.visit li{color:var(--ink-muted)}
+.visit ul{list-style:none;padding:0;margin:0}
+footer{padding:32px 0 48px;color:var(--ink-muted);font-size:.9rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-height:850px) and (min-width:900px){.hero{min-height:auto}.instrument{width:min(500px,100%)}}
+@media (max-width:900px){
+  .hero,.prices-grid,.trace-head,.book-grid{grid-template-columns:minmax(0,1fr)}
+  .hero{gap:24px;min-height:auto}
+  .instrument{width:min(440px,100%)}
+  .strips{grid-template-columns:minmax(0,1fr)}
+  .visit-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  nav ul{gap:16px}
+}
+@media (max-width:560px){
+  nav{display:none}
+  form{grid-template-columns:minmax(0,1fr);padding:20px}
+  .prices,.trace,.book{padding:72px 0}
+  td.t{display:none} th.t{display:none}
+  .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header>
+  <a class="mark" href="#" aria-label="Werkstatt Unruh, home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#1a1c1e" stroke-width="1.4"/><path d="M16 16m0 0c0-1 .8-1.6 1.6-1.4 1.4.3 1.8 2 .9 3-1.3 1.5-3.9 1.1-4.7-.7-1-2.3.6-4.8 3-5.2 3.1-.5 5.7 2 5.6 5.1-.1 3.7-3.5 6.3-7.1 5.7-4.2-.7-6.8-5-5.8-9.1" fill="none" stroke="#23307a" stroke-width="1.3" stroke-linecap="round"/></svg>
+    Werkstatt Unruh
+  </a>
+  <nav aria-label="Main"><ul><li><a href="#prices">Prices</a></li><li><a href="#printout">The printout</a></li><li><a href="#book">Book</a></li><li><a href="#visit">Visit</a></li></ul></nav>
+</header>
+</div>
+
+<main id="main">
+<section class="wrap hero" aria-labelledby="h1">
+  <div>
+    <h1 id="h1">Watch servicing and repair in <em>Hannover</em></h1>
+    <p class="lede">One bench for mechanical watches: taken apart, cleaned, regulated and returned with their printout.</p>
+    <div class="fact">
+      <div><b class="num" data-fill="price">€240</b><span>full service, from</span></div>
+      <div><b class="num" data-fill="turnaround">4 weeks</b><span>usual time on the bench</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="#book">Book a service</a>
+      <a class="btn btn-quiet" href="#prices">See the price list</a>
+    </div>
+  </div>
+  <div class="instrument">
+    <div class="still" aria-hidden="true"></div>
+    <canvas id="movement" aria-hidden="true"></canvas>
+    <button class="pause" id="pause" type="button" aria-pressed="false">Stop the balance</button>
+  </div>
+</section>
+
+<section class="prices" id="prices" aria-labelledby="h-prices">
+  <div class="wrap prices-grid">
+    <div class="intro">
+      <h2 id="h-prices">The price list</h2>
+      <p>Prices are for the work on the bench. Parts that need replacing are quoted before anything is ordered.</p>
+    </div>
+    <table>
+      <caption>Prices include regulation and a printout. Marked prices are examples to replace.</caption>
+      <thead><tr><th scope="col">Work</th><th scope="col" class="t">On the bench</th><th scope="col" class="p">From</th></tr></thead>
+      <tbody>
+        <tr><td>Full service, automatic<small>Movement dismantled, cleaned, oiled, regulated in five positions</small></td><td class="t num">4 weeks</td><td class="p num" data-fill>€240</td></tr>
+        <tr><td>Full service, hand wound<small>As above, without the winding rotor</small></td><td class="t num">3 weeks</td><td class="p num" data-fill>€210</td></tr>
+        <tr><td>Chronograph service<small>Column wheel or cam, with the chronograph works</small></td><td class="t num">6 weeks</td><td class="p num" data-fill>€390</td></tr>
+        <tr><td>Regulation only<small>For a clean watch that runs fast or slow</small></td><td class="t num">2 days</td><td class="p num" data-fill>€45</td></tr>
+        <tr><td>Crystal replacement<small>Mineral or sapphire, flat or domed</small></td><td class="t num">1 week</td><td class="p num" data-fill>€60</td></tr>
+        <tr><td>Quartz battery and seals<small>With a pressure test to 3 bar</small></td><td class="t num">While you wait</td><td class="p num" data-fill>€25</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">A quote is free. If you decide against the work, the watch comes back as it came.</td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<section class="trace wrap" id="printout" aria-labelledby="h-trace">
+  <div class="trace-head">
+    <h2 id="h-trace">Every watch comes back with its printout</h2>
+    <p>A timegrapher listens to the escapement and prints one dot per beat. A level line means the watch keeps time; a slope means it gains or loses; two lines mean the beat is out of balance. These are example readings, before and after a service.</p>
+  </div>
+  <div class="strips" id="strips"></div>
+</section>
+
+<section class="book" id="book" aria-labelledby="h-book">
+  <div class="wrap book-grid">
+    <div class="intro">
+      <h2 id="h-book">Book a service</h2>
+      <p>Tell me about the watch. You get a quote within three working days, and nothing is done before you agree to it.</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      <div class="field"><label for="f-watch">Watch</label><input id="f-watch" name="watch" placeholder="Brand and model" aria-describedby="h-watch"><span class="hint" id="h-watch">The calibre number helps, if you know it</span></div>
+      <div class="field"><label for="f-kind">Movement</label><select id="f-kind" name="kind"><option>Automatic</option><option>Hand wound</option><option>Chronograph</option><option>Quartz</option><option>Not sure</option></select></div>
+      <div class="field wide"><label for="f-what">What it does, or does not do</label><textarea id="f-what" name="what" placeholder="Stops at night, gains a minute a day, the crown feels loose"></textarea></div>
+      <div class="form-foot"><button class="btn btn-primary" type="submit">Send for a quote</button><p id="status" role="status" aria-live="polite"></p></div>
+    </form>
+  </div>
+</section>
+
+<section class="visit wrap" id="visit" aria-labelledby="h-visit">
+  <h2 id="h-visit">Bring it by, or post it</h2>
+  <div class="visit-grid">
+    <div><h3>The bench</h3><p data-fill="address">Hannover-List<br>Street and number to add</p></div>
+    <div><h3>Open for drop off</h3><ul class="num" data-fill="hours"><li>Tuesday to Friday, 10:00 to 18:00</li><li>Saturday, 10:00 to 14:00</li></ul></div>
+    <div><h3>By post</h3><p>Insured parcel, wrapped in a sock, with your name inside. Write first so I know it is coming.</p></div>
+  </div>
+</section>
+</main>
+
+<div class="wrap"><footer><span>Werkstatt Unruh</span><span>A Design Atlas template. Marked facts are examples.</span></footer></div>
+
+<script>
+/* The signature: a hairspring under a domed crystal. Drawn by hand in 2D, refracted by one small shader.
+   The balance swings at 4 Hz in a real watch; here it swings at one eighth of that. */
+(() => {
+  const host = document.getElementById('movement');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SRC = 760, src = document.createElement('canvas'); src.width = src.height = SRC;
+  const g = src.getContext('2d');
+  const C = SRC / 2, R = SRC * 0.43;          // crystal radius in the source
+  const pal = { plate:'#d9dcdb', plate2:'#c7cbca', stripe:'#e9ecea', ink:'#1a1c1e', blued:'#23307a', ruby:'#8e1f33', gold:'#b8955a', gold2:'#8f6f3d' };
+
+  // a static layer: case, plate with Geneva stripes, perlage, bridge, jewels, screws, engraving
+  const base = document.createElement('canvas'); base.width = base.height = SRC; const b = base.getContext('2d');
+  function rand(s){ return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+  const rnd = rand(7);
+  (function drawBase(){
+    // case
+    const cg = b.createRadialGradient(C*0.8, C*0.7, R*0.6, C, C, R*1.16);
+    cg.addColorStop(0,'#f4f5f5'); cg.addColorStop(.55,'#9aa0a0'); cg.addColorStop(.8,'#e7e9e9'); cg.addColorStop(1,'#6f7575');
+    b.fillStyle = cg; b.beginPath(); b.arc(C, C, R*1.14, 0, Math.PI*2); b.fill();
+    b.save(); b.beginPath(); b.arc(C, C, R, 0, Math.PI*2); b.clip();
+    b.fillStyle = pal.plate; b.fillRect(0,0,SRC,SRC);
+    // Geneva stripes: soft diagonal bands
+    b.save(); b.translate(C, C); b.rotate(-0.42);
+    for (let x = -SRC; x < SRC; x += 46){
+      const lg = b.createLinearGradient(x,0,x+46,0);
+      lg.addColorStop(0, pal.plate2); lg.addColorStop(.5, pal.stripe); lg.addColorStop(1, pal.plate2);
+      b.fillStyle = lg; b.fillRect(x, -SRC, 46, SRC*2);
+    }
+    b.restore();
+    // perlage on the lower plate: overlapping small grained circles
+    // perlage: overlapping grained circles, laid in rows the way the tool walks
+    b.save(); b.beginPath(); b.arc(C, C, R, Math.PI*0.08, Math.PI*0.92); b.closePath(); b.clip();
+    for (let y = C + R*0.1; y < C + R; y += 11) for (let x = C - R; x < C + R; x += 11){
+      const jx = x + (rnd()-.5)*3, jy = y + (rnd()-.5)*3;
+      b.strokeStyle = 'rgba(255,255,255,.35)'; b.lineWidth = 1; b.beginPath(); b.arc(jx, jy, 6.5, 0, Math.PI*2); b.stroke();
+      b.strokeStyle = 'rgba(110,116,115,.18)'; b.beginPath(); b.arc(jx+1, jy+1, 6.5, 0.2, 2.6); b.stroke();
+    }
+    b.restore();
+    // engraving on the plate, set by hand around an arc
+    b.fillStyle = 'rgba(26,28,30,.55)'; b.font = '500 15px Jost, sans-serif'; b.textAlign = 'center';
+    const txt = 'UNRUH   28 800 A/h   ADJUSTED BY HAND'; const ar = R*0.86, step = 0.026, start = Math.PI*0.5 + step*(txt.length-1)/2;
+    [...txt].forEach((ch, i) => { const a = start - i*step; b.save(); b.translate(C+Math.cos(a)*ar, C+Math.sin(a)*ar); b.rotate(a - Math.PI/2); b.fillText(ch, 0, 0); b.restore(); });
+    // screws, heat blued, each slot at its own angle
+    [[C+R*0.78, C-R*0.47],[C+R*0.84, C+R*0.12],[C-R*0.66, C+R*0.52],[C-R*0.72, C-R*0.4]].forEach(([x,y]) => {
+      const sg = b.createRadialGradient(x-3, y-3, 1, x, y, 13); sg.addColorStop(0,'#5a6bd0'); sg.addColorStop(1, pal.blued);
+      b.fillStyle = sg; b.beginPath(); b.arc(x, y, 12, 0, Math.PI*2); b.fill();
+      const a = rnd()*Math.PI; b.strokeStyle = '#0c1233'; b.lineWidth = 3; b.beginPath(); b.moveTo(x-Math.cos(a)*10, y-Math.sin(a)*10); b.lineTo(x+Math.cos(a)*10, y+Math.sin(a)*10); b.stroke();
+    });
+    // jewels
+    [[C+R*0.55, C-R*0.62],[C-R*0.58, C+R*0.42],[C-R*0.82, C+R*0.05]].forEach(([x,y]) => jewel(b, x, y, 10));
+    b.restore();
+    // bezel inner shadow
+    const sh = b.createRadialGradient(C, C, R*0.9, C, C, R); sh.addColorStop(0,'rgba(0,0,0,0)'); sh.addColorStop(1,'rgba(0,0,0,.28)');
+    b.fillStyle = sh; b.beginPath(); b.arc(C, C, R, 0, Math.PI*2); b.fill();
+  })();
+  function jewel(c, x, y, r){
+    c.fillStyle = '#b9bdbc'; c.beginPath(); c.arc(x, y, r+4, 0, Math.PI*2); c.fill();
+    const jg = c.createRadialGradient(x-r*.35, y-r*.35, 1, x, y, r); jg.addColorStop(0,'#f08a9c'); jg.addColorStop(.45, pal.ruby); jg.addColorStop(1,'#4b0c18');
+    c.fillStyle = jg; c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.fill();
+    c.fillStyle = '#2a2d2f'; c.beginPath(); c.arc(x, y, r*.22, 0, Math.PI*2); c.fill();
+  }
+
+  // the moving layer: balance wheel and hairspring
+  const A = 1.62;                 // amplitude in radians, about 280 degrees peak to peak
+  function drawMoving(theta){
+    g.clearRect(0,0,SRC,SRC); g.drawImage(base, 0, 0);
+    g.save(); g.beginPath(); g.arc(C, C, R, 0, Math.PI*2); g.clip();
+    const bx = C - R*0.05, by = C + R*0.02, rr = R*0.52;
+    // balance rim, Glucydur gold, with timing screws
+    g.save(); g.translate(bx, by); g.rotate(theta);
+    g.lineWidth = 14; g.strokeStyle = pal.gold2; g.beginPath(); g.arc(0,0,rr,0,Math.PI*2); g.stroke();
+    g.lineWidth = 9; g.strokeStyle = pal.gold; g.beginPath(); g.arc(0,0,rr,0,Math.PI*2); g.stroke();
+    g.lineWidth = 2; g.strokeStyle = 'rgba(255,240,210,.7)'; g.beginPath(); g.arc(0,0,rr-3,-2.4,-0.9); g.stroke();
+    for (let k = 0; k < 3; k++){ g.save(); g.rotate(k*Math.PI*2/3); g.fillStyle = pal.gold2; g.fillRect(-4, 0, 8, rr); g.fillStyle = pal.gold; g.fillRect(-2.5, 0, 5, rr); g.restore(); }
+    for (let k = 0; k < 8; k++){ const a = k*Math.PI/4 + 0.2; g.fillStyle = '#c9a868'; g.beginPath(); g.arc(Math.cos(a)*(rr+10), Math.sin(a)*(rr+10), 4.5, 0, Math.PI*2); g.fill(); }
+    g.restore();
+    // hairspring: inner end turns with the balance, outer end fixed at the stud
+    const turns = 12.5, r0 = R*0.06, r1 = R*0.36, N = 1600, phase = 0.4;
+    g.lineWidth = 1.6; g.lineCap = 'round';
+    g.strokeStyle = pal.blued; g.beginPath();
+    for (let i = 0; i <= N; i++){
+      const s = i/N, k = 1 - s;
+      const r = (r0 + (r1 - r0)*s) * (1 - 0.035*Math.sin(theta)*k);
+      const a = phase + s*turns*Math.PI*2 + theta*k;
+      const x = bx + Math.cos(a)*r, y = by + Math.sin(a)*r;
+      i ? g.lineTo(x, y) : g.moveTo(x, y);
+    }
+    g.stroke();
+    g.lineWidth = .6; g.strokeStyle = 'rgba(170,185,255,.55)'; g.stroke();
+    // stud and collet
+    const sa = phase + turns*Math.PI*2; g.fillStyle = '#7d8483'; g.fillRect(bx + Math.cos(sa)*r1 - 6, by + Math.sin(sa)*r1 - 6, 12, 12);
+    // balance cock above the wheel: one arm from the rim, edges bevelled and polished by hand
+    g.save(); g.translate(bx, by); g.rotate(-0.38);
+    const arm = new Path2D(); arm.moveTo(R*1.1, -34); arm.bezierCurveTo(R*0.7, -30, R*0.36, -20, 30, -24);
+    arm.arc(0, 0, 40, -0.7, 0.7); arm.bezierCurveTo(R*0.36, 18, R*0.7, 30, R*1.1, 34); arm.closePath();
+    g.shadowColor = 'rgba(26,28,30,.28)'; g.shadowBlur = 14; g.shadowOffsetY = 6;
+    const ag = g.createLinearGradient(0,-30,0,30); ag.addColorStop(0,'#e4e7e6'); ag.addColorStop(.5,'#c9cdcc'); ag.addColorStop(1,'#d9dcdb'); g.fillStyle = ag; g.fill(arm); g.shadowColor = 'transparent';
+    g.lineWidth = 5; g.strokeStyle = '#f3f5f4'; g.stroke(arm);
+    g.lineWidth = 1; g.strokeStyle = 'rgba(26,28,30,.45)'; g.stroke(arm);
+    g.restore();
+    jewel(g, bx, by, 13);
+    g.restore();
+  }
+
+  // the crystal: a small WebGL pass that bends the drawing like a domed sapphire
+  const gl = host.getContext('webgl', { premultipliedAlpha: true, alpha: true });
+  let draw;
+  if (!gl){ // fallback: the flat drawing, which reads as intended on its own
+    const c2 = host.getContext('2d'); draw = () => { c2.clearRect(0,0,host.width,host.height); c2.drawImage(src, 0, 0, host.width, host.height); };
+  } else {
+    const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 L;uniform float R;
+      void main(){
+        vec2 q=v*2.-1.; q.y=-q.y; float r=length(q)/R;
+        vec2 uv=vec2(v.x,1.-v.y);
+        if(r>=1.){ vec4 c=texture2D(t,uv); gl_FragColor=c; return; }
+        float h=sqrt(1.-r*r);
+        float m=mix(.84,1.,r*r*r);
+        vec2 base=q*m; vec2 dir=normalize(q+1e-5);
+        float split=.012*pow(r,3.);
+        vec3 col;
+        col.r=texture2D(t,(base+dir*split)*.5+.5).r;
+        col.g=texture2D(t,base*.5+.5).g;
+        col.b=texture2D(t,(base-dir*split)*.5+.5).b;
+        vec3 n=normalize(vec3(q/R,h*1.6));
+        vec3 l=normalize(vec3(L,1.1));
+        float spec=pow(max(dot(reflect(-l,n),vec3(0.,0.,1.)),0.),60.);
+        float rim=smoothstep(.86,1.,r)*.22;
+        col=col*(1.-rim*.6)+vec3(1.)*(spec*.85+rim*.35);
+        gl_FragColor=vec4(col,1.);
+      }`;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    const uL = gl.getUniformLocation(pr, 'L'), uR = gl.getUniformLocation(pr, 'R');
+    draw = (lx, ly) => {
+      gl.viewport(0, 0, host.width, host.height);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+      gl.uniform2f(uL, lx, ly); gl.uniform1f(uR, R / C);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+  }
+  function size(){ const d = Math.min(devicePixelRatio || 1, 2); const w = host.clientWidth; host.width = host.height = Math.round(w*d); }
+  size(); addEventListener('resize', size);
+
+  // light follows a fine pointer; on touch it drifts on its own
+  let lx = -.45, ly = -.55, tx = lx, ty = ly;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine) addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); tx = ((e.clientX - r.left)/r.width*2-1)*.8; ty = ((e.clientY - r.top)/r.height*2-1)*.8; });
+
+  let running = !reduce, visible = true, t = 0, last = performance.now();
+  const btn = document.getElementById('pause');
+  btn.addEventListener('click', () => { running = !running; btn.setAttribute('aria-pressed', String(!running)); btn.textContent = running ? 'Stop the balance' : 'Start the balance'; last = performance.now(); if (running) requestAnimationFrame(frame); });
+  if (reduce){ btn.hidden = true; }
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && running) { last = performance.now(); requestAnimationFrame(frame); } }).observe(host);
+  function render(){
+    const theta = A * Math.sin(t * Math.PI * 2 * 0.5);   // 4 Hz shown at 0.5 Hz
+    drawMoving(theta);
+    lx += (tx - lx) * .08; ly += (ty - ly) * .08;
+    draw(lx, ly);
+  }
+  function frame(now){
+    if (!running || !visible) return;
+    const dt = Math.min(Math.max((now - last) / 1000, 0), 0.05); last = now; t += dt;
+    if (!fine){ tx = Math.sin(t*.21)*.5 - .2; ty = Math.cos(t*.17)*.4 - .4; }
+    render(); requestAnimationFrame(frame);
+  }
+  t = 0.12; render();            // the designed still: balance part way through its swing
+  document.querySelector('.instrument .still').remove();
+  if (running) requestAnimationFrame(frame);
+})();
+
+/* Timegrapher strips drawn from readings: rate (s/d) sets the slope, beat error (ms) splits the line. */
+(() => {
+  const watches = [
+    { name: 'Automatic, 1970s', who: 'Came in stopping overnight', before: { rate: 38, amp: 190, be: 2.4 }, after: { rate: 2, amp: 285, be: 0.3 }, tilt: '-.6deg' },
+    { name: 'Hand wound, 1950s', who: 'Losing minutes a day', before: { rate: -95, amp: 165, be: 1.1 }, after: { rate: -1, amp: 270, be: 0.2 }, tilt: '.4deg' },
+    { name: 'Chronograph, 1990s', who: 'Ran well, overdue a service', before: { rate: 11, amp: 240, be: 0.8 }, after: { rate: 3, amp: 292, be: 0.1 }, tilt: '-.2deg' },
+  ];
+  const host = document.getElementById('strips');
+  const W = 320, H = 150;
+  function trace(r, y0, color){
+    // window of +-60 s/d tall; dots wrap like the paper does
+    let s = '';
+    for (let i = 0; i < 64; i++){
+      const x = 8 + i * ((W - 16) / 63);
+      for (const side of [-1, 1]){
+        let y = y0 - (r.rate / 60) * (i / 63) * (H*0.42) + side * r.be * 4.2;
+        const top = y0 - H*0.42, span = H*0.84; y = top + ((((y - top) % span) + span) % span);
+        s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.25" fill="${color}"/>`;
+      }
+    }
+    return s;
+  }
+  host.innerHTML = watches.map(w => `
+    <article class="strip" style="--tilt:${w.tilt}">
+      <h3>${w.name}</h3><p class="who">${w.who}</p>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Timegrapher trace for the ${w.name.toLowerCase()} watch: before the service, rate ${w.before.rate} seconds a day; after, ${w.after.rate}.">
+        <rect width="${W}" height="${H}" fill="#fbfbf8"/>
+        ${Array.from({length: 7}, (_, i) => `<line x1="0" x2="${W}" y1="${(i+1)*H/8}" y2="${(i+1)*H/8}" stroke="#e1e3e2" stroke-width="1"/>`).join('')}
+        ${trace(w.before, H/2, '#8a8f92')}
+        ${trace(w.after, H/2, '#23307a')}
+      </svg>
+      <dl class="readings num">
+        <dt></dt><dd class="h">Before</dd><dd class="h">After</dd>
+        <dt>Rate</dt><dd>${w.before.rate > 0 ? '+' : ''}${w.before.rate} s/d</dd><dd class="after">${w.after.rate > 0 ? '+' : ''}${w.after.rate} s/d</dd>
+        <dt>Amplitude</dt><dd>${w.before.amp}&deg;</dd><dd class="after">${w.after.amp}&deg;</dd>
+        <dt>Beat error</dt><dd>${w.before.be} ms</dd><dd class="after">${w.after.be} ms</dd>
+      </dl>
+    </article>`).join('');
+})();
+
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, ok = f.name.value.trim() && /.+@.+\..+/.test(f.email.value);
+  document.getElementById('status').textContent = ok ? 'Request noted. This template does not send anything yet: connect the form to your inbox.' : 'Add your name and an email address so I can send the quote.';
+});
+</script>
+</body>
+</html>

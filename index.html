@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Atlas Templates, the plates</title>
+<meta name="description" content="Website templates made with Design Atlas: each one a subject crossed with a reference word, with the brief that made it.">
+<meta name="theme-color" content="#ece4d2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23ece4d2%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%229%22 fill=%22none%22 stroke=%22%232b241b%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M16 4v24M4 16h24%22 stroke=%22%232b241b%22 stroke-width=%221%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+/* The gallery keeps the look of the Design Atlas plates: ink on chart paper, IM Fell. */
+:root{--paper:#ece4d2;--paper-2:#e2d8c2;--ink:#2b241b;--ink-2:#5b5142;--rule:#b9ab8f;--sea:#3e5a66;--focus:#8a2f1c;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink)}
+body{font:400 1.125rem/1.55 "IM Fell English",Georgia,serif}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+a{color:inherit;text-underline-offset:.2em}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+header{padding:56px 0 40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end}
+h1{font-weight:400;font-size:clamp(2.6rem,6vw,4.8rem);line-height:1;margin:0;text-wrap:balance}
+h1 i{color:var(--sea)}
+header p{margin:0 0 10px;color:var(--ink-2);max-width:42ch}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px}
+.formula{margin:0 0 48px;padding:22px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;gap:16px;flex-wrap:wrap;align-items:baseline;justify-content:center;font-size:clamp(1.2rem,2.4vw,1.7rem);font-style:italic}
+.formula b{font-style:normal;font-weight:400;color:var(--sea)}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px;padding-bottom:72px}
+.plate a{text-decoration:none;display:block}
+.plate figure{margin:0;border:1px solid var(--ink);padding:8px;background:var(--paper-2);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.plate a:hover figure{transform:translateY(-3px) rotate(-.3deg)}
+.plate img{display:block;width:100%;height:auto}
+.plate .no{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:.95rem;color:var(--ink-2)}
+.plate h2{font-weight:400;font-size:2rem;line-height:1.1;margin:4px 0 6px}
+.plate .w{font-style:italic;color:var(--sea)}
+.plate p{margin:6px 0 0;color:var(--ink-2)}
+footer{border-top:1px solid var(--rule);padding:28px 0 56px;color:var(--ink-2);font-size:1rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:820px){header{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:36px}.plates{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.plate figure{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Design Atlas <i>Templates</i></h1>
+    <div>
+      <p>Websites made with Design Atlas. Each plate is one subject crossed with one reference word, built by hand, with the brief that made it.</p>
+      <div class="links"><a href="RECIPE.md">The recipe</a><a href="LEXICON.md">The lexicon</a><a href="IDEAS.md">Ideas not built yet</a><a href="https://github.com/Swarno1996/Design-Atlas">Design Atlas</a></div>
+    </div>
+  </header>
+  <p class="formula">what the subject does <b>&times;</b> what the word can do <b>=</b> the signature</p>
+  <section class="plates" id="plates" aria-label="Templates"></section>
+</main>
+<div class="wrap"><footer><span>Design Atlas Templates</span><span>MIT licence. Fonts under the SIL Open Font Licence.</span></footer></div>
+<script>
+fetch('catalog.json').then(r => r.json()).then(({ templates }) => {
+  document.getElementById('plates').innerHTML = templates.map(t => `
+    <article class="plate"><a href="templates/${t.slug}/">
+      <figure><img src="assets/shots/${t.slug}.jpg" alt="${t.name} template: ${t.signature.toLowerCase()}" width="1200" height="750" loading="lazy"></figure>
+      <div class="no"><span>Plate ${t.no}</span><span>${t.mode}</span></div>
+      <h2>${t.name}</h2>
+      <p><span class="w">${t.words.join(', ')}</span> &times; ${t.subject}</p>
+      <p>${t.signature}.</p>
+    </a></article>`).join('');
+});
+</script>
+</body>
+</html>

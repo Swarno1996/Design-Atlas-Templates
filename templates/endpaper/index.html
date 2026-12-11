@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollin Bindery, notebooks with marbled endpapers</title>
+<meta name="description" content="Hand bound notebooks, each with an endpaper marbled for it. Choose the pattern, the size and the cloth.">
+<meta name="theme-color" content="#23392f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%2323392f%22/%3E%3Cpath d=%22M6 8h20v18H6z%22 fill=%22%23f3f1ea%22/%3E%3Ccircle cx=%2213%22 cy=%2215%22 r=%225%22 fill=%22%231f3a6b%22/%3E%3Ccircle cx=%2220%22 cy=%2219%22 r=%224%22 fill=%22%23c99a3b%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Design Atlas template: marbling x a bindery. Every notebook's endpaper is drawn by the same maths as ink on a size bath. */
+:root{
+  --buckram:#23392f; --buckram-2:#1b2d25; --buckram-3:#2d4a3d; --paper:#f3f1ea; --paper-2:#e4e0d4;
+  --prussian:#1f3a6b; --ochre:#c99a3b; --rose:#b5576b; --lamp:#16140f; --gilt:#d8b45c;
+  --ink:#f3f1ea; --ink-2:#c3cdc6; --focus:#d8b45c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip;background:var(--buckram);color:var(--ink)}
+body{font:400 1.0625rem/1.62 "Libre Caslon Text",Georgia,serif}
+::selection{background:var(--gilt);color:var(--lamp)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+a{color:inherit;text-underline-offset:.2em}
+.skip{position:absolute;left:-999px;top:8px;background:var(--paper);color:var(--lamp);padding:8px 12px;z-index:9}
+.skip:focus{left:8px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h1{font-size:clamp(2.6rem,5.2vw,4.6rem)}
+h2{font-size:clamp(2rem,3.6vw,3.2rem)}
+h3{font-size:1.5rem}
+p{margin:0;text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.mark{text-decoration:none;font:400 1.35rem/1 "Libre Caslon Display",serif}
+.mark i{font-style:italic;font-family:"Libre Caslon Text",serif;font-size:.85em}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;padding:24px 0 96px}
+.lede{margin-top:20px;font-size:1.2rem;max-width:34ch;color:var(--ink-2)}
+.fact{margin-top:22px;font-size:1.05rem}
+.fact b{font-family:"Libre Caslon Display",serif;font-size:2rem;font-weight:400;margin-right:6px}
+.actions{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;font:700 .98rem/1 "Libre Caslon Text",serif;text-decoration:none;border:1px solid var(--gilt);cursor:pointer;background:transparent;color:var(--ink);transition:background-color .15s ease-out,transform .12s ease-out}
+.btn-primary{background:var(--gilt);color:var(--lamp)}
+.btn-primary:hover{background:#e6c56f}
+.btn:hover{background:rgba(216,180,92,.14)}
+.btn-primary:hover{background:#e6c56f}
+.btn:active{transform:scale(.97)}
+
+/* the tray: a size bath in a wooden frame */
+.tray{background:#3a2a1a;padding:14px;box-shadow:inset 0 0 0 2px #574029,0 30px 50px -28px rgba(0,0,0,.7)}
+.tray canvas{display:block;width:100%;aspect-ratio:16/10;background:var(--paper);cursor:crosshair;touch-action:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.tools .group{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tools button{min-height:44px;padding:0 14px;font:400 .95rem/1 "Libre Caslon Text",serif;color:var(--ink);background:var(--buckram-2);border:1px solid #4b6a5c;cursor:pointer}
+.tools button:hover{background:var(--buckram-3)}
+.tools button[aria-pressed=true]{background:var(--paper);color:var(--lamp);border-color:var(--paper)}
+.swatch{width:44px;padding:0!important}
+.swatch span{display:block;width:22px;height:22px;border-radius:50%;margin:auto;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.tools .hint{font-size:.88rem;color:var(--ink-2)}
+.pattern-no{font-size:.9rem;color:var(--ink-2);margin-top:10px}
+
+/* how it is made */
+.how{background:var(--paper);color:var(--lamp);padding:104px 0}
+.how-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:48px;counter-reset:s}
+.step{counter-increment:s}
+.step::before{content:counter(s);display:block;font:400 3.4rem/1 "Libre Caslon Display",serif;color:var(--prussian);margin-bottom:12px}
+.step p{color:#4a463d;margin-top:8px}
+.how .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end}
+.how .intro p{color:#4a463d;max-width:46ch}
+
+/* order */
+.order{padding:104px 0}
+.order-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.book{position:relative;aspect-ratio:3/4;max-width:420px;margin-inline:auto;width:100%}
+.book .cover{position:absolute;inset:0 0 0 12%;background:var(--cloth,#7c2f2a);box-shadow:inset 8px 0 14px rgba(0,0,0,.35),0 30px 40px -24px rgba(0,0,0,.7);border-radius:2px 6px 6px 2px}
+.book .cover::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px)}
+.book canvas{position:absolute;left:0;top:3%;width:52%;height:94%;box-shadow:6px 0 12px -6px rgba(0,0,0,.6)}
+.book .label{position:absolute;right:10%;top:12%;background:var(--paper);color:var(--lamp);padding:6px 12px;font:400 .9rem/1.2 "Libre Caslon Text",serif;font-style:italic}
+form{display:grid;gap:26px}
+fieldset{border:0;padding:0;margin:0}
+legend{font:400 1.4rem/1.2 "Libre Caslon Display",serif;margin-bottom:10px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{position:relative}
+.choices input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.choices span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #4b6a5c;cursor:pointer}
+.choices input:checked+span{background:var(--paper);color:var(--lamp);border-color:var(--paper)}
+.choices input:focus-visible+span{outline:2px solid var(--focus);outline-offset:2px}
+.choices label:hover span{background:var(--buckram-3)}
+.choices input:checked+span{background:var(--paper)}
+.choices i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #4b6a5c;padding-top:18px}
+.total b{font:400 2.4rem/1 "Libre Caslon Display",serif}
+#status{min-height:1.6em;color:var(--ink-2)}
+.repairs{background:var(--buckram-2);padding:96px 0 72px}
+.repairs-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:32px}
+.repairs p{color:var(--ink-2)}
+footer{padding:28px 0 48px;font-size:.9rem;color:var(--ink-2);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:980px){
+  .hero,.order-grid,.how .intro{grid-template-columns:minmax(0,1fr)}
+  .how-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .repairs-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+@media (max-width:560px){
+  nav{display:none}
+  .how-grid{grid-template-columns:minmax(0,1fr)}
+  .how,.order,.repairs{padding:72px 0}
+  .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header>
+  <a class="mark" href="#">Hollin <i>Bindery</i></a>
+  <nav aria-label="Main"><ul><li><a href="#tray">The tray</a></li><li><a href="#how">How it is made</a></li><li><a href="#order">Order</a></li><li><a href="#repairs">Repairs</a></li></ul></nav>
+</header>
+</div>
+<main id="main">
+<section class="wrap hero" aria-labelledby="h1">
+  <div>
+    <h1 id="h1">Hand bound notebooks with marbled endpapers</h1>
+    <p class="lede">Sewn by hand in a two room bindery. Every endpaper is marbled for its own book, so no two open the same way.</p>
+    <p class="fact"><b class="num" data-fill>€38</b>a pocket notebook, made in two weeks</p>
+    <div class="actions"><a class="btn btn-primary" href="#order">Order a notebook</a><a class="btn" href="#tray">Marble your endpaper</a></div>
+  </div>
+  <div id="tray">
+    <div class="tray"><canvas id="bath" aria-label="Marbling tray. Click to drop ink, drag to draw a stylus through it." role="img"></canvas></div>
+    <div class="tools">
+      <div class="group" role="group" aria-label="Pattern">
+        <button type="button" data-preset="stone" aria-pressed="false">Stone</button>
+        <button type="button" data-preset="gelgit" aria-pressed="true">Gel-git</button>
+        <button type="button" data-preset="nonpareil" aria-pressed="false">Nonpareil</button>
+      </div>
+      <div class="group" role="group" aria-label="Ink to drop">
+        <button type="button" class="swatch" data-ink="#1f3a6b" aria-pressed="true" aria-label="Prussian blue"><span style="--c:#1f3a6b"></span></button>
+        <button type="button" class="swatch" data-ink="#c99a3b" aria-pressed="false" aria-label="Ochre"><span style="--c:#c99a3b"></span></button>
+        <button type="button" class="swatch" data-ink="#b5576b" aria-pressed="false" aria-label="Rose madder"><span style="--c:#b5576b"></span></button>
+        <button type="button" class="swatch" data-ink="#16140f" aria-pressed="false" aria-label="Lamp black"><span style="--c:#16140f"></span></button>
+        <button type="button" id="comb">Comb across</button>
+      </div>
+    </div>
+    <p class="pattern-no num" id="pno" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="intro"><h2 id="h-how">How an endpaper is marbled</h2><p>Marbling is ink floated on thickened water, moved with a stylus and a comb, then lifted onto paper. The tray above uses the same moves, in the same order.</p></div>
+    <div class="how-grid">
+      <div class="step"><h3>Size the bath</h3><p>Carrageenan, a seaweed, thickens the water overnight so the ink floats and holds its shape.</p></div>
+      <div class="step"><h3>Drop the colours</h3><p>Each drop of ink, mixed with ox gall, spreads and pushes the colours before it aside.</p></div>
+      <div class="step"><h3>Comb the surface</h3><p>A rake drawn back and forth gives gel-git; a fine comb across it gives nonpareil.</p></div>
+      <div class="step"><h3>Lay the sheet</h3><p>Paper laid on the surface takes the whole pattern at once. Every lift is the only one.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="order wrap" id="order" aria-labelledby="h-order">
+  <div class="order-grid">
+    <div class="book" aria-hidden="true"><div class="cover" id="cover"></div><canvas id="endpaper"></canvas><span class="label" id="blabel">Pocket, ruled</span></div>
+    <form id="form">
+      <h2 id="h-order">Order a notebook</h2>
+      <fieldset><legend>Size</legend><div class="choices" data-group="size">
+        <label><input type="radio" name="size" value="Pocket" data-price="38" checked><span>Pocket, A6, <span class="num" data-fill>€38</span></span></label>
+        <label><input type="radio" name="size" value="Desk" data-price="54"><span>Desk, A5, <span class="num" data-fill>€54</span></span></label>
+        <label><input type="radio" name="size" value="Ledger" data-price="72"><span>Ledger, A4, <span class="num" data-fill>€72</span></span></label>
+      </div></fieldset>
+      <fieldset><legend>Pages</legend><div class="choices">
+        <label><input type="radio" name="pages" value="plain"><span>Plain</span></label>
+        <label><input type="radio" name="pages" value="ruled" checked><span>Ruled</span></label>
+        <label><input type="radio" name="pages" value="dotted"><span>Dotted</span></label>
+      </div></fieldset>
+      <fieldset><legend>Cover cloth</legend><div class="choices">
+        <label><input type="radio" name="cloth" value="Madder" data-c="#7c2f2a" checked><span><i style="--c:#7c2f2a"></i>Madder</span></label>
+        <label><input type="radio" name="cloth" value="Indigo" data-c="#22304f"><span><i style="--c:#22304f"></i>Indigo</span></label>
+        <label><input type="radio" name="cloth" value="Fern" data-c="#4c6b3c"><span><i style="--c:#4c6b3c"></i>Fern</span></label>
+        <label><input type="radio" name="cloth" value="Oat" data-c="#c9b996"><span><i style="--c:#c9b996"></i>Oat</span></label>
+      </div></fieldset>
+      <div class="total"><span>With the endpaper from the tray</span><b class="num" id="price" data-fill>€38</b></div>
+      <button class="btn btn-primary" type="submit">Order this notebook</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="repairs" id="repairs" aria-labelledby="h-rep">
+  <div class="wrap">
+    <h2 id="h-rep">Repairs and commissions</h2>
+    <div class="repairs-grid">
+      <div><h3>Rebinding</h3><p>Family bibles, cookbooks held together with tape, a thesis that deserves better. Quoted after a look.</p></div>
+      <div><h3>Editions</h3><p>Short runs for poets and small presses, from twenty copies, with a marbling made for the title.</p></div>
+      <div><h3>Visit</h3><p data-fill>Open Thursday to Saturday, 11:00 to 17:00. Address to add.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="wrap"><footer><span>Hollin Bindery</span><span>A Design Atlas template. Marked prices are examples.</span></footer></div>
+
+<script>
+/* The signature: mathematical marbling (after Lu, Jaffer and Jin). Each drop pushes every earlier edge outward
+   by C + (P - C) * sqrt(1 + r^2 / |P - C|^2); a stylus or comb moves points along its line by z * u^d. */
+class Bath {
+  constructor(w, h){ this.w = w; this.h = h; this.drops = []; }
+  drop(cx, cy, r, color){
+    for (const d of this.drops) for (const p of d.pts){ const dx = p[0] - cx, dy = p[1] - cy, l2 = dx * dx + dy * dy || 1e-6, k = Math.sqrt(1 + r * r / l2); p[0] = cx + dx * k; p[1] = cy + dy * k; }
+    const n = Math.max(40, Math.round(r * 1.3)), pts = [];
+    for (let i = 0; i < n; i++){ const a = i / n * Math.PI * 2; pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
+    this.drops.push({ pts, color });
+    this.refine();
+  }
+  // one stylus line through (bx, by) along unit (mx, my)
+  tine(bx, by, mx, my, z, c){
+    const nx = -my, ny = mx, u = Math.pow(.5, 1 / c);
+    for (const d of this.drops) for (const p of d.pts){ const dist = Math.abs((p[0] - bx) * nx + (p[1] - by) * ny), f = z * Math.pow(u, dist); p[0] += mx * f; p[1] += my * f; }
+    this.refine();
+  }
+  // a comb: parallel tines every s pixels, all moving along (mx, my)
+  comb(mx, my, s, off, z, c){
+    const nx = -my, ny = mx, u = Math.pow(.5, 1 / c);
+    for (const d of this.drops) for (const p of d.pts){ let q = ((p[0] * nx + p[1] * ny - off) % s + s) % s; q = Math.min(q, s - q); const f = z * Math.pow(u, q); p[0] += mx * f; p[1] += my * f; }
+    this.refine();
+  }
+  refine(){ // keep edges short where the surface has been stretched
+    for (const d of this.drops){
+      if (d.pts.length > 5000) continue;
+      const out = [];
+      for (let i = 0; i < d.pts.length; i++){ const a = d.pts[i], b = d.pts[(i + 1) % d.pts.length]; out.push(a); const L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L > 4){ const k = Math.min(8, Math.ceil(L / 4)); for (let j = 1; j < k; j++) out.push([a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k]); } }
+      d.pts = out;
+    }
+  }
+  draw(ctx, paper){
+    ctx.fillStyle = paper; ctx.fillRect(0, 0, this.w, this.h);
+    for (const d of this.drops){ ctx.fillStyle = d.color; ctx.beginPath(); d.pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fill(); }
+  }
+}
+function seeded(s){ return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+const INKS = ['#1f3a6b', '#c99a3b', '#b5576b', '#16140f'];
+const VEIN = '#f1ede2';
+function recipe(name, seed, W, H){ // the steps a marbler takes, as data
+  const r = seeded(seed), steps = [];
+  // three passes, as a marbler works: big drops to cover the bath, smaller ones inside them, then veins
+  const grid = (nx, ny, rad, cols) => { for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++){ steps.push(['drop', (i + .5 + (r() - .5) * .8) / nx * W, (j + .5 + (r() - .5) * .8) / ny * H, rad[0] + r() * (rad[1] - rad[0]), cols[Math.floor(r() * cols.length)]]); } };
+  grid(6, 4, [70, 105], [INKS[0], INKS[1], INKS[2], INKS[0]]);
+  grid(6, 4, [34, 60], [INKS[1], INKS[2], INKS[3], INKS[0]]);
+  grid(7, 5, [10, 20], [VEIN, VEIN, INKS[3]]);
+  if (name !== 'stone'){ steps.push(['comb', 1, 0, H / 7, 0, W * .07, 9]); steps.push(['comb', -1, 0, H / 7, H / 14, W * .07, 9]); }
+  if (name === 'nonpareil'){ steps.push(['comb', 0, 1, W / 52, 0, H * .035, 3.5]); }
+  return steps;
+}
+function apply(b, s){ if (s[0] === 'drop') b.drop(s[1], s[2], s[3], s[4]); else if (s[0] === 'comb') b.comb(s[1], s[2], s[3], s[4], s[5], s[6]); else b.tine(...s.slice(1)); }
+
+(() => {
+  const cv = document.getElementById('bath'), ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const W = 960, H = 600; cv.width = W; cv.height = H;
+  // paper grain, made once
+  const grain = document.createElement('canvas'); grain.width = W; grain.height = H; { const g = grain.getContext('2d'), id = g.createImageData(W, H), r = seeded(9); for (let i = 0; i < id.data.length; i += 4){ const v = 128 + (r() - .5) * 26; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 40; } g.putImageData(id, 0, 0); }
+  let bath, preset = 'gelgit', seed = 1 + Math.floor(Math.random() * 9000), ink = INKS[0], log = [], building = 0;
+  const render = () => { bath.draw(ctx, '#f3f1ea'); ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(grain, 0, 0); ctx.globalCompositeOperation = 'source-over'; window.dispatchEvent(new Event('marbled')); };
+  function pno(){ document.getElementById('pno').textContent = `Pattern ${preset === 'gelgit' ? 'Gel-git' : preset[0].toUpperCase() + preset.slice(1)}, no. ${String(seed).padStart(4, '0')}${log.length ? ', with ' + log.length + ' strokes of your own' : ''}. This is the pattern the binder follows.`; }
+  function build(){
+    bath = new Bath(W, H); log = []; const steps = recipe(preset, seed, W, H); const id = ++building;
+    if (reduce){ steps.forEach(s => apply(bath, s)); render(); pno(); return; }
+    let i = 0; const tick = () => { if (id !== building) return; for (let k = 0; k < 3 && i < steps.length; k++) apply(bath, steps[i++]); render(); if (i < steps.length) setTimeout(tick, 40); else pno(); };
+    tick();
+  }
+  window.MARBLE = { get canvas(){ return cv; } };
+  document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => { preset = b.dataset.preset; seed = 1 + Math.floor(Math.random() * 9000); document.querySelectorAll('[data-preset]').forEach(x => x.setAttribute('aria-pressed', x === b)); build(); });
+  document.querySelectorAll('[data-ink]').forEach(b => b.onclick = () => { ink = b.dataset.ink; document.querySelectorAll('[data-ink]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  document.getElementById('comb').onclick = () => { const s = ['comb', 0, 1, W / 40, Math.random() * 20, H * .05, 4]; apply(bath, s); log.push(s); render(); pno(); };
+  // click drops ink; a drag is a stylus
+  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
+  let down = null, moved = 0, pending = null;
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); down = pos(e); moved = 0; });
+  cv.addEventListener('pointermove', e => {
+    if (!down) return; const p = pos(e), dx = p[0] - down[0], dy = p[1] - down[1], L = Math.hypot(dx, dy); if (L < 6) return;
+    moved += L; const s = ['tine', down[0], down[1], dx / L, dy / L, Math.min(L * 1.6, 60), 7]; apply(bath, s); log.push(s); down = p;
+    if (!pending) pending = requestAnimationFrame(() => { pending = null; render(); });
+  });
+  cv.addEventListener('pointerup', e => { if (down && moved < 6){ const p = pos(e), s = ['drop', p[0], p[1], 22 + Math.random() * 20, ink]; apply(bath, s); log.push(s); render(); } down = null; pno(); });
+  cv.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); const s = ['drop', Math.random() * W, Math.random() * H, 30, ink]; apply(bath, s); log.push(s); render(); pno(); } });
+  cv.tabIndex = 0;
+  build();
+})();
+
+/* The order: the endpaper inside the cover is the tray's own pattern */
+(() => {
+  const ep = document.getElementById('endpaper'), ex = ep.getContext('2d'), src = document.getElementById('bath');
+  const size = () => { ep.width = ep.clientWidth * 2; ep.height = ep.clientHeight * 2; paint(); };
+  function paint(){ if (!ep.width) return; const sw = src.width, sh = src.height, scale = Math.max(ep.width / (sw * .6), ep.height / sh); ex.drawImage(src, 0, 0, sw, sh, 0, 0, sw * scale, sh * scale); }
+  addEventListener('marbled', paint); addEventListener('resize', size); size();
+  const form = document.getElementById('form');
+  const update = () => {
+    const f = new FormData(form), size = form.querySelector('[name=size]:checked'), cloth = form.querySelector('[name=cloth]:checked');
+    document.getElementById('price').textContent = '€' + size.dataset.price;
+    document.getElementById('cover').style.setProperty('--cloth', cloth.dataset.c);
+    document.getElementById('blabel').textContent = `${f.get('size')}, ${f.get('pages')}`;
+  };
+  form.addEventListener('change', update); update();
+  form.addEventListener('submit', e => { e.preventDefault(); document.getElementById('status').textContent = 'Noted with your pattern number. This template does not take orders yet: connect your shop.'; });
+})();
+</script>
+</body>
+</html>
