@@ -1,95 +1,87 @@
 # The recipe: how a new website is made from Design Atlas
 
-Every template in this repo was made the same way. This page is that way, written so you can make the next one. It follows [Design Atlas](https://github.com/Swarno1996/Design-Atlas) module 00 (reference point) and module 15 (signature); read those for the full rules.
+Every plate in this repo was made the same way. This page is that way, written so you can make the next one. It follows [Design Atlas](https://github.com/Swarno1996/Design-Atlas) module 00 (reference point) and module 15 (signature).
 
 ## The short version
 
-A website is the meeting of two things: **what the subject does** and **a word that is not about the subject**. The signature lives where they touch.
+The reference words name **the effect**: how the page looks, moves and answers the visitor. The subject says what the page is **for**. The effect is the core of the page, not an ornament in the hero.
 
 ```text
-subject's verb  x  word's mechanism  =  signature
-book a service     spiral that breathes   the hairspring you are paying to have regulated
-know if it's open  raking light           light on the frieze that follows the opening hours
-book a desk        pixel                  a pixel floor plan where each desk is a button
+crystal glass spiral   a glass helix you scroll down; every section hangs from it as a pane that swings to face you
+particle scatter       every picture is made of particles; a hand scatters them, scroll flies them into the next picture
+bas-relief             the page is one ceramic screen; the pointer raises the hidden picture through the glaze, then it heals
 ```
 
-A word on its own makes a theme. A subject on its own makes the average site of its category. The cross makes something another site could not copy.
+## 1. Write the effect in one line
 
-## 1. Write the brief card
+Before anything else, say what the words do on screen, in three parts:
 
-Copy this, fill every line, give it to Claude with Design Atlas installed.
+| Part | Question | Crystal glass spiral |
+|---|---|---|
+| What you see | What is the page made of? | A crystal helix with glass panes hanging on wires |
+| What scroll does | What changes as you move down? | The helix turns, the eye descends, the next pane swings round |
+| What the hand does | What answers the pointer or a finger? | The panes sway when the spiral turns and settle |
+
+If you cannot fill all three, the words are a mood, not an effect yet. Ask, or add a word.
+
+## 2. Fill the brief card
 
 ```text
-Build: a [Persuade | Operate | Read | Experience] [page | tool | site] for [subject, in one line],
+Build: a [Persuade | Operate | Read | Experience] page for [subject],
   so that [who] can [the one job].
 Keep: [what to keep from an existing design, or "nothing, new build"]
-Words: [three to five reference words]. From the subject: [two or three of its own materials].
-Works: [two to four real things to study: a site, a printed object, a tool, a film, a place]
-Anchor: [where one word meets what the subject does]
+Effect: [the words]. [The one line from step 1.]
+Works: [real things to study: a site, an object, a material, a film]
 Not this: [the first design anyone would make for this subject]
-Must have: [sections, facts and states the visitor needs]
-Floor: [constraints: stack, budget, accessibility, no third party code]
+Must have: [sections, facts and actions the visitor needs]
+Floor: [constraints: stack, budget, phones, reduced motion, no unchecked code]
 ```
-
-Each line has a reason:
 
 | Line | Why it is there |
 |---|---|
-| Build | The mode sets the rules (a tool is calm and dense; a landing page persuades). The job is the one thing the visitor came to do. |
+| Build | The mode sets the rules; the job is the one thing the visitor came to do. |
 | Keep | A design you like is refined, never replaced. |
-| Words | The reference point. Without it the model draws the most likely site, which is everyone's. |
-| From the subject | Words from the subject's own world (its tools, materials, paperwork) keep the design true. |
-| Works | Real things to study, so the words become mechanisms instead of decoration. |
-| Anchor | Ties the effect to the meaning, so it is a signature and not a costume. |
+| Effect | The reference point. Without it the model draws the most likely site, which is everyone's. |
+| Works | Real things to study, so the effect has detail, physics and material, not a filter. |
 | Not this | Names the rut out loud, so the build cannot slide back into it. |
-| Must have | What the visitor needs, regardless of style. |
-| Floor | What no style overrides. |
+| Must have | What the visitor needs, whatever the effect. |
+| Floor | What no effect overrides. |
 
-## 2. Translate the words into mechanisms
+## 3. Give the subject to the effect
 
-A word becomes a table: what it is, and what it does on the page. Write the table before any code.
+The effect carries the subject's own things: the panes carry the museum's works, the particles form the planetarium's shows, the glaze hides the studio's pots. Swap the subject's pictures in and the same effect becomes a different site.
 
-| Word | Paint (avoid) | Mechanism (use) |
-|---|---|---|
-| bas-relief | a stone texture behind text | letters as a height map, lit by a light whose angle means something |
-| glass | a frosted card | refraction of something with detail beneath it |
-| pixel | a pixel font on a normal page | the thing the visitor uses is drawn in pixels and still works |
-| marbling | a marble photo background | ink that spreads and combs by the real maths, and becomes the product |
+## 4. Build the effect alone first
 
-More words and their mechanisms are in [LEXICON.md](LEXICON.md).
+The effect is the part most likely to fail. Build it by itself in a real browser: the shader, the physics, the scroll mapping. Get it moving well, then build the page around it.
 
-## 3. Find the anchor
+Things that make it feel real rather than generated:
 
-List the subject's verbs (book, visit, choose, check, order, learn). List what each word can do (breathe, reveal, carve, glow, spread, point). Find the pair where the word's action *is* the subject's verb. That pair is the signature. One per site; everything else stays conventional, so it is easy to use.
-
-## 4. Build the risky part alone first
-
-The signature is the part most likely to fail: a shader, a simulation, a drawing. Build it alone, look at it in a real browser, fix it, then build the page around it.
+- **Physics, not tweens.** Springs and damping (panes that sway and settle, particles that return), not fixed animations.
+- **Material.** Light, refraction, gloss, grain: the glass bends what is behind it, the glaze has a highlight and crackle.
+- **The hand.** The pointer and the finger change it, and it remembers for a moment (the reveal heals, the hole closes).
+- **Scroll as travel.** Scrolling moves you through the effect, eased, not a slideshow.
 
 ## 5. Build the page, then hold it to the floor
 
-- Headline, one sentence and the main action visible at 1280 by 800.
-- Every effect has a still fallback and respects reduced motion; anything that moves longer than five seconds can be paused.
-- Real buttons and form controls under any drawing; keyboard paths; 44 pixel targets.
-- No invented reviews, logos or numbers. Placeholder facts are marked `data-fill` so they can be found and replaced.
-- No third party code you have not checked. These templates use none.
+- Text stays in HTML over or beside the effect, readable and selectable.
+- Phones get the effect too, lighter: fewer particles, lower pixel ratio, touch instead of hover.
+- Reduced motion keeps the page and drops the flight, sway and easing.
+- Third party code only after checking it: exact version, no install scripts, `npm audit`, kept in `vendor/`.
+- No invented reviews or numbers; example facts are marked `data-fill`.
 
-## 6. Review against the words and the purpose
+## 6. Review and record
 
-Look at it at desktop and phone widths. Ask: does the word show as a mechanism, not paint? Does the signature serve the job? Would the replication test pass: could a competitor in the same category use this page by changing the logo? If yes, the anchor is not tied to the subject yet.
-
-## 7. Record it
-
-Write `REFERENCES.md` next to the site (every template here has one). The next change starts from it instead of from nothing.
+Look at it moving, at desktop and phone width. Does the effect match the one line? Is it the core of the page? Then write `REFERENCES.md` beside it, so the next change starts from the same point.
 
 ## A worked example
 
-The words **crystal, glass, spiral** with a **watch repair bench**:
+Words: **crystal glass spiral**. Subject: **a glass museum's exhibition**.
 
-1. Subject verbs: book a service, get a quote, know it is in good hands.
-2. Word mechanisms: crystal refracts; glass magnifies what is under it; a spiral coils and uncoils.
-3. Cross: the spiral a watchmaker regulates is the hairspring; it coils and uncoils with every beat; the crystal over it is the watch's own glass.
-4. Signature: the balance and hairspring breathing under a domed, refracting crystal. The printout section shows the measure a service improves.
-5. Not this: dark luxury, brass on near black, a product photo on a gradient.
+1. One line: a glass helix runs down the page; scroll turns it and lowers the eye; each section hangs from it as a pane on two wires that swings round to face you, sways and settles.
+2. Works: glass mobiles hung on wire; leaded, fused, blown and dichroic glass.
+3. Subject in the effect: each pane carries one work of the exhibition.
+4. Effect alone first: helix, transmission material, scroll to angle mapping, spring per pane.
+5. Not this: a carousel of artwork photos.
 
-The result is [templates/hairspring](templates/hairspring/).
+The result is [templates/crystal-glass-spiral](templates/crystal-glass-spiral/).

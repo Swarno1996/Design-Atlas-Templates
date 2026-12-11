@@ -6,6 +6,8 @@
 
 A coworking space where the floor plan, drawn in pixels, is the booking form. Free desks glow, taken desks have someone at them, daylight from the north windows leans with the hour. Pick a day, click a desk, book it.
 
+> An early study from 0.1, built before the effect first method. Kept for reference; see the main plates for the current way of working.
+
 | | |
 |---|---|
 | Mode | Persuade with a working tool, place |
@@ -35,6 +37,7 @@ Floor: real buttons over the canvas, arrow keys between desks, 44px targets in t
 1. Copy this folder. Open `index.html`; it runs from any static host, no build step.
 2. Replace every element marked `data-fill`: prices, hours, addresses and example data are placeholders.
 3. Tokens are the CSS custom properties at the top of the file, named after the subject's own materials.
-4. Keep `REFERENCES.md` beside it. With Design Atlas installed, ask Claude to change the template and it starts from this reference point instead of from nothing.
+4. Templates that use three.js load it from `../../vendor/three` through an import map; copy that folder too and fix the path.
+5. Keep `REFERENCES.md` beside it. With Design Atlas installed, ask Claude to change the template and it starts from this reference point instead of from nothing.
 
 ![Pixel Desk, phone](../../assets/shots/pixel-desk-phone.jpg)

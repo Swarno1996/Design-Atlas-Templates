@@ -6,6 +6,8 @@
 
 A working tool for a beekeeping cooperative. The hives that need a look today come first, with the reason in beekeeping terms. Each hive is drawn as ten frames filled to the stores its scale reports, so the grid reads like opening the boxes. The chart marks the linden flow and the drop that means a swarm.
 
+> An early study from 0.1, built before the effect first method. Kept for reference; see the main plates for the current way of working.
+
 | | |
 |---|---|
 | Mode | Operate |
@@ -35,6 +37,7 @@ Floor: status by icon and words as well as colour, tabular figures, one family.
 1. Copy this folder. Open `index.html`; it runs from any static host, no build step.
 2. Replace every element marked `data-fill`: prices, hours, addresses and example data are placeholders.
 3. Tokens are the CSS custom properties at the top of the file, named after the subject's own materials.
-4. Keep `REFERENCES.md` beside it. With Design Atlas installed, ask Claude to change the template and it starts from this reference point instead of from nothing.
+4. Templates that use three.js load it from `../../vendor/three` through an import map; copy that folder too and fix the path.
+5. Keep `REFERENCES.md` beside it. With Design Atlas installed, ask Claude to change the template and it starts from this reference point instead of from nothing.
 
 ![Apiary, phone](../../assets/shots/apiary-phone.jpg)

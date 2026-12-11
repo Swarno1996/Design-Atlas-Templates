@@ -6,6 +6,8 @@
 
 A one screen cinema at night. A beam leaves the booth glass and lands on the next showing on the letter board, with dust visible only inside the light. Point at another showing and the beam swings to it. This week runs along an orange film base with sprocket holes.
 
+> An early study from 0.1, built before the effect first method. Kept for reference; see the main plates for the current way of working.
+
 | | |
 |---|---|
 | Mode | Persuade, place |
@@ -34,6 +36,7 @@ Floor: the beam is decoration, the rows are buttons, reduced motion stills every
 1. Copy this folder. Open `index.html`; it runs from any static host, no build step.
 2. Replace every element marked `data-fill`: prices, hours, addresses and example data are placeholders.
 3. Tokens are the CSS custom properties at the top of the file, named after the subject's own materials.
-4. Keep `REFERENCES.md` beside it. With Design Atlas installed, ask Claude to change the template and it starts from this reference point instead of from nothing.
+4. Templates that use three.js load it from `../../vendor/three` through an import map; copy that folder too and fix the path.
+5. Keep `REFERENCES.md` beside it. With Design Atlas installed, ask Claude to change the template and it starts from this reference point instead of from nothing.
 
 ![Projection Room, phone](../../assets/shots/projection-room-phone.jpg)

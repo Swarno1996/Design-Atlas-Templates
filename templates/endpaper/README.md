@@ -6,6 +6,8 @@
 
 A bindery where the visitor marbles the endpaper of the notebook they order. Ink drops spread and push the earlier colours aside, a drag draws a stylus through them, a comb makes gel-git or nonpareil. The pattern goes inside the cover in the order form.
 
+> An early study from 0.1, built before the effect first method. Kept for reference; see the main plates for the current way of working.
+
 | | |
 |---|---|
 | Mode | Persuade, physical product made to order |
@@ -35,6 +37,7 @@ Floor: keyboard can drop ink, the canvas is labelled, reduced motion skips the b
 1. Copy this folder. Open `index.html`; it runs from any static host, no build step.
 2. Replace every element marked `data-fill`: prices, hours, addresses and example data are placeholders.
 3. Tokens are the CSS custom properties at the top of the file, named after the subject's own materials.
-4. Keep `REFERENCES.md` beside it. With Design Atlas installed, ask Claude to change the template and it starts from this reference point instead of from nothing.
+4. Templates that use three.js load it from `../../vendor/three` through an import map; copy that folder too and fix the path.
+5. Keep `REFERENCES.md` beside it. With Design Atlas installed, ask Claude to change the template and it starts from this reference point instead of from nothing.
 
 ![Endpaper, phone](../../assets/shots/endpaper-phone.jpg)

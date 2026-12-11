@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanging Light, an exhibition of glass</title>
+<meta name="description" content="A glass museum's exhibition page: a crystal spiral turns as you scroll, and every section hangs from it as a pane of glass.">
+<meta name="theme-color" content="#1b2142">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%231b2142%22/%3E%3Cpath d=%22M16 3c6 3 6 7 0 10s-6 7 0 10%22 fill=%22none%22 stroke=%22%23dfe8ff%22 stroke-width=%222.2%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<script type="importmap">{ "imports": { "three": "../../vendor/three/three.module.js" } }</script>
+<style>
+/* Crystal glass spiral: a glass helix hangs through the page; each section is a pane hanging from it.
+   Scrolling turns the spiral and lowers the eye, so the next pane swings round to face you. */
+:root{--dusk:#1b2142;--dusk-2:#2c3566;--ink:#f3f5fb;--ink-2:#c3c9e0;--frost:#dfe8ff;--focus:#ffd8a8;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip;background:var(--dusk);color:var(--ink)}
+body{font:400 1.0625rem/1.6 "Work Sans",system-ui,sans-serif}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+a{color:var(--frost)}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;z-index:9}.skip:focus{left:8px}
+#stage{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
+.wrap{position:relative;z-index:1;width:min(1320px,100% - 56px);margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.mark{font:500 1.2rem/1 Newsreader,serif;text-decoration:none;color:var(--ink)}
+.mark i{font-weight:400}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{text-decoration:underline}
+h1,h2{font-family:Newsreader,serif;font-weight:400;margin:0;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(3rem,7vw,6.6rem);letter-spacing:-.02em}
+h1 i,h2 i{font-weight:400}
+h2{font-size:clamp(2.2rem,4.4vw,4rem);letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}
+section{min-height:115svh;display:grid;align-content:center;padding:96px 0}
+.col{max-width:430px;padding:28px 30px 30px;background:rgba(20,25,52,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:4px;box-shadow:inset 0 0 0 1px rgba(223,232,255,.16)}
+.hero .col{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;padding:0;max-width:640px}
+.col .no{font-size:.9rem;color:var(--frost);margin-bottom:12px;font-variant-numeric:tabular-nums}
+.col p{margin-top:16px;color:var(--ink-2)}
+.hero p{font-size:1.25rem;max-width:34ch}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;margin-top:26px;border-radius:999px;background:var(--frost);color:#141a38;text-decoration:none;font-weight:500;transition:transform .12s ease-out,background-color .15s ease-out}
+.btn:hover{background:#fff}.btn:active{transform:scale(.97)}
+.scrollcue{margin-top:40px;font-size:.92rem;color:var(--ink-2);display:flex;align-items:center;gap:10px}
+.scrollcue i{width:1px;height:42px;background:linear-gradient(var(--frost),transparent)}
+footer{position:relative;z-index:1;width:min(1320px,100% - 56px);margin:0 auto;padding:32px 0 48px;color:var(--ink-2);font-size:.9rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:760px){nav{display:none} section{align-content:end;padding-bottom:48px} .col{max-width:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="wrap"><header><a class="mark" href="#">Glass Museum <i>Lauscha Hall</i></a><nav aria-label="Main"><ul><li><a href="#works">The works</a></li><li><a href="#visit">Visit</a></li></ul></nav></header></div>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="h1"><div class="col">
+    <h1 id="h1">Hanging <i>Light</i></h1>
+    <p>Twelve panes of glass hung from one crystal spiral, three storeys high. An exhibition you walk down, turning.</p>
+    <a class="btn" href="#visit">Plan a visit</a>
+    <p class="scrollcue" aria-hidden="true"><i></i>Scroll to turn the spiral</p></div>
+  </section>
+  <section id="works" aria-labelledby="h-1"><div class="col"><p class="no">Pane 1 of 4</p><h2 id="h-1">Leaded <i>cathedral</i></h2><p>Coloured glass cut by hand and set in lead came, the oldest way of making a window, hung where you can walk round it.</p></div></section>
+  <section aria-labelledby="h-2"><div class="col"><p class="no">Pane 2 of 4</p><h2 id="h-2">Evening, <i>fused</i></h2><p>Seven sheets fired together at 800 °C until the layers flowed into one sunset.</p></div></section>
+  <section aria-labelledby="h-3"><div class="col"><p class="no">Pane 3 of 4</p><h2 id="h-3">Three <i>blown</i> vessels</h2><p>Gathered from the furnace on one pipe each, and photographed through the glass they were blown beside.</p></div></section>
+  <section aria-labelledby="h-4"><div class="col"><p class="no">Pane 4 of 4</p><h2 id="h-4">Dichroic <i>water</i></h2><p>A coating thinner than light itself: it turns blue as you face it and gold as you pass.</p></div></section>
+  <section id="visit" aria-labelledby="h-v"><div class="col"><p class="no">Visit</p><h2 id="h-v">Until the end of <i>April</i></h2>
+    <p data-fill>Tuesday to Sunday, 10:00 to 18:00. Tickets €12, under 18 free. Address to add.</p><a class="btn" href="mailto:hall@example.com">Book a time</a></div></section>
+</main>
+<footer><span>Glass Museum Lauscha Hall</span><span>A Design Atlas template. The museum, works and prices are examples.</span></footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from '../../vendor/three/RoomEnvironment.js';
+const canvas = document.getElementById('stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, small = innerWidth < 760;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+const camera = new THREE.PerspectiveCamera(small ? 52 : 38, innerWidth / innerHeight, .1, 200); scene.add(camera);
+
+/* a painted dusk behind everything, so the glass has colour to bend */
+function canvasTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+const sky = canvasTex(1024, 1024, (g, w, h) => {
+  const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#141a38'); bg.addColorStop(.55, '#2f3a73'); bg.addColorStop(1, '#8d6a8f'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  [[.75, .3, .28, 'rgba(255,170,120,.55)'], [.2, .65, .3, 'rgba(110,180,255,.45)'], [.6, .85, .35, 'rgba(255,120,170,.35)'], [.35, .15, .2, 'rgba(200,140,255,.35)']].forEach(([x, y, r, c]) => { const gr = g.createRadialGradient(x * w, y * h, 1, x * w, y * h, r * w); gr.addColorStop(0, c); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+});
+const back = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: sky, toneMapped: false, depthWrite: false }));
+back.position.z = -40; camera.add(back);
+
+/* the spiral: a glass helix */
+const TURNS = 2.6, HEIGHT = 26, RAD = 2.6;
+class Helix extends THREE.Curve { getPoint(t, o = new THREE.Vector3()){ const a = t * TURNS * Math.PI * 2; return o.set(Math.cos(a) * RAD, HEIGHT / 2 - t * HEIGHT, Math.sin(a) * RAD); } }
+const helix = new Helix();
+const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: .04, transmission: 1, thickness: .9, ior: 1.52, iridescence: .45, iridescenceIOR: 1.3, envMapIntensity: 1.4, clearcoat: 1, clearcoatRoughness: .05, attenuationColor: new THREE.Color('#cfe1ff'), attenuationDistance: 3 });
+const spiral = new THREE.Group(); scene.add(spiral);
+spiral.add(new THREE.Mesh(new THREE.TubeGeometry(helix, 600, .16, 24, false), glass));
+// beads of crystal along the spiral, cut with flat facets
+const bead = new THREE.IcosahedronGeometry(.32, 0);
+for (let i = 0; i <= 26; i++){ const m = new THREE.Mesh(bead, glass); m.position.copy(helix.getPoint(i / 26)); m.rotation.set(i, i * 2, i * .5); spiral.add(m); }
+
+/* the panes: each section is a sheet of glass with its picture inside, hung on two wires */
+const art = [
+  canvasTex(1024, 720, (g, w, h) => { // leaded glass: cells of colour, lead between them
+    let s = 9; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; const pts = Array.from({ length: 70 }, () => [r() * w, r() * h]);
+    const cols = ['#b3263a', '#1f4fa3', '#d9a62b', '#2e8a5c', '#7a3fa0', '#e8e0c8', '#c4602a'];
+    const img = g.createImageData(w, h); const owner = new Int16Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){ let b = 0, d1 = 1e9, d2 = 1e9; pts.forEach((p, k) => { const d = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (d < d1){ d2 = d1; d1 = d; b = k; } else if (d < d2) d2 = d; });
+      const edge = Math.sqrt(d2) - Math.sqrt(d1) < 7; const c = edge ? [38, 38, 42] : cols[b % cols.length].match(/\w\w/g).map(v => parseInt(v, 16)); const sh = edge ? 1 : .8 + .4 * ((x + y * 1.3) % 97) / 97; const i = (y * w + x) * 4; img.data[i] = c[0] * sh; img.data[i + 1] = c[1] * sh; img.data[i + 2] = c[2] * sh; img.data[i + 3] = 255; }
+    g.putImageData(img, 0, 0);
+  }),
+  canvasTex(1024, 720, (g, w, h) => { // fused sunset in bands
+    ['#2b1d4f', '#5a2a6a', '#a3376b', '#e05f4e', '#f59a45', '#f7c96a', '#fbe7b0'].forEach((c, i, a) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, h * i / a.length); for (let x = 0; x <= w; x += 16) g.lineTo(x, h * i / a.length + Math.sin(x * .01 + i) * 14); g.lineTo(w, h); g.lineTo(0, h); g.fill(); });
+    const sun = g.createRadialGradient(w * .62, h * .62, 10, w * .62, h * .62, 160); sun.addColorStop(0, 'rgba(255,250,225,1)'); sun.addColorStop(1, 'rgba(255,220,150,0)'); g.fillStyle = sun; g.fillRect(0, 0, w, h);
+  }),
+  canvasTex(1024, 720, (g, w, h) => { // three blown vessels on a dark ground, each lit from behind
+    const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#0e1620'); bg.addColorStop(1, '#1d2a36'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    [[260, '#38b6a0', 1], [520, '#e2a33a', 1.25], [780, '#5c7fe0', .9]].forEach(([x, c, s]) => { g.save(); g.translate(x, 600); g.scale(s, s);
+      const gr = g.createRadialGradient(-30, -170, 10, 0, -150, 160); gr.addColorStop(0, '#ffffff'); gr.addColorStop(.25, c); gr.addColorStop(1, 'rgba(0,0,0,.2)'); g.fillStyle = gr;
+      g.beginPath(); g.moveTo(-40, 0); g.bezierCurveTo(-150, -60, -140, -250, -40, -300); g.lineTo(-30, -390); g.lineTo(30, -390); g.lineTo(40, -300); g.bezierCurveTo(140, -250, 150, -60, 40, 0); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-70, -240); g.quadraticCurveTo(-110, -150, -80, -60); g.stroke(); g.restore(); });
+  }),
+  canvasTex(1024, 720, (g, w, h) => { // dichroic: thin film colours in waves
+    for (let y = 0; y < h; y += 3) for (let x = 0; x < w; x += 3){ const t = Math.sin(x * .012 + Math.sin(y * .02) * 2) + Math.cos(y * .015 - x * .004); const k = Math.max(0, Math.min(1, (t + 1.6) / 3.2)), m = (a, b) => Math.round(a + (b - a) * k); g.fillStyle = `rgb(${m(28, 236)},${m(52, 186)},${m(150, 82)})`; g.fillRect(x, y, 3, 3); }
+  }),
+];
+const PANE_W = 3.4, PANE_H = 2.4, paneGeo = new THREE.BoxGeometry(PANE_W, PANE_H, .14), picGeo = new THREE.PlaneGeometry(PANE_W * .9, PANE_H * .9);
+const paneGlass = glass.clone(); paneGlass.thickness = .3; paneGlass.iridescence = .25;
+const wireMat = new THREE.MeshBasicMaterial({ color: 0xdfe8ff, transparent: true, opacity: .6 });
+const STOPS = [.1, .32, .54, .76];       // where along the spiral each pane hangs
+const panes = STOPS.map((t, i) => {
+  const anchor = helix.getPoint(t), a = Math.atan2(anchor.z, anchor.x);
+  const pivot = new THREE.Group(); pivot.position.copy(anchor); pivot.rotation.y = -a + Math.PI / 2; spiral.add(pivot);
+  const hang = new THREE.Group(); pivot.add(hang);
+  const pane = new THREE.Mesh(paneGeo, paneGlass); pane.position.set(0, -1.1 - PANE_H / 2, .9); hang.add(pane);
+  const pic = new THREE.Mesh(picGeo, new THREE.MeshBasicMaterial({ map: art[i], toneMapped: false })); pic.position.set(0, 0, 0); pane.add(pic);
+  [-1, 1].forEach(sx => { const from = new THREE.Vector3(0, 0, 0), to = new THREE.Vector3(sx * PANE_W * .4, -1.1, .9); const len = from.distanceTo(to);
+    const wire = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, len, 4), wireMat); wire.position.copy(from.clone().add(to).multiplyScalar(.5)); wire.lookAt(to); wire.rotateX(Math.PI / 2); hang.add(wire); });
+  return { t, a, hang, swing: 0, vel: 0, twist: 0, tv: 0 };
+});
+scene.add(new THREE.AmbientLight(0xffffff, .2));
+
+/* scroll maps to a place on the spiral: the camera descends, the spiral turns the pane to face it */
+const secs = [...document.querySelectorAll('main section')];
+function progress(){ const max = document.documentElement.scrollHeight - innerHeight; return max > 0 ? scrollY / max : 0; }
+function stopFor(p){ // hero sits above the first pane; each section centres its pane; visit looks up the spiral
+  const k = p * (secs.length - 1); const i = Math.floor(k), f = k - i, seq = [0, ...STOPS, .92]; const a = seq[Math.min(i, seq.length - 1)], b = seq[Math.min(i + 1, seq.length - 1)];
+  const e = f < .5 ? 4 * f ** 3 : 1 - (-2 * f + 2) ** 3 / 2; return a + (b - a) * e; }
+let cur = stopFor(progress()), lastAngle = null;
+function size(){ camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false);
+  const d = 40, hgt = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * d; back.scale.set(hgt * camera.aspect * 1.1, hgt * 1.1, 1); }
+size(); addEventListener('resize', size);
+
+let prev = performance.now(), t = 0;
+function frame(now){
+  const dt = Math.min((now - prev) / 1000, .05); prev = now; t += dt;
+  const goal = stopFor(progress()); cur += (goal - cur) * (reduce ? 1 : 1 - Math.pow(.0015, dt));
+  const p = helix.getPoint(cur), ang = Math.atan2(p.z, p.x);
+  const targetRot = ang - Math.PI / 2 + (small ? 0 : .22);           // the facing pane sits right of the text
+  const angVel = lastAngle === null ? 0 : (targetRot - lastAngle) / Math.max(dt, 1e-3); lastAngle = targetRot;
+  spiral.rotation.y = targetRot;
+  camera.position.set(small ? 0 : -2.1, p.y - (small ? 3 : 1.6), small ? 13 : 11.5); camera.lookAt(small ? 0 : -2.1, p.y - (small ? 4.6 : 2.3), 0);
+  // panes swing against the turn and settle like glass on wire
+  if (!reduce) panes.forEach(pn => { const k = 18, c = 3.2;
+    pn.vel += (-angVel * .9 - k * pn.swing - c * pn.vel) * dt; pn.swing += pn.vel * dt;
+    pn.tv += (-angVel * .5 - 10 * pn.twist - 2.4 * pn.tv) * dt; pn.twist += pn.tv * dt;
+    const idle = reduce ? 0 : Math.sin(t * .9 + pn.t * 20) * .02;
+    pn.hang.rotation.x = THREE.MathUtils.clamp(pn.swing * .25, -.35, .35) + idle; pn.hang.rotation.y = THREE.MathUtils.clamp(pn.twist * .35, -.6, .6); });
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

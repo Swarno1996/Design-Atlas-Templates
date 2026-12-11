@@ -1,6 +1,6 @@
 # Ideas: combinations not built yet
 
-Seeds for the next plates. Each one is a subject, its job, the words, and the anchor where they meet. None of these is built; pick one, fill the brief card from [RECIPE.md](RECIPE.md) and build it.
+Seeds for the next plates: a subject, its job, words, and where they meet. None is built. Before building, write the words as an effect in one line (what you see, what scroll does, what the hand does), as [RECIPE.md](RECIPE.md) says; the anchor column is a starting point for that line.
 
 | Subject | Visitor's job | Words | Anchor |
 |---|---|---|---|

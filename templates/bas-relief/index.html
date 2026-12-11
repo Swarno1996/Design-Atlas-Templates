@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Cobalt, porcelain made by hand</title>
+<meta name="description" content="A porcelain studio. The whole page is a glazed ceramic screen: move across it and the pictures underneath rise through the glaze.">
+<meta name="theme-color" content="#eeece6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23eeece6%22/%3E%3Cpath d=%22M9 22c2-9 12-9 14 0%22 fill=%22none%22 stroke=%22%231f3f8f%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<script type="importmap">{ "imports": { "three": "../../vendor/three/three.module.js" } }</script>
+<style>
+/* Bas-relief: the page is one glazed porcelain screen. Pictures sleep under the glaze;
+   the pointer pushes them up into relief, and the glaze closes over them again. */
+:root{--glaze:#eeece6;--cobalt:#1f3f8f;--cobalt-2:#16306f;--cobalt-wash:rgba(31,63,143,.08);--ink:#1d2433;--focus:#1f3f8f;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip;background:var(--glaze);color:var(--ink)}
+body{font:400 1.0625rem/1.6 Karla,system-ui,sans-serif}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+a{color:var(--cobalt)}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:9}.skip:focus{left:8px}
+#glaze{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;touch-action:pan-y}
+.wrap{position:relative;z-index:1;width:min(1280px,100% - 56px);margin-inline:auto;pointer-events:none}
+.wrap a,.wrap button,.wrap form,.wrap nav{pointer-events:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.mark{font:400 1.25rem/1 "Young Serif",serif;color:var(--cobalt);text-decoration:none}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:500;color:var(--cobalt)}
+nav a:hover{text-decoration:underline}
+h1,h2{font-family:"Young Serif",serif;font-weight:400;color:var(--cobalt);margin:0;line-height:1.02;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(3rem,8.4vw,8.2rem);letter-spacing:-.02em}
+h2{font-size:clamp(2.2rem,5vw,4.4rem);letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}
+section{min-height:100svh;display:grid;align-content:center;padding:96px 0}
+.hero{min-height:calc(100svh - 72px);align-content:end;padding-bottom:12vh}
+.hero p{margin-top:22px;max-width:30ch;font-size:1.3rem;color:#2b3550}
+.hint{margin-top:34px;display:inline-flex;align-items:center;gap:12px;font-size:.95rem;color:var(--cobalt)}
+.hint i{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--cobalt);position:relative}
+.hint i::after{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--cobalt);animation:press 2.4s ease-in-out infinite}
+@keyframes press{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1);opacity:1}}
+.block{max-width:440px}
+.right .block{justify-self:end}
+.block .no{font-weight:600;color:var(--cobalt);font-size:.95rem;margin-bottom:14px}
+.block p{margin-top:18px;color:#2b3550}
+.block ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:6px;color:#2b3550}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin-top:26px;border-radius:999px;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:600;transition:background-color .15s ease-out,transform .12s ease-out}
+.btn:hover{background:var(--cobalt-2)}.btn:active{transform:scale(.97)}
+.btn.line{background:transparent;color:var(--cobalt);box-shadow:inset 0 0 0 1.5px var(--cobalt)}
+.btn.line:hover{background:var(--cobalt-wash)}
+footer{position:relative;z-index:1;width:min(1280px,100% - 56px);margin:0 auto;padding:40px 0 48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#3b4560;font-size:.92rem}
+.nogl #glaze{display:none}
+.nogl body{background:radial-gradient(circle at 70% 40%,#fff,var(--glaze) 60%)}
+@media (max-width:700px){nav{display:none}.right .block{justify-self:start}.wrap{width:calc(100% - 40px)}}
+@media (prefers-reduced-motion:reduce){.hint i::after{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="glaze" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header><a class="mark" href="#">Atelier Cobalt</a>
+    <nav aria-label="Main"><ul><li><a href="#vessels">Vessels</a></li><li><a href="#tiles">Relief tiles</a></li><li><a href="#classes">Classes</a></li></ul></nav>
+  </header>
+</div>
+<main id="main" class="wrap">
+  <section class="hero" data-image="0" aria-labelledby="h1">
+    <h1 id="h1">Porcelain, made by hand</h1>
+    <p>Thrown, carved and glazed in one studio. Everything on this page is under the glaze.</p>
+    <p class="hint" aria-hidden="true"><i></i>Move across the glaze to raise what is beneath it</p>
+  </section>
+  <section class="right" id="vessels" data-image="1" aria-labelledby="h-v">
+    <div class="block"><p class="no">Vessels</p><h2 id="h-v">Fired twice, glazed once</h2>
+      <p>Bowls, jars and bottles in celadon, tenmoku and copper red, from a kiln opening every second month.</p>
+      <a class="btn" href="#classes">See the next kiln opening</a></div>
+  </section>
+  <section id="tiles" data-image="2" aria-labelledby="h-t">
+    <div class="block"><p class="no">Relief tiles</p><h2 id="h-t">A landscape you can run a hand across</h2>
+      <p>Commissioned tiles carved in low relief: a view from your window, a coastline, a map of a walk.</p>
+      <a class="btn line" href="#classes">Ask about a commission</a></div>
+  </section>
+  <section class="right" id="classes" data-image="3" aria-labelledby="h-c">
+    <div class="block"><p class="no">Classes</p><h2 id="h-c">Four evenings at the wheel</h2>
+      <ul data-fill><li>Thursdays, 18:00 to 21:00</li><li>Six places, clay and two firings included</li><li>€220 for the four evenings</li></ul>
+      <a class="btn" href="mailto:studio@example.com">Book a place</a></div>
+  </section>
+</main>
+<footer><span>Atelier Cobalt</span><span>A Design Atlas template. The studio, prices and pictures are examples.</span></footer>
+
+<script type="module">
+import * as THREE from 'three';
+const canvas = document.getElementById('glaze');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hold = new URLSearchParams(location.search).has('hold');   // ?hold keeps the reveal open, for stills
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' }); }
+catch (e) { document.documentElement.classList.add('nogl'); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+/* ---------- the pictures under the glaze, painted in code (swap any of them for a photograph) ---------- */
+const S = 1024;
+function paint(fn){ const c = document.createElement('canvas'); c.width = c.height = S; fn(c.getContext('2d')); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t; }
+let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function vessel(g, cx, base, w, h, profile, colA, colB, lip){
+  // a vessel drawn as a turned profile, shaded like a glazed round body
+  const pts = []; for (let i = 0; i <= 40; i++){ const t = i / 40; pts.push([profile(t) * w, base - t * h]); }
+  g.beginPath(); g.moveTo(cx - pts[0][0], pts[0][1]); pts.forEach(p => g.lineTo(cx - p[0], p[1])); for (let i = pts.length - 1; i >= 0; i--) g.lineTo(cx + pts[i][0], pts[i][1]); g.closePath();
+  const gr = g.createLinearGradient(cx - w, 0, cx + w, 0); gr.addColorStop(0, colB); gr.addColorStop(.35, colA); gr.addColorStop(.55, colA); gr.addColorStop(1, colB);
+  g.fillStyle = gr; g.fill();
+  g.save(); g.clip(); const hl = g.createRadialGradient(cx - w * .35, base - h * .62, 2, cx - w * .35, base - h * .62, w * .55); hl.addColorStop(0, 'rgba(255,255,255,.75)'); hl.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = hl; g.fillRect(cx - w, base - h, w * 2, h);
+  if (lip){ g.fillStyle = lip; g.fillRect(cx - w, base - h * 1.02, w * 2, h * .07); } g.restore();
+}
+const images = [
+  paint(g => { // the studio's mark: a cobalt bowl seen from above, rings of throwing marks
+    const bg = g.createRadialGradient(S / 2, S / 2, 10, S / 2, S / 2, S * .7); bg.addColorStop(0, '#9fb2dc'); bg.addColorStop(1, '#3d5596'); g.fillStyle = bg; g.fillRect(0, 0, S, S);
+    for (let r = 420; r > 30; r -= 14){ g.strokeStyle = `rgba(${150 + (r % 3) * 20},${170 + (r % 5) * 10},230,${.25 + (r % 28 === 0 ? .4 : 0)})`; g.lineWidth = 5 + (r % 3) * 2; g.beginPath(); g.ellipse(S / 2 + Math.sin(r) * 3, S / 2 + Math.cos(r * .7) * 3, r, r * .98, 0, 0, Math.PI * 2); g.stroke(); }
+    const c = g.createRadialGradient(S / 2 - 60, S / 2 - 60, 10, S / 2, S / 2, 300); c.addColorStop(0, '#e9eefc'); c.addColorStop(.5, '#6f88c8'); c.addColorStop(1, 'rgba(31,63,143,0)'); g.fillStyle = c; g.beginPath(); g.arc(S / 2, S / 2, 300, 0, Math.PI * 2); g.fill();
+  }),
+  paint(g => { // a still life of three vessels on a shelf
+    const bg = g.createLinearGradient(0, 0, 0, S); bg.addColorStop(0, '#b9a891'); bg.addColorStop(1, '#7d6b58'); g.fillStyle = bg; g.fillRect(0, 0, S, S);
+    g.fillStyle = '#6a5845'; g.fillRect(0, 760, S, 264); g.fillStyle = '#8c7760'; g.fillRect(0, 752, S, 12);
+    vessel(g, 300, 760, 140, 420, t => .55 + .45 * Math.sin(Math.min(1, t * 1.25) * Math.PI) * (1 - t * .5) - (t > .86 ? (t - .86) * 1.6 : 0), '#9fc2a6', '#3f6650', '#d8e7d6');          // celadon jar
+    vessel(g, 600, 760, 90, 520, t => .9 * (1 - t) ** 1.6 + .18 + (t > .9 ? (t - .9) * 3 : 0), '#4a2a1a', '#120a07', '#b5652e');                                                       // tenmoku bottle
+    vessel(g, 830, 760, 150, 220, t => .62 + .38 * Math.sin(t * Math.PI * .9), '#c2453a', '#5d1712', '#e8a28e');                                                                      // copper red bowl
+  }),
+  paint(g => { // a coastline in relief: ridges fade into haze over water
+    const sky = g.createLinearGradient(0, 0, 0, S * .6); sky.addColorStop(0, '#f4d9b0'); sky.addColorStop(1, '#e6a678'); g.fillStyle = sky; g.fillRect(0, 0, S, S);
+    g.fillStyle = '#fff3dc'; g.beginPath(); g.arc(700, 300, 70, 0, Math.PI * 2); g.fill();
+    for (let k = 0; k < 5; k++){
+      const y0 = 360 + k * 70, a = .35 + k * .16, col = [`rgba(170,120,120,${a})`, `rgba(130,92,105,${a})`, `rgba(95,70,90,${a})`, `rgba(62,52,72,${a})`, `rgba(34,32,48,1)`][k];
+      g.fillStyle = col; g.beginPath(); g.moveTo(0, S); for (let x = 0; x <= S; x += 8){ const y = y0 - 80 * Math.abs(Math.sin(x * .004 * (k + 1) + k)) - 40 * Math.sin(x * .013 + k * 2) - 18 * Math.sin(x * .05 + k); g.lineTo(x, y); } g.lineTo(S, S); g.fill();
+    }
+    g.fillStyle = 'rgba(40,52,78,.9)'; g.fillRect(0, 800, S, 224);
+    for (let i = 0; i < 90; i++){ g.fillStyle = `rgba(255,230,200,${.1 + rnd() * .25})`; g.fillRect(560 + (rnd() - .5) * 300, 810 + rnd() * 200, 20 + rnd() * 80, 3); }
+  }),
+  paint(g => { // a koi pond: three fish and lily pads over dark water
+    const bg = g.createRadialGradient(S / 2, S / 2, 50, S / 2, S / 2, S * .75); bg.addColorStop(0, '#5f9590'); bg.addColorStop(1, '#2a5550'); g.fillStyle = bg; g.fillRect(0, 0, S, S);
+    for (let i = 0; i < 7; i++){ g.strokeStyle = 'rgba(160,210,200,.12)'; g.lineWidth = 3; g.beginPath(); g.arc(220 + i * 90, 260 + (i % 3) * 190, 30 + i * 9, 0, Math.PI * 2); g.stroke(); }
+    [[180, 760, 90], [820, 220, 110], [860, 820, 70]].forEach(([x, y, r]) => { g.fillStyle = '#3f6b3a'; g.beginPath(); g.moveTo(x, y); g.arc(x, y, r, .3, Math.PI * 2); g.closePath(); g.fill(); g.strokeStyle = '#5e8f52'; g.lineWidth = 4; for (let k = 0; k < 6; k++){ g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(k + .6) * r * .9, y + Math.sin(k + .6) * r * .9); g.stroke(); } });
+    const koi = (x, y, a, s, body, spots) => { g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s);
+      g.fillStyle = body; g.beginPath(); g.moveTo(-150, 0); g.bezierCurveTo(-90, -70, 90, -60, 140, 0); g.bezierCurveTo(90, 60, -90, 70, -150, 0); g.fill();
+      g.beginPath(); g.moveTo(-140, 0); g.lineTo(-230, -60); g.quadraticCurveTo(-200, 0, -230, 60); g.closePath(); g.fill();
+      g.fillStyle = spots; [[-40, -10, 40], [40, 12, 30], [90, -8, 22]].forEach(([sx, sy, sr]) => { g.beginPath(); g.ellipse(sx, sy, sr, sr * .7, .3, 0, Math.PI * 2); g.fill(); });
+      g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(-20, -22, 70, 10, 0, 0, Math.PI * 2); g.fill(); g.restore(); };
+    koi(420, 420, .5, 1.3, '#f3f1ea', '#e0561f'); koi(640, 640, -2.4, 1.1, '#f08a2c', '#1a1a1a'); koi(330, 760, -.3, .9, '#efe9dc', '#c9341a');
+  }),
+];
+
+/* ---------- the reveal: the pointer presses into a mask that heals over time ---------- */
+const MS = 512;
+const rtOpts = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false };
+let rtA = new THREE.WebGLRenderTarget(MS, MS, rtOpts), rtB = new THREE.WebGLRenderTarget(MS, MS, rtOpts);
+const quad = new THREE.PlaneGeometry(2, 2), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const maskMat = new THREE.ShaderMaterial({
+  uniforms: { prev: { value: null }, a: { value: new THREE.Vector2(-9, -9) }, b: { value: new THREE.Vector2(-9, -9) }, r: { value: .09 }, decay: { value: .97 }, aspect: { value: 1 }, amt: { value: 1 } },
+  vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader: `precision highp float;varying vec2 v;uniform sampler2D prev;uniform vec2 a,b;uniform float r,decay,aspect,amt;
+    float seg(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/max(dot(ba,ba),1e-6),0.,1.);return length(pa-ba*h);}
+    void main(){ float m=texture2D(prev,v).r*decay;
+      vec2 s=vec2(aspect,1.); float d=seg(v*s,a*s,b*s);
+      float brush=smoothstep(r,r*.15,d)*amt;
+      m=m+brush*(1.-m)*.55; gl_FragColor=vec4(m,0.,0.,1.); }`
+});
+const maskScene = new THREE.Scene(); maskScene.add(new THREE.Mesh(quad, maskMat));
+
+/* ---------- the glaze: porcelain with crackle; heights come from the mask and the picture ---------- */
+const glazeMat = new THREE.ShaderMaterial({
+  uniforms: { mask: { value: null }, imgA: { value: images[0] }, imgB: { value: images[0] }, mixAB: { value: 0 }, res: { value: new THREE.Vector2(1, 1) }, light: { value: new THREE.Vector3(-.5, .6, .62) }, time: { value: 0 } },
+  vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader: `precision highp float;varying vec2 v;uniform sampler2D mask,imgA,imgB;uniform float mixAB,time;uniform vec2 res;uniform vec3 light;
+    vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return fract(sin(p)*43758.5453);}
+    float crackle(vec2 p){ vec2 i=floor(p),f=fract(p); float d1=8.,d2=8.;
+      for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y),o=h2(i+g);float d=length(g+o-f);if(d<d1){d2=d1;d1=d;}else if(d<d2)d2=d;}
+      return smoothstep(0.,.05,d2-d1); }
+    float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=h2(i).x,b=h2(i+vec2(1,0)).x,c=h2(i+vec2(0,1)).x,d=h2(i+vec2(1,1)).x;return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+    vec2 cover(vec2 uv){ float ar=res.x/res.y; vec2 c=uv-.5; if(ar>1.) c.y/=ar; else c.x*=ar; return c+.5; }
+    vec4 pic(vec2 uv,float lod){ vec2 c=cover(uv); return mix(texture2D(imgA,c,lod),texture2D(imgB,c,lod),mixAB); }
+    float lum(vec3 c){return dot(c,vec3(.3,.59,.11));}
+    float H(vec2 uv){
+      float m=texture2D(mask,uv).r; float mm=smoothstep(.02,.9,m);
+      float l=lum(pic(uv,3.).rgb);
+      float micro=(n2(uv*res/220.)*.5+n2(uv*res/60.)*.12)*.16-(1.-crackle(uv*res/70.))*.0025;
+      float lip=exp(-pow((m-.35)*5.,2.))*.18;
+      return micro+mm*(.35+l*1.6)+lip;
+    }
+    void main(){
+      vec2 px=1./res; float h=H(v);
+      float hx=H(v+vec2(px.x*1.5,0.))-H(v-vec2(px.x*1.5,0.)), hy=H(v+vec2(0.,px.y*1.5))-H(v-vec2(0.,px.y*1.5));
+      vec3 n=normalize(vec3(-hx*14.,-hy*14.,1.));
+      vec3 L=normalize(light), V=vec3(0.,0.,1.), Hh=normalize(L+V);
+      float m=smoothstep(.02,.9,texture2D(mask,v).r);
+      vec3 glaze=vec3(.933,.925,.902)+(n2(v*res/300.)-.5)*.025;
+      float cr=crackle(v*res/70.); glaze*=mix(.975,1.,cr);
+      vec3 under=pic(v,0.).rgb;
+      vec3 base=mix(glaze,mix(under,glaze,.12),m);
+      float dif=max(dot(n,L),0.), spec=pow(max(dot(n,Hh),0.),90.)*(.55+.35*(1.-m)), fres=pow(1.-max(n.z,0.),3.);
+      vec3 col=base*(.62+.5*dif)+vec3(1.)*(spec*.9+fres*.25);
+      col+=vec3(.12,.18,.36)*fres*.4;
+      gl_FragColor=vec4(col,1.);
+    }`
+});
+const scene = new THREE.Scene(); scene.add(new THREE.Mesh(quad, glazeMat));
+
+function size(){ const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); glazeMat.uniforms.res.value.set(w * renderer.getPixelRatio(), h * renderer.getPixelRatio()); maskMat.uniforms.aspect.value = w / h; }
+size(); addEventListener('resize', size);
+
+/* pointer and touch: a stroke from the last point to this one */
+let last = null, cur = null, active = 0, idle = 0;
+const toUV = e => [e.clientX / innerWidth, 1 - e.clientY / innerHeight];
+addEventListener('pointermove', e => { cur = toUV(e); if (!last) last = cur; active = 1; idle = 0; }, { passive: true });
+addEventListener('pointerdown', e => { cur = toUV(e); last = cur; active = 1; }, { passive: true });
+document.addEventListener('pointerleave', () => { last = cur = null; });
+
+/* each section has its own picture under the glaze */
+let target = 0, shown = 0;
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) target = +en.target.dataset.image; }), { threshold: .55 });
+document.querySelectorAll('[data-image]').forEach(s => io.observe(s));
+
+/* a first stroke drawn by the studio, so the glaze shows what it hides */
+const demo = []; if (!reduce){ for (let i = 0; i <= 90; i++){ const t = i / 90; demo.push([.18 + t * .64, .52 + Math.sin(t * Math.PI * 2.2) * .16]); } }
+let demoI = 0;
+
+let prevT = performance.now(), visible = true;
+document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible){ prevT = performance.now(); requestAnimationFrame(frame); } });
+function frame(now){
+  if (!visible) return;
+  const dt = Math.min((now - prevT) / 1000, .05); prevT = now;
+  // stroke source: the pointer, else the demo stroke
+  let a = null, b = null;
+  if (cur && last){ a = last; b = cur; last = cur; }
+  else if (demoI < demo.length - 1){ a = demo[demoI]; b = demo[demoI + 1]; demoI++; }
+  maskMat.uniforms.a.value.set(...(a || [-9, -9])); maskMat.uniforms.b.value.set(...(b || [-9, -9]));
+  maskMat.uniforms.r.value = innerWidth < 700 ? .2 : .13;
+  maskMat.uniforms.decay.value = hold ? 1 : Math.pow(reduce ? .99 : .983, dt * 60);
+  maskMat.uniforms.prev.value = rtA.texture;
+  renderer.setRenderTarget(rtB); renderer.render(maskScene, cam); renderer.setRenderTarget(null);
+  [rtA, rtB] = [rtB, rtA];
+  // cross fade the picture under the glaze
+  if (target !== shown){ glazeMat.uniforms.imgA.value = glazeMat.uniforms.imgB.value === images[shown] && glazeMat.uniforms.mixAB.value > .5 ? images[shown] : glazeMat.uniforms.imgA.value; glazeMat.uniforms.imgB.value = images[target]; glazeMat.uniforms.mixAB.value = 0; shown = target; if (!reduce) demoI = 0; }
+  const mx = glazeMat.uniforms.mixAB; mx.value = Math.min(1, mx.value + dt * 1.6); if (mx.value >= 1) glazeMat.uniforms.imgA.value = glazeMat.uniforms.imgB.value;
+  glazeMat.uniforms.mask.value = rtA.texture; glazeMat.uniforms.time.value = now / 1000;
+  renderer.render(scene, cam);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__relief = { press(x, y){ cur = [x, y]; last = [x - .02, y]; } };
+</script>
+</body>
+</html>

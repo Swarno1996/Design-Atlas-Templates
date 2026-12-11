@@ -1,118 +1,343 @@
 {
  "templates": [
   {
-   "slug": "hairspring", "no": "I", "name": "Hairspring",
-   "words": ["crystal", "glass", "spiral"], "words_from": "Given as the reference words; joined by the subject's own: hairspring, balance, loupe.",
-   "subject": "a one person watch repair bench",
-   "summary": "A watch repair workshop whose hero is the watch itself: a hairspring breathing under a domed crystal that bends the light like sapphire. Below it the price list reads like a repair docket, and every watch comes back with its timegrapher printout, drawn from the readings.",
-   "mode": "Persuade, service", "job": "Book a service, see what it costs",
-   "signature": "The balance wheel and hairspring under a refracting crystal, swinging at one eighth of a real 4 Hz beat",
-   "faces": "Bodoni Moda (dial numerals), Jost (labels and text)",
-   "palette": "Rhodium plate, heat blued steel, ruby jewel, bench mat green, thermal paper",
-   "webgl": true,
-   "purpose": "Persuade. A watch owner books a service: what it costs, how long it takes, how the watch comes back.",
-   "works": ["A timegrapher printout (Witschi style dot traces)", "Exploded drawings of a Swiss automatic movement", "A Breguet hairspring and a domed sapphire crystal"],
-   "translation": [["crystal", "A domed lens in a fragment shader: the centre magnifies, the edge compresses and splits colour, a highlight follows the light"], ["glass", "Refraction only where there is detail beneath it, the movement drawing; nowhere as a frosted panel"], ["spiral", "An Archimedean hairspring whose inner end turns with the balance and outer end stays at the stud, so the coils breathe"], ["hairspring (subject)", "Geneva stripes, perlage, blued screws and an engraved 28 800 A/h drawn by hand in 2D"], ["the printout (subject)", "Before and after traces: rate sets the slope, beat error splits the line"]],
-   "anchor": "A service is regulation: the spiral that the watchmaker adjusts is the thing on screen, and the printout section shows the same measure the bench uses.",
-   "reduced": "the balance rests at a designed pose and the loop never starts; the pause control is hidden.",
-   "replication": "Another watch shop could copy the idea of a movement, but not this one: the engraving, the beat and the printouts are this bench's.",
-   "rut": "A dark luxury watch page: near black, brass accent, a product photo on a gradient.",
-   "brief": "Build: a Persuade page for a one person watch repair bench in Hannover, so that\n  a watch owner can book a service.\nKeep: nothing, new build.\nWords: crystal, glass, spiral. From the subject: hairspring, beat, loupe.\nWorks: a timegrapher printout; exploded drawings of an automatic movement;\n  a domed sapphire crystal.\nAnchor: the spiral the watchmaker regulates is the hero; the printout proves the service.\nNot this: dark luxury, brass on near black, product photo on a gradient.\nMust have: price list with time on the bench, before and after printouts,\n  a quote form, drop off hours.\nFloor: no third party code, self hosted faces, reduced motion stills the balance."
+   "slug": "crystal-glass-spiral",
+   "no": "I",
+   "name": "Crystal Glass Spiral",
+   "words": [
+    "crystal",
+    "glass",
+    "spiral"
+   ],
+   "effect": "A crystal glass helix runs down the page. Scrolling turns it and lowers your eye; each section is a pane of glass hanging from the spiral on two wires, and the pane for the section you are reading swings round to face you, then sways against the turn and settles.",
+   "words_from": "Given as an effect: a page like a crystal glass spiral, each section hanging from the glass.",
+   "subject": "a glass museum's exhibition",
+   "summary": "An exhibition page for a glass museum. The page is the spiral: scroll and it turns, and every work hangs from it as a pane of real refracting glass with the picture inside.",
+   "mode": "Persuade, place",
+   "job": "See the works, plan a visit",
+   "signature": "A refracting glass helix that turns with scroll, with panes that hang, swing and settle",
+   "faces": "Newsreader (titles), Work Sans (text)",
+   "palette": "Dusk blue, violet, ember orange, frost white",
+   "thirdparty": "three.js 0.187.0, vendored in `vendor/three` and checked (no dependencies, npm audit 0 vulnerabilities); everything else hand written; fonts self hosted (OFL).",
+   "purpose": "Persuade. A visitor walks the exhibition by scrolling and books a time.",
+   "works": [
+    "Glass mobiles and chandeliers hung on wire",
+    "Leaded, fused, blown and dichroic glass, one per pane",
+    "A spiral staircase seen from its well"
+   ],
+   "translation": [
+    [
+     "crystal",
+     "Faceted beads cut into the spiral; a physical glass material with iridescence and clearcoat"
+    ],
+    [
+     "glass",
+     "Transmission and refraction: the panes and the helix bend the painted dusk behind them"
+    ],
+    [
+     "spiral",
+     "A helix the camera descends; scroll maps to a place on it, eased between panes"
+    ],
+    [
+     "hanging",
+     "Each pane on a pivot with two wires; a spring reacts to the spiral's turn, so it sways and settles"
+    ]
+   ],
+   "anchor": "An exhibition is walked in order; the spiral is the order, and the work you are reading turns to face you.",
+   "reduced": "the spiral jumps to each pane without easing, panes do not sway.",
+   "replication": "The panes carry the exhibition's own works; swap them and it is a different show.",
+   "rut": "A carousel of artwork photos with a fade between them.",
+   "brief": "Build: a Persuade page for a glass museum's exhibition, so that a visitor can see\n  the works in order and book a time.\nEffect: crystal glass spiral. A glass helix runs down the page; scroll turns it\n  and lowers the eye; each section hangs from it as a glass pane on wires,\n  swings round to face you, sways and settles.\nWorks: glass mobiles on wire; leaded, fused, blown and dichroic glass.\nNot this: an artwork carousel with fades.\nMust have: hero, four works with text, visit details.\nFloor: text stays in HTML beside the 3D; reduced motion removes sway and easing.",
+   "webgl": true
   },
   {
-   "slug": "cast-hall", "no": "II", "name": "Cast Hall",
-   "words": ["bas-relief"], "words_from": "Given as the reference word; joined by the subject's own: plaster, raking light, museum label.",
-   "subject": "a small museum of plaster casts",
-   "summary": "A museum of plaster casts whose name is carved in a relief frieze and lit by raking light. The light is the day: low from the east when the doors open, low from the west when they close, cold and dim when the hall is shut. A pointer can hold a lamp to it, the way a conservator reads a relief.",
-   "mode": "Persuade, place", "job": "Know if it is open now, plan a visit, book a drawing evening",
-   "signature": "A height map frieze with cast shadows, its light angle set by the museum's opening hours",
-   "faces": "Marcellus (inscriptional capitals), Libre Franklin (labels and text)",
-   "palette": "Gallery red walls, plaster white, charcoal paper, slate",
-   "webgl": true,
-   "purpose": "Persuade. A visitor learns whether the hall is open now, what is on and how to come to a Thursday drawing evening.",
-   "works": ["The cast courts of nineteenth century museums: white plaster against dark red walls", "Museum object labels", "Raking light inspection of reliefs"],
-   "translation": [["bas-relief", "Letters and an egg and dart moulding drawn as a height map, lit per pixel with ray marched shadows"], ["raking light (subject)", "A low light whose angle follows the opening hours in the museum's own time zone"], ["plaster (subject)", "Grain in the shader and a wandering mould seam left on purpose"], ["museum label (subject)", "The opening status set as an object label with a day ruler"]],
-   "anchor": "The visitor's first question is whether the hall is open; the light on the frieze answers it before the label does.",
-   "reduced": "the light moves without easing and nothing loops; the frieze renders only when the light changes.",
-   "replication": "The light is tied to this hall's hours, so a copy with other hours shows a different day.",
-   "rut": "A white museum template: hero photograph, serif title, three event cards.",
-   "brief": "Build: a Persuade page for a small museum of plaster casts, so that a visitor\n  can tell if it is open, see what is on and book a drawing evening.\nKeep: nothing, new build.\nWords: bas-relief. From the subject: plaster, raking light, museum label.\nWorks: nineteenth century cast courts; museum object labels; raking light inspection.\nAnchor: the light on the carved name follows the opening hours.\nNot this: white museum template, hero photo, three event cards.\nMust have: open now status, what is on, Thursday drawing evenings, hours, access.\nFloor: no third party code, render on demand, a still fallback without WebGL."
+   "slug": "particle-scatter",
+   "no": "II",
+   "name": "Particle Scatter",
+   "words": [
+    "particle",
+    "scatter"
+   ],
+   "effect": "Every picture is made of tens of thousands of particles. Move the cursor or a finger through it and the particles scatter, then spring back into the picture. Scroll to the next section and the whole cloud flies apart and rebuilds as the next picture.",
+   "words_from": "Given as an effect: images made of particles that scatter on touch.",
+   "subject": "a planetarium",
+   "summary": "A planetarium page where Saturn, the Moon, a spiral galaxy and the dome itself are each made of up to 32,000 particles that scatter from the pointer and re-form as you scroll.",
+   "mode": "Persuade, place",
+   "job": "See tonight's show, book seats",
+   "signature": "Pictures as particle clouds that scatter under the pointer and morph between sections",
+   "faces": "Michroma (titles), Red Hat Text (text)",
+   "palette": "Night, gold, star blue",
+   "thirdparty": "three.js 0.187.0, vendored in `vendor/three` and checked (no dependencies, npm audit 0 vulnerabilities); everything else hand written; fonts self hosted (OFL).",
+   "purpose": "Persuade. A visitor sees what is showing tonight and at the weekend and books seats.",
+   "works": [
+    "Star fields and the planets they show under a dome",
+    "Particle portraits sampled from images"
+   ],
+   "translation": [
+    [
+     "particle",
+     "Each picture is drawn to a canvas, sampled into points with colour, and given depth from brightness"
+    ],
+    [
+     "scatter",
+     "A spring pulls each point home; the pointer pushes points out of a radius, harder the faster it moves"
+    ],
+    [
+     "section change",
+     "New targets for every point and a random kick, so the cloud flies apart and rebuilds"
+    ]
+   ],
+   "anchor": "A planetarium shows things too big or far to touch; here you can put a hand through them.",
+   "reduced": "pictures change without the flight and the cloud does not breathe; the pointer still pushes.",
+   "replication": "The pictures are the planetarium's own shows; any image can be swapped in.",
+   "rut": "A starfield background behind a stock planet photo.",
+   "brief": "Build: a Persuade page for a planetarium, so that a visitor can see tonight's show\n  and book seats.\nEffect: particle scatter. Each picture is made of particles; the pointer or a\n  finger scatters them and they spring back; scrolling flies the cloud into\n  the next picture.\nWorks: star fields; particle portraits sampled from images.\nNot this: a starfield behind a stock planet photo.\nMust have: hero, tonight's show, weekend show, tickets and doors.\nFloor: fewer particles on phones; reduced motion removes the flight.",
+   "webgl": true
   },
   {
-   "slug": "pixel-desk", "no": "III", "name": "Pixel Desk",
-   "words": ["pixel", "space"], "words_from": "Given as the reference words, read both ways: pixel art, and office space. Joined by the subject's own: floor plan, desk, daylight.",
+   "slug": "bas-relief",
+   "no": "III",
+   "name": "Bas-Relief",
+   "words": [
+    "bas-relief",
+    "ceramic"
+   ],
+   "effect": "The whole page is one glazed porcelain screen. Pictures sleep under the glaze: move the cursor across it and the picture beneath rises through the glaze in 3D relief, glossy and lit, then the glaze closes over it again when you move on.",
+   "words_from": "Given as an effect: a complete ceramic screen where hovering reveals a 3D image that sinks back.",
+   "subject": "a porcelain studio",
+   "summary": "A porcelain studio's page drawn as one ceramic surface. The pointer presses a trail into a mask; inside it the hidden picture becomes a height map and rises as lit relief, and the mask heals over two seconds.",
+   "mode": "Persuade, maker",
+   "job": "See the work, book a class",
+   "signature": "A porcelain screen where the pointer raises the hidden picture as glossy relief, then it heals",
+   "faces": "Young Serif (titles), Karla (text)",
+   "palette": "Porcelain white, cobalt, crackle grey",
+   "thirdparty": "three.js 0.187.0, vendored in `vendor/three` and checked (no dependencies, npm audit 0 vulnerabilities); everything else hand written; fonts self hosted (OFL).",
+   "purpose": "Persuade. A visitor sees the vessels and relief tiles and books a class.",
+   "works": [
+    "Celadon, tenmoku and copper red glazes",
+    "Low relief tiles",
+    "Crackle in old porcelain glaze"
+   ],
+   "translation": [
+    [
+     "ceramic",
+     "A shader glaze: porcelain white, fine crackle, soft undulation, a sharp glaze highlight"
+    ],
+    [
+     "bas-relief",
+     "Height from the hidden picture's brightness, normals from that height, lit from the upper left"
+    ],
+    [
+     "reveal",
+     "A mask render target painted by the pointer trail, decaying each frame so the glaze closes again"
+    ],
+    [
+     "lip",
+     "A ridge where the mask is half open, like glaze breaking over an edge"
+    ]
+   ],
+   "anchor": "A potter's work is under the glaze; the page makes you find it with your hand.",
+   "reduced": "no opening stroke, the glaze heals more slowly; the pointer still reveals.",
+   "replication": "Each section's hidden picture is the studio's own work; swap in photographs.",
+   "rut": "A white minimal shop grid of product photos.",
+   "brief": "Build: a Persuade page for a porcelain studio, so that a visitor can see the work\n  and book a class.\nEffect: bas-relief. The whole page is a glazed ceramic screen; hovering raises\n  the hidden picture through the glaze as lit 3D relief, which sinks back\n  when the pointer moves on.\nWorks: celadon and copper red glazes; low relief tiles; crackle glaze.\nNot this: a white minimal shop grid.\nMust have: hero, vessels, relief tiles, classes.\nFloor: text in HTML over the glaze; a first stroke shows the effect; touch works.",
+   "webgl": true
+  }
+ ],
+ "studies": [
+  {
+   "slug": "pixel-desk",
+   "name": "Pixel Desk",
+   "words": [
+    "pixel",
+    "space"
+   ],
+   "words_from": "Given as the reference words, read both ways: pixel art, and office space. Joined by the subject's own: floor plan, desk, daylight.",
    "subject": "a coworking floor in an old print works",
    "summary": "A coworking space where the floor plan, drawn in pixels, is the booking form. Free desks glow, taken desks have someone at them, daylight from the north windows leans with the hour. Pick a day, click a desk, book it.",
-   "mode": "Persuade with a working tool, place", "job": "Book a desk for a day",
+   "mode": "Persuade with a working tool, place",
+   "job": "Book a desk for a day",
    "signature": "A pixel floor plan of 32 desks where each desk is a real button",
    "faces": "Silkscreen (pixel labels and headings), Atkinson Hyperlegible (text)",
    "palette": "Linoleum green, birch plywood, cork, concrete, a lamp yellow for free desks",
    "webgl": false,
    "purpose": "Persuade, with the tool doing the persuading. A freelancer picks a free desk on a day and books it.",
-   "works": ["Top down tile interiors of early handheld games", "Architectural floor plans", "Print works bay numbers painted on the floor"],
-   "translation": [["pixel", "The plan is drawn at 120 by 68 logical pixels and scaled without smoothing; inventory icons are placed by hand on a 12 by 12 grid"], ["space", "The space is the product: each desk on the plan is the thing you book"], ["daylight (subject)", "Light shafts from the north windows lean with the hour"], ["desk (subject)", "Taken desks show a person and a screen; free ones glow"]],
+   "works": [
+    "Top down tile interiors of early handheld games",
+    "Architectural floor plans",
+    "Print works bay numbers painted on the floor"
+   ],
+   "translation": [
+    [
+     "pixel",
+     "The plan is drawn at 120 by 68 logical pixels and scaled without smoothing; inventory icons are placed by hand on a 12 by 12 grid"
+    ],
+    [
+     "space",
+     "The space is the product: each desk on the plan is the thing you book"
+    ],
+    [
+     "daylight (subject)",
+     "Light shafts from the north windows lean with the hour"
+    ],
+    [
+     "desk (subject)",
+     "Taken desks show a person and a screen; free ones glow"
+    ]
+   ],
    "anchor": "Booking a desk means choosing a place in a room, so the room is the form.",
    "reduced": "free desks stop pulsing and screens stop flickering; the plan stays fully usable.",
    "replication": "The plan is this floor's: its windows, booths, kitchen and bay numbers.",
    "rut": "A coworking page of stock photos of laptops and a three tier pricing table.",
-   "brief": "Build: a Persuade page with a working tool for a coworking floor in an old print\n  works, so that a freelancer can book a desk for a day.\nKeep: nothing, new build.\nWords: pixel, space. From the subject: floor plan, desk, daylight.\nWorks: top down tile interiors of early handheld games; architectural floor plans.\nAnchor: the pixel floor plan is the booking form.\nNot this: stock laptop photos and a three tier pricing table.\nMust have: day picker, desk buttons with keyboard and list alternatives,\n  what a day includes, prices, where to find it.\nFloor: real buttons over the canvas, arrow keys between desks, 44px targets in the list."
+   "brief": "Build: a Persuade page with a working tool for a coworking floor in an old print\n  works, so that a freelancer can book a desk for a day.\nKeep: nothing, new build.\nWords: pixel, space. From the subject: floor plan, desk, daylight.\nWorks: top down tile interiors of early handheld games; architectural floor plans.\nAnchor: the pixel floor plan is the booking form.\nNot this: stock laptop photos and a three tier pricing table.\nMust have: day picker, desk buttons with keyboard and list alternatives,\n  what a day includes, prices, where to find it.\nFloor: real buttons over the canvas, arrow keys between desks, 44px targets in the list.",
+   "study": true
   },
   {
-   "slug": "projection-room", "no": "IV", "name": "Projection Room",
-   "words": ["video", "glass"], "words_from": "Given as the reference words; joined by the subject's own: the booth porthole, the beam, film base, the letter board.",
+   "slug": "projection-room",
+   "name": "Projection Room",
+   "words": [
+    "video",
+    "glass"
+   ],
+   "words_from": "Given as the reference words; joined by the subject's own: the booth porthole, the beam, film base, the letter board.",
    "subject": "a one screen neighbourhood cinema",
    "summary": "A one screen cinema at night. A beam leaves the booth glass and lands on the next showing on the letter board, with dust visible only inside the light. Point at another showing and the beam swings to it. This week runs along an orange film base with sprocket holes.",
-   "mode": "Persuade, place", "job": "Pick a showing and buy a ticket",
+   "mode": "Persuade, place",
+   "job": "Pick a showing and buy a ticket",
    "signature": "A projector beam from the booth porthole to the showing it lights, on a spring",
    "faces": "Big Shoulders Display (letter board), Archivo (text)",
    "palette": "Auditorium dark, beam white, colour negative film base orange, felt, seat petrol",
    "webgl": false,
    "purpose": "Persuade. A neighbour sees what plays tonight and this week and buys a ticket.",
-   "works": ["A projection booth porthole", "The changeable letter board in a cinema foyer", "Edge printing and sprocket holes on 35 mm film"],
-   "translation": [["video", "Each showing has a small frame that weaves like film in a gate when it is lit"], ["glass", "The booth porthole, with a flickering lamp behind it"], ["beam (subject)", "A cone from the porthole to the chosen row, dust drawn only inside it"], ["letter board (subject)", "Plastic letters set by hand: each one slightly off its baseline and angle"], ["film base (subject)", "The week as frames on an orange strip with sprocket holes and edge numbers"]],
+   "works": [
+    "A projection booth porthole",
+    "The changeable letter board in a cinema foyer",
+    "Edge printing and sprocket holes on 35 mm film"
+   ],
+   "translation": [
+    [
+     "video",
+     "Each showing has a small frame that weaves like film in a gate when it is lit"
+    ],
+    [
+     "glass",
+     "The booth porthole, with a flickering lamp behind it"
+    ],
+    [
+     "beam (subject)",
+     "A cone from the porthole to the chosen row, dust drawn only inside it"
+    ],
+    [
+     "letter board (subject)",
+     "Plastic letters set by hand: each one slightly off its baseline and angle"
+    ],
+    [
+     "film base (subject)",
+     "The week as frames on an orange strip with sprocket holes and edge numbers"
+    ]
+   ],
    "anchor": "The visitor's job is to choose what to see; the light lands on the choice.",
    "reduced": "no flicker, no weave, dust stands still, the beam jumps to the choice.",
    "replication": "The board, the times and the beam all belong to this hall's programme.",
    "rut": "A streaming service clone: poster carousel, gradient overlays, play buttons.",
-   "brief": "Build: a Persuade page for a one screen neighbourhood cinema, so that a neighbour\n  can pick a showing and buy a ticket.\nKeep: nothing, new build.\nWords: video, glass. From the subject: booth porthole, beam, film base, letter board.\nWorks: a projection booth porthole; a foyer letter board; 35 mm edge printing.\nAnchor: the beam lands on the next showing and follows the visitor's choice.\nNot this: a streaming clone with a poster carousel.\nMust have: today's showings, this week by day, ticket prices, the room and access.\nFloor: the beam is decoration, the rows are buttons, reduced motion stills everything."
+   "brief": "Build: a Persuade page for a one screen neighbourhood cinema, so that a neighbour\n  can pick a showing and buy a ticket.\nKeep: nothing, new build.\nWords: video, glass. From the subject: booth porthole, beam, film base, letter board.\nWorks: a projection booth porthole; a foyer letter board; 35 mm edge printing.\nAnchor: the beam lands on the next showing and follows the visitor's choice.\nNot this: a streaming clone with a poster carousel.\nMust have: today's showings, this week by day, ticket prices, the room and access.\nFloor: the beam is decoration, the rows are buttons, reduced motion stills everything.",
+   "study": true
   },
   {
-   "slug": "endpaper", "no": "V", "name": "Endpaper",
-   "words": ["marbling", "size bath", "comb"], "words_from": "Taken from the subject's own craft: a bindery's endpapers are marbled.",
+   "slug": "endpaper",
+   "name": "Endpaper",
+   "words": [
+    "marbling",
+    "size bath",
+    "comb"
+   ],
+   "words_from": "Taken from the subject's own craft: a bindery's endpapers are marbled.",
    "subject": "a two room bindery making notebooks",
    "summary": "A bindery where the visitor marbles the endpaper of the notebook they order. Ink drops spread and push the earlier colours aside, a drag draws a stylus through them, a comb makes gel-git or nonpareil. The pattern goes inside the cover in the order form.",
-   "mode": "Persuade, physical product made to order", "job": "Order a notebook with its own endpaper",
+   "mode": "Persuade, physical product made to order",
+   "job": "Order a notebook with its own endpaper",
    "signature": "Live mathematical marbling, after Lu, Jaffer and Jin, that becomes the order's endpaper",
    "faces": "Libre Caslon Display and Libre Caslon Text",
    "palette": "Bookcloth green, Prussian blue, ochre, rose madder, lamp black, gilt",
    "webgl": false,
    "purpose": "Persuade. A buyer orders a hand bound notebook and chooses the marbled pattern inside it.",
-   "works": ["Turkish ebru and the named patterns: stone, gel-git, nonpareil", "Lu, Jaffer and Jin, Mathematical Marbling (IEEE Computer Graphics and Applications, 2012)", "Bookcloth and buckram covers"],
-   "translation": [["marbling", "Ink drops as polygons; each new drop pushes every earlier edge outward by the published drop formula"], ["size bath", "The tray in a wooden frame; the surface keeps its pattern until you comb it"], ["comb", "Tine lines that move points along a line by z times u to the distance; a rake back and forth gives gel-git"], ["the order (subject)", "The marbled pattern appears inside the chosen cloth cover, with a pattern number"]],
+   "works": [
+    "Turkish ebru and the named patterns: stone, gel-git, nonpareil",
+    "Lu, Jaffer and Jin, Mathematical Marbling (IEEE Computer Graphics and Applications, 2012)",
+    "Bookcloth and buckram covers"
+   ],
+   "translation": [
+    [
+     "marbling",
+     "Ink drops as polygons; each new drop pushes every earlier edge outward by the published drop formula"
+    ],
+    [
+     "size bath",
+     "The tray in a wooden frame; the surface keeps its pattern until you comb it"
+    ],
+    [
+     "comb",
+     "Tine lines that move points along a line by z times u to the distance; a rake back and forth gives gel-git"
+    ],
+    [
+     "the order (subject)",
+     "The marbled pattern appears inside the chosen cloth cover, with a pattern number"
+    ]
+   ],
    "anchor": "Each endpaper is made for its own book, so the visitor makes it.",
    "reduced": "the pattern appears whole, without the drop by drop build.",
    "replication": "Each visit seeds a new pattern, and the visitor's own strokes change it.",
    "rut": "Cream paper, serif, terracotta: the artisan default.",
-   "brief": "Build: a Persuade page for a two room bindery, so that a buyer can order a hand\n  bound notebook and choose its endpaper.\nKeep: nothing, new build.\nWords: marbling, size bath, comb (from the craft itself).\nWorks: ebru patterns stone, gel-git, nonpareil; Lu, Jaffer and Jin, Mathematical Marbling.\nAnchor: the visitor marbles the endpaper of the book they order.\nNot this: cream, serif, terracotta artisan default.\nMust have: the tray with presets and inks, how marbling works, order form with\n  size, pages, cloth, repairs and commissions.\nFloor: keyboard can drop ink, the canvas is labelled, reduced motion skips the build."
+   "brief": "Build: a Persuade page for a two room bindery, so that a buyer can order a hand\n  bound notebook and choose its endpaper.\nKeep: nothing, new build.\nWords: marbling, size bath, comb (from the craft itself).\nWorks: ebru patterns stone, gel-git, nonpareil; Lu, Jaffer and Jin, Mathematical Marbling.\nAnchor: the visitor marbles the endpaper of the book they order.\nNot this: cream, serif, terracotta artisan default.\nMust have: the tray with presets and inks, how marbling works, order form with\n  size, pages, cloth, repairs and commissions.\nFloor: keyboard can drop ink, the canvas is labelled, reduced motion skips the build.",
+   "study": true
   },
   {
-   "slug": "apiary", "no": "VI", "name": "Apiary",
-   "words": ["wax frame", "hive scale", "linden flow"], "words_from": "Taken from the subject's own work: beekeepers read hives by frames and weight.",
+   "slug": "apiary",
+   "name": "Apiary",
+   "words": [
+    "wax frame",
+    "hive scale",
+    "linden flow"
+   ],
+   "words_from": "Taken from the subject's own work: beekeepers read hives by frames and weight.",
    "subject": "a twelve hive beekeeping cooperative",
    "summary": "A working tool for a beekeeping cooperative. The hives that need a look today come first, with the reason in beekeeping terms. Each hive is drawn as ten frames filled to the stores its scale reports, so the grid reads like opening the boxes. The chart marks the linden flow and the drop that means a swarm.",
-   "mode": "Operate", "job": "See which hive needs a visit today, and why",
+   "mode": "Operate",
+   "job": "See which hive needs a visit today, and why",
    "signature": "Hives drawn as frames of comb filled from each hive's own weight",
    "faces": "Public Sans, one family, tabular figures",
    "palette": "Wax, comb gold, honey for actions, hive paints blue, yellow, white and green, propolis brown for warnings",
    "webgl": false,
    "purpose": "Operate. A beekeeper sees which hive needs a visit today, reads its weight or brood temperature, and logs an inspection.",
-   "works": ["Hive scale graphs", "Paper hive record cards", "A Langstroth box of ten frames seen from above"],
-   "translation": [["wax frame", "Each hive card is ten frames whose comb fills to the hive's stores; outer frames carry less"], ["hive scale", "The main chart is the scale's weight, with a crosshair, a table view and a brood temperature view"], ["linden flow", "The nectar flow is a shaded band on the chart; the example data is a July week"], ["hive paint (subject)", "Hives keep the colours beekeepers paint them, as identity, not as status"]],
+   "works": [
+    "Hive scale graphs",
+    "Paper hive record cards",
+    "A Langstroth box of ten frames seen from above"
+   ],
+   "translation": [
+    [
+     "wax frame",
+     "Each hive card is ten frames whose comb fills to the hive's stores; outer frames carry less"
+    ],
+    [
+     "hive scale",
+     "The main chart is the scale's weight, with a crosshair, a table view and a brood temperature view"
+    ],
+    [
+     "linden flow",
+     "The nectar flow is a shaded band on the chart; the example data is a July week"
+    ],
+    [
+     "hive paint (subject)",
+     "Hives keep the colours beekeepers paint them, as identity, not as status"
+    ]
+   ],
    "anchor": "Beekeepers judge a colony by its frames and its weight; the overview shows both at once.",
    "reduced": "nothing moves in this template.",
    "replication": "The frames are drawn from each hive's own numbers.",
    "rut": "A generic SaaS dashboard: four KPI tiles, a line chart, a donut.",
-   "brief": "Build: an Operate tool for a twelve hive beekeeping cooperative, so that a\n  beekeeper can see which hive needs a visit today, and why.\nKeep: nothing, new build.\nWords: wax frame, hive scale, linden flow (from the work itself).\nWorks: hive scale graphs; paper hive record cards; a ten frame box from above.\nAnchor: hives drawn as frames filled from their own weight.\nNot this: four KPI tiles, a line chart and a donut.\nMust have: needs a look list, weight and brood temperature chart with table view,\n  all hives, inspection log, empty state for no sites.\nFloor: status by icon and words as well as colour, tabular figures, one family."
+   "brief": "Build: an Operate tool for a twelve hive beekeeping cooperative, so that a\n  beekeeper can see which hive needs a visit today, and why.\nKeep: nothing, new build.\nWords: wax frame, hive scale, linden flow (from the work itself).\nWorks: hive scale graphs; paper hive record cards; a ten frame box from above.\nAnchor: hives drawn as frames filled from their own weight.\nNot this: four KPI tiles, a line chart and a donut.\nMust have: needs a look list, weight and brood temperature chart with table view,\n  all hives, inspection log, empty state for no sites.\nFloor: status by icon and words as well as colour, tabular figures, one family.",
+   "study": true
   }
  ]
 }

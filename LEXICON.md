@@ -1,18 +1,29 @@
-# Lexicon: reference words and what they can do
+# Lexicon: effect words and what they do on screen
 
-A reference word is useful when it turns into a mechanism: something the page does, not a texture it wears. This list gives each word the mechanisms it can become and the paint to avoid. Words marked with a plate number are built in this repo.
+Words name effects: what the page is made of, what scrolling does, what the hand does. The first table is the effects built in this repo. The second is single words and the mechanisms they can become, as material for new effects; the paint column is what to avoid.
+
+## Built effects
+
+| Effect | What you see | Scroll | Pointer and touch |
+|---|---|---|---|
+| crystal glass spiral (I) | a refracting glass helix with glass panes hanging on wires | turns the helix and lowers the eye; the next pane swings to face you | panes sway against the turn and settle |
+| particle scatter (II) | every picture made of tens of thousands of particles | the cloud flies apart and rebuilds as the next picture | particles scatter from the hand and spring back |
+| bas-relief (III) | one glazed ceramic screen over hidden pictures | changes the picture under the glaze | raises the picture through the glaze as lit relief; the glaze heals behind |
+
+## Words and mechanisms
 
 | Word | Mechanisms it can become | Paint to avoid |
 |---|---|---|
-| bas-relief (II) | content as a height map; raking light that reveals form; depth by shadow, never by drop shadow on cards | stone texture behind text |
-| crystal (I) | refraction that magnifies what is beneath; colour split at an edge; a facet that catches a moving light | rainbow gradients, glowing gems |
-| glass (I, IV) | a lens over detail; a porthole you look through; reflection of something that is on the page | frosted cards on a blurred blob |
+| particle (II) | a picture sampled into points with colour and depth; points with springs to home | dots as texture |
+| bas-relief (III) | content as a height map; raking light that reveals form; depth by shadow, never by drop shadow on cards | stone texture behind text |
+| crystal | refraction that magnifies what is beneath; colour split at an edge; a facet that catches a moving light | rainbow gradients, glowing gems |
+| glass (I) | a lens over detail; a porthole you look through; reflection of something that is on the page | frosted cards on a blurred blob |
 | spiral (I) | coiling and uncoiling (a spring, a shell, a record groove); growth outward from a centre; time as turns | a decorative swirl |
-| pixel (III) | a grid where each cell is a real choice; a limited palette set by hand; scaling without smoothing | a pixel font on an ordinary layout |
-| space (III) | the room as the interface; a plan you act in; distance that means something | stars and nebulae behind a hero |
-| video (IV) | gate weave and flicker on what is selected; frames as a timeline; a beam that points | autoplay background footage |
-| marbling (V) | drops that push earlier colour aside; a comb that drags a pattern; a pattern made once for one object | a marble photo |
-| wax frame (VI) | a container filled to a measured level; cells that read as quantity | hexagon wallpaper |
+| pixel | a grid where each cell is a real choice; a limited palette set by hand; scaling without smoothing | a pixel font on an ordinary layout |
+| space | the room as the interface; a plan you act in; distance that means something | stars and nebulae behind a hero |
+| video | gate weave and flicker on what is selected; frames as a timeline; a beam that points | autoplay background footage |
+| marbling | drops that push earlier colour aside; a comb that drags a pattern; a pattern made once for one object | a marble photo |
+| wax frame | a container filled to a measured level; cells that read as quantity | hexagon wallpaper |
 | contour | lines of equal value; height as spacing; a route read by how lines crowd | topo lines as background decoration |
 | tide | a value that rises and falls on a known curve; windows of time when something is possible | wave illustrations |
 | cyanotype | an image that develops with time spent; white where something blocked the light | blue duotone photos |
