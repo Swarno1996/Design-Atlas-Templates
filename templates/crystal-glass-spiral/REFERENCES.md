@@ -27,18 +27,19 @@ These works are where the idea started. They were drawn from knowledge of them, 
 
 | Reference | Mechanism on the page |
 |---|---|
-| crystal | Faceted beads cut into the spiral; a physical glass material with iridescence and clearcoat |
-| glass | Transmission and refraction: the panes and the helix bend the painted dusk behind them |
-| spiral | A helix the camera descends; scroll maps to a place on it, eased between panes |
-| hanging | Each pane on a pivot with two wires; a spring reacts to the spiral's turn, so it sways and settles |
+| crystal | A six sided prism twisted as it rises and cut to a point, in a glass material with dispersion, so the light splits into colour |
+| glass | Transmission and refraction: the crystal and the panes bend the painted dusk and each other |
+| spiral | The twist of the crystal; scroll also turns it |
+| carousel | Panes hang on a glass ring; each section turns the ring one page round, eased, and the pane in front is angled to face you |
+| hanging | Each pane on a pivot with two wires; a spring reacts to the turn, so it swings and settles |
 
 ## Anchor
 
-An exhibition is walked in order; the spiral is the order, and the work you are reading turns to face you.
+An exhibition is a set of works to see one by one; the carousel brings each one to you.
 
 ## Review
 
-- Checked in Chrome at 1440 by 900 and 390 by 844: no console errors, no sideways scroll.
+- Checked in Chrome at 1440 by 900 and 390 by 844, scrolled and driven with a pointer: no console errors, no sideways scroll.
 - Reduced motion: the spiral jumps to each pane without easing, panes do not sway.
 - Replication test: The panes carry the exhibition's own works; swap them and it is a different show.
 - Not this: A carousel of artwork photos with a fade between them.

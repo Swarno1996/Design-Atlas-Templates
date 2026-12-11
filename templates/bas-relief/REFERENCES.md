@@ -5,7 +5,7 @@ If you adopt the template, keep this file next to it: Design Atlas reads it befo
 
 ## Purpose
 
-Persuade. A visitor sees the vessels and relief tiles and books a class.
+Persuade. A visitor discovers the paintings and reserves a place for the opening, when the sheets come off.
 
 ## Keep
 
@@ -13,13 +13,15 @@ Nothing: this was a new build. If you adapt it, list here what you want kept (la
 
 ## Words
 
-bas-relief, ceramic. Given as an effect: a complete ceramic screen where hovering reveals a 3D image that sinks back.
+bas-relief. Given as an effect: a painting under a white sheet; hovering reveals that part in 3D, like ceramic coming to life.
 
 ## Works
 
-- Celadon, tenmoku and copper red glazes
-- Low relief tiles
-- Crackle in old porcelain glaze
+- Van Gogh, The Starry Night (1889)
+- Hokusai, The Great Wave off Kanagawa (about 1831)
+- Turner, The Wreck of a Transport Ship (about 1810)
+- Munch, The Scream (1893)
+- Dust sheets over paintings during a hang
 
 These works are where the idea started. They were drawn from knowledge of them, not opened in a browser for this build.
 
@@ -27,18 +29,18 @@ These works are where the idea started. They were drawn from knowledge of them, 
 
 | Reference | Mechanism on the page |
 |---|---|
-| ceramic | A shader glaze: porcelain white, fine crackle, soft undulation, a sharp glaze highlight |
-| bas-relief | Height from the hidden picture's brightness, normals from that height, lit from the upper left |
-| reveal | A mask render target painted by the pointer trail, decaying each frame so the glaze closes again |
-| lip | A ridge where the mask is half open, like glaze breaking over an edge |
+| bas-relief | Height from the painting's own brightness at two scales, normals from that height, a side light and a varnish highlight: the paint stands up |
+| white sheet | A plain cloth surface with soft folds and a faint weave; no pattern on it |
+| reveal | A mask painted by the pointer trail; it decays each frame so the sheet settles back over about three seconds |
+| coming alive | Inside the reveal each stroke drifts along its own direction, and the painting swells slightly toward the pointer |
 
 ## Anchor
 
-A potter's work is under the glaze; the page makes you find it with your hand.
+An opening night is the moment the sheets come off; the page lets you lift one early.
 
 ## Review
 
-- Checked in Chrome at 1440 by 900 and 390 by 844: no console errors, no sideways scroll.
-- Reduced motion: no opening stroke, the glaze heals more slowly; the pointer still reveals.
-- Replication test: Each section's hidden picture is the studio's own work; swap in photographs.
-- Not this: A white minimal shop grid of product photos.
+- Checked in Chrome at 1440 by 900 and 390 by 844, scrolled and driven with a pointer: no console errors, no sideways scroll.
+- Reduced motion: no opening stroke and no drift in the paint; the sheet settles more slowly; the pointer still reveals.
+- Replication test: Swap in a collection's own pictures and it is that collection's opening.
+- Not this: A white gallery grid of framed thumbnails.

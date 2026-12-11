@@ -41,7 +41,7 @@ These works are where the idea started. They were drawn from knowledge of them, 
 
 ## Review
 
-- Checked in Chrome at 1440 by 900 and 390 by 844: no console errors, no sideways scroll.
+- Checked in Chrome at 1440 by 900 and 390 by 844, scrolled and driven with a pointer: no console errors, no sideways scroll.
 - Reduced motion: {t['reduced']}
 - Replication test: {t['replication']}
 - Not this: {t['rut']}

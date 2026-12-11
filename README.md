@@ -2,9 +2,9 @@
 
 Website templates made with [Design Atlas](https://github.com/Swarno1996/Design-Atlas), and the recipe for making the next one.
 
-![Three plates: a crystal glass spiral, a particle planet, a ceramic relief](assets/plates.jpg)
+![Five plates: a crystal carousel, a particle planet, a painting under a sheet, a rainy shop window, floating pixels](assets/plates.jpg)
 
-Design Atlas says every design starts from a reference point. Here the reference point is an **effect, named in a few words**: what the page is made of, what scrolling does, what the hand does. The subject says what the page is for. The effect is the core of the page, built as real animation, and it carries the subject's own pictures.
+Design Atlas says every design starts from a reference point. Here the reference point is an **effect, named in a few words**: what the page is made of, what scrolling does, what the hand does. The subject says what the page is for. The effect is the core of the page, built as real animation, and it carries the subject's own pictures. Most of these effects are reveals, so they suit launching a product.
 
 ```text
 the effect, in a few words  +  what the site is for  =  the page
@@ -16,9 +16,18 @@ Each plate is a folder: `index.html`, its fonts, a `README.md` with the brief th
 
 | | Effect | What it does | Built for |
 |---|---|---|---|
-| I | [Crystal Glass Spiral](templates/crystal-glass-spiral/) | A refracting glass helix runs down the page. Scroll turns it and lowers your eye; every section hangs from it as a glass pane on two wires, swings round to face you, sways and settles. | a glass museum's exhibition |
+| I | [Crystal Glass Spiral](templates/crystal-glass-spiral/) | One big twisted crystal in the middle of the page rises and sinks as you scroll. The pages hang round it on a glass ring and turn like a carousel, one to the front per scroll, swinging and settling. | a glass museum's exhibition |
 | II | [Particle Scatter](templates/particle-scatter/) | Every picture is up to 32,000 particles. The cursor or a finger scatters them and they spring back; scrolling flies the cloud apart into the next picture. | a planetarium |
-| III | [Bas-Relief](templates/bas-relief/) | The page is one glazed porcelain screen. Moving across it raises the hidden picture through the glaze as glossy 3D relief, and the glaze heals behind you. | a porcelain studio |
+| III | [Bas-Relief](templates/bas-relief/) | A plain white sheet covers a painting. Where the hand passes, the sheet lifts and the painting rises through it in lit relief, its strokes moving; the sheet settles back. | an exhibition opening |
+| IV | [Video Glass](templates/video-glass/) | The site is a shop window on a wet evening: a live scene behind the glass, rain sliding down it as lenses, mist your hand wipes clear. Scrolling walks along the window. | a perfumery's new scent |
+| V | [Pixel Space](templates/pixel-space/) | No gravity: pixel cubes drift and tumble, gather into a shape about each section, and turn over under your hand to show another shape. | an indie game launch |
+
+| | | |
+|---|---|---|
+| ![Crystal Glass Spiral, moving](assets/clips/crystal-glass-spiral.gif) | ![Particle Scatter, moving](assets/clips/particle-scatter.gif) | ![Bas-Relief, moving](assets/clips/bas-relief.gif) |
+| ![Video Glass, moving](assets/clips/video-glass.gif) | ![Pixel Space, moving](assets/clips/pixel-space.gif) | |
+
+The clips were recorded in a browser without a graphics card, so they run slower and choppier than the pages do on a real screen.
 
 Open them in a browser; the root `index.html` is a gallery. With GitHub Pages on (Settings, Pages, deploy from `main`) it is served at `https://swarno1996.github.io/Design-Atlas-Templates/`.
 
@@ -26,10 +35,11 @@ The four pages from 0.1 (Pixel Desk, Projection Room, Endpaper, Apiary) are kept
 
 ## Make a new one
 
-1. Read [RECIPE.md](RECIPE.md). It has the brief card to fill in, the steps, and a worked example.
-2. Pick or invent an effect: [LEXICON.md](LEXICON.md) lists the built effects and single words with the mechanisms they can become.
-3. Or take a seed from [IDEAS.md](IDEAS.md): twenty combinations not built yet.
-4. Give the filled brief card to Claude with Design Atlas installed.
+1. Read [METHOD.md](METHOD.md): how this repo learned to make good pages, what went wrong first, and how reveal pages for products are built.
+2. Read [RECIPE.md](RECIPE.md). It has the brief card to fill in, the steps, and a worked example.
+3. Pick or invent an effect: [LEXICON.md](LEXICON.md) lists the built effects and single words with the mechanisms they can become.
+4. Or take a seed from [IDEAS.md](IDEAS.md): twenty combinations not built yet.
+5. Give the filled brief card to Claude with Design Atlas installed.
 
 The brief card, short form:
 
@@ -45,7 +55,7 @@ Floor: [constraints]
 
 ## Use a template
 
-Copy its folder, and `vendor/three` with it for the plates (fix the path in the import map). Replace the pictures: they are painted in code at the top of each script, and any image can take their place. Replace everything marked `data-fill` (prices, hours, addresses are placeholders). Keep `REFERENCES.md` beside it, so the next change starts from the same reference point.
+Copy its folder, and `vendor/three` with it for the plates (fix the path in the import map). Put your own pictures in: Bas-Relief loads its paintings from `paintings/` (public domain, credited in `paintings/CREDITS.md`); the others draw theirs in code at the top of the script, and any image can take their place. Replace everything marked `data-fill` (prices, hours, addresses are placeholders). Keep `REFERENCES.md` beside it, so the next change starts from the same reference point.
 
 ## How they were checked
 
@@ -61,13 +71,14 @@ Copy its folder, and `vendor/three` with it for the plates (fix the path in the 
 ```text
 index.html            gallery of the plates
 catalog.json          one table that the cards and the gallery are built from
-RECIPE.md             the method and the brief card
+METHOD.md             how we work, what went wrong first, reveal pages for products
+RECIPE.md             the brief card and the steps
 LEXICON.md            reference words and their mechanisms
 IDEAS.md              combinations not built yet
 templates/<name>/     index.html, README.md, REFERENCES.md, fonts/
 vendor/three/         three.js 0.187.0, checked, with its licence
 scripts/cards.py      writes each template's README.md and REFERENCES.md from catalog.json
-assets/               screenshots and the gallery's font
+assets/               screenshots, moving clips and the gallery's font
 ```
 
 ## Licence

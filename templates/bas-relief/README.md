@@ -1,34 +1,34 @@
 # Bas-Relief
 
-**bas-relief, ceramic** &times; a porcelain studio
+**bas-relief** &times; an exhibition opening
 
 ![Bas-Relief, desktop](../../assets/shots/bas-relief.jpg)
 
-A porcelain studio's page drawn as one ceramic surface. The pointer presses a trail into a mask; inside it the hidden picture becomes a height map and rises as lit relief, and the mask heals over two seconds.
+An exhibition reveal: four public domain paintings wait under dust sheets until opening night, and the visitor lifts the sheet with their hand.
 
-**The effect.** The whole page is one glazed porcelain screen. Pictures sleep under the glaze: move the cursor across it and the picture beneath rises through the glaze in 3D relief, glossy and lit, then the glaze closes over it again when you move on.
+**The effect.** A plain white sheet lies over the whole page. Under it is a painting. Where the cursor or a finger passes, the sheet lifts and the painting rises through it in relief: thick paint lit from the side, a varnish shine, the brush strokes drifting as if wet. When you move on, the sheet settles back.
 
 | | |
 |---|---|
-| Mode | Persuade, maker |
-| Visitor's job | See the work, book a class |
-| Signature | A porcelain screen where the pointer raises the hidden picture as glossy relief, then it heals |
+| Mode | Persuade, event and reveal |
+| Visitor's job | See the paintings, reserve a place for opening night |
+| Signature | A white sheet over a painting that lifts under the pointer, showing the paint in lit relief, moving |
 | Faces | Young Serif (titles), Karla (text) |
-| Palette | Porcelain white, cobalt, crackle grey |
+| Palette | Sheet white, ink, ultramarine; the paintings bring their own colour |
 | Third party code | three.js 0.187.0, vendored in `vendor/three` and checked (no dependencies, npm audit 0 vulnerabilities); everything else hand written; fonts self hosted (OFL). |
 
 ## The brief that makes it
 
 ```text
-Build: a Persuade page for a porcelain studio, so that a visitor can see the work
-  and book a class.
-Effect: bas-relief. The whole page is a glazed ceramic screen; hovering raises
-  the hidden picture through the glaze as lit 3D relief, which sinks back
-  when the pointer moves on.
-Works: celadon and copper red glazes; low relief tiles; crackle glaze.
-Not this: a white minimal shop grid.
-Must have: hero, vessels, relief tiles, classes.
-Floor: text in HTML over the glaze; a first stroke shows the effect; touch works.
+Build: a Persuade page for an exhibition opening, so that a visitor can discover
+  the paintings and reserve a place for opening night.
+Effect: bas-relief. A plain white sheet covers the page with a painting under it;
+  the pointer lifts the sheet and the painting rises through it as lit relief,
+  its strokes moving; the sheet settles back after.
+Works: the four paintings; dust sheets over paintings during a hang.
+Not this: a white gallery grid of thumbnails.
+Must have: hero, one section per painting with its label, opening night details.
+Floor: real pictures, plain sheet, text in HTML, touch works, reduced motion stills the paint.
 ```
 
 ## Use it

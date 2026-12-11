@@ -38,7 +38,7 @@ Booking a desk means choosing a place in a room, so the room is the form.
 
 ## Review
 
-- Checked in Chrome at 1440 by 900 and 390 by 844: no console errors, no sideways scroll.
+- Checked in Chrome at 1440 by 900 and 390 by 844, scrolled and driven with a pointer: no console errors, no sideways scroll.
 - Reduced motion: free desks stop pulsing and screens stop flickering; the plan stays fully usable.
 - Replication test: The plan is this floor's: its windows, booths, kitchen and bay numbers.
 - Not this: A coworking page of stock photos of laptops and a three tier pricing table.

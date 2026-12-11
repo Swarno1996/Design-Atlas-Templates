@@ -39,7 +39,7 @@ The visitor's job is to choose what to see; the light lands on the choice.
 
 ## Review
 
-- Checked in Chrome at 1440 by 900 and 390 by 844: no console errors, no sideways scroll.
+- Checked in Chrome at 1440 by 900 and 390 by 844, scrolled and driven with a pointer: no console errors, no sideways scroll.
 - Reduced motion: no flicker, no weave, dust stands still, the beam jumps to the choice.
 - Replication test: The board, the times and the beam all belong to this hall's programme.
 - Not this: A streaming service clone: poster carousel, gradient overlays, play buttons.

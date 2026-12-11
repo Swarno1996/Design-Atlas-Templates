@@ -1,26 +1,28 @@
 # The recipe: how a new website is made from Design Atlas
 
-Every plate in this repo was made the same way. This page is that way, written so you can make the next one. It follows [Design Atlas](https://github.com/Swarno1996/Design-Atlas) module 00 (reference point) and module 15 (signature).
+Every plate in this repo was made the same way. This page is that way, written so you can make the next one. [METHOD.md](METHOD.md) records how the method was learned, what went wrong first, and how reveal pages for products are built. It follows [Design Atlas](https://github.com/Swarno1996/Design-Atlas) module 00 (reference point) and module 15 (signature).
 
 ## The short version
 
 The reference words name **the effect**: how the page looks, moves and answers the visitor. The subject says what the page is **for**. The effect is the core of the page, not an ornament in the hero.
 
 ```text
-crystal glass spiral   a glass helix you scroll down; every section hangs from it as a pane that swings to face you
+crystal glass spiral   a big crystal in the middle rises and sinks with scroll; the pages turn round it like a carousel
 particle scatter       every picture is made of particles; a hand scatters them, scroll flies them into the next picture
-bas-relief             the page is one ceramic screen; the pointer raises the hidden picture through the glaze, then it heals
+bas-relief             a white sheet over a painting; the hand lifts it and the painting rises in relief and moves
+video glass            a rainy shop window over a live scene; the hand wipes the mist to look in
+pixel space            no gravity; pixels gather into shapes about the page and flip under the hand to show another
 ```
 
 ## 1. Write the effect in one line
 
 Before anything else, say what the words do on screen, in three parts:
 
-| Part | Question | Crystal glass spiral |
+| Part | Question | Bas-relief |
 |---|---|---|
-| What you see | What is the page made of? | A crystal helix with glass panes hanging on wires |
-| What scroll does | What changes as you move down? | The helix turns, the eye descends, the next pane swings round |
-| What the hand does | What answers the pointer or a finger? | The panes sway when the spiral turns and settle |
+| What you see | What is the page made of? | A plain white sheet with a painting under it |
+| What scroll does | What changes as you move down? | Each section puts a different painting under the sheet |
+| What the hand does | What answers the pointer or a finger? | The sheet lifts and the painting rises in relief and moves; the sheet settles back |
 
 If you cannot fill all three, the words are a mood, not an effect yet. Ask, or add a word.
 
@@ -47,9 +49,9 @@ Floor: [constraints: stack, budget, phones, reduced motion, no unchecked code]
 | Must have | What the visitor needs, whatever the effect. |
 | Floor | What no effect overrides. |
 
-## 3. Give the subject to the effect
+## 3. Give the subject to the effect, with real pictures
 
-The effect carries the subject's own things: the panes carry the museum's works, the particles form the planetarium's shows, the glaze hides the studio's pots. Swap the subject's pictures in and the same effect becomes a different site.
+The effect carries the subject's own things: the panes carry the museum's works, the particles form the planetarium's shows, the sheet hides the exhibition's paintings, the shop window holds the new scent. Use real pictures (the client's photographs, public domain works, licensed images) or render the product itself; never pictures drawn in code to stand in for art. Swap the subject's pictures in and the same effect becomes a different site.
 
 ## 4. Build the effect alone first
 
@@ -76,12 +78,12 @@ Look at it moving, at desktop and phone width. Does the effect match the one lin
 
 ## A worked example
 
-Words: **crystal glass spiral**. Subject: **a glass museum's exhibition**.
+Words: **video glass**, with the person's own description: like looking through liquid glass into a video, rain on the glass, the whole site alive, like window shopping. Subject: **a perfumery launching a new scent**.
 
-1. One line: a glass helix runs down the page; scroll turns it and lowers the eye; each section hangs from it as a pane on two wires that swings round to face you, sways and settles.
-2. Works: glass mobiles hung on wire; leaded, fused, blown and dichroic glass.
-3. Subject in the effect: each pane carries one work of the exhibition.
-4. Effect alone first: helix, transmission material, scroll to angle mapping, spring per pane.
-5. Not this: a carousel of artwork photos.
+1. One line: the site is a shop window on a wet evening; a live scene plays behind the glass; rain slides down it as lenses and the glass mists; the hand wipes it clear; scroll walks along the window from product to product.
+2. Works: rainy shop windows, gold leaf window lettering, bottles on lit plinths.
+3. Subject in the effect: the new scent under its own spotlight, rendered in 3D.
+4. Effect alone first: render the shop to a texture, then the glass pass (drops, trails, mist from blurred levels, the wipe mask).
+5. Not this: a white product page with a big photo.
 
-The result is [templates/crystal-glass-spiral](templates/crystal-glass-spiral/).
+The result is [templates/video-glass](templates/video-glass/).

@@ -6,9 +6,11 @@ Words name effects: what the page is made of, what scrolling does, what the hand
 
 | Effect | What you see | Scroll | Pointer and touch |
 |---|---|---|---|
-| crystal glass spiral (I) | a refracting glass helix with glass panes hanging on wires | turns the helix and lowers the eye; the next pane swings to face you | panes sway against the turn and settle |
+| crystal glass spiral (I) | one big twisted crystal in the middle, panes of glass hung round it on a ring | the crystal rises and sinks; the carousel turns one page per section | the panes swing with the turn and settle |
 | particle scatter (II) | every picture made of tens of thousands of particles | the cloud flies apart and rebuilds as the next picture | particles scatter from the hand and spring back |
-| bas-relief (III) | one glazed ceramic screen over hidden pictures | changes the picture under the glaze | raises the picture through the glaze as lit relief; the glaze heals behind |
+| bas-relief (III) | a plain white sheet over a painting | a different painting under the sheet per section | the sheet lifts; the painting rises in lit relief and its strokes move; the sheet settles back |
+| video glass (IV) | a rainy, misted shop window over a live scene | walks the eye along the window from product to product | wipes the mist clear; it slowly returns |
+| pixel space (V) | weightless pixel cubes drifting in a room | the pixels gather into a shape about each section | pixels turn over to show a second shape |
 
 ## Words and mechanisms
 

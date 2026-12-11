@@ -38,7 +38,7 @@ Beekeepers judge a colony by its frames and its weight; the overview shows both 
 
 ## Review
 
-- Checked in Chrome at 1440 by 900 and 390 by 844: no console errors, no sideways scroll.
+- Checked in Chrome at 1440 by 900 and 390 by 844, scrolled and driven with a pointer: no console errors, no sideways scroll.
 - Reduced motion: nothing moves in this template.
 - Replication test: The frames are drawn from each hive's own numbers.
 - Not this: A generic SaaS dashboard: four KPI tiles, a line chart, a donut.

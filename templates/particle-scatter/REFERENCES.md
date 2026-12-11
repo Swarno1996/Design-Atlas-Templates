@@ -36,7 +36,7 @@ A planetarium shows things too big or far to touch; here you can put a hand thro
 
 ## Review
 
-- Checked in Chrome at 1440 by 900 and 390 by 844: no console errors, no sideways scroll.
+- Checked in Chrome at 1440 by 900 and 390 by 844, scrolled and driven with a pointer: no console errors, no sideways scroll.
 - Reduced motion: pictures change without the flight and the cloud does not breathe; the pointer still pushes.
 - Replication test: The pictures are the planetarium's own shows; any image can be swapped in.
 - Not this: A starfield background behind a stock planet photo.

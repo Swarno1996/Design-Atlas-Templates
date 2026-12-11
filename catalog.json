@@ -9,13 +9,13 @@
     "glass",
     "spiral"
    ],
-   "effect": "A crystal glass helix runs down the page. Scrolling turns it and lowers your eye; each section is a pane of glass hanging from the spiral on two wires, and the pane for the section you are reading swings round to face you, then sways against the turn and settles.",
+   "effect": "One big twisted crystal stands in the middle of the page, bending and splitting the light behind it. It rises and sinks as you scroll. Round it, on a glass ring, hang the pages as panes of glass: each scroll turns the carousel and brings the next pane to the front, where it swings, faces you and settles.",
    "words_from": "Given as an effect: a page like a crystal glass spiral, each section hanging from the glass.",
    "subject": "a glass museum's exhibition",
-   "summary": "An exhibition page for a glass museum. The page is the spiral: scroll and it turns, and every work hangs from it as a pane of real refracting glass with the picture inside.",
+   "summary": "An exhibition page for a glass museum. A faceted crystal twice your height turns in the middle of the page, and the works hang round it on a glass ring like a carousel.",
    "mode": "Persuade, place",
    "job": "See the works, plan a visit",
-   "signature": "A refracting glass helix that turns with scroll, with panes that hang, swing and settle",
+   "signature": "A central crystal that rises and sinks with scroll, with the pages turning round it as glass panes",
    "faces": "Newsreader (titles), Work Sans (text)",
    "palette": "Dusk blue, violet, ember orange, frost white",
    "thirdparty": "three.js 0.187.0, vendored in `vendor/three` and checked (no dependencies, npm audit 0 vulnerabilities); everything else hand written; fonts self hosted (OFL).",
@@ -28,26 +28,30 @@
    "translation": [
     [
      "crystal",
-     "Faceted beads cut into the spiral; a physical glass material with iridescence and clearcoat"
+     "A six sided prism twisted as it rises and cut to a point, in a glass material with dispersion, so the light splits into colour"
     ],
     [
      "glass",
-     "Transmission and refraction: the panes and the helix bend the painted dusk behind them"
+     "Transmission and refraction: the crystal and the panes bend the painted dusk and each other"
     ],
     [
      "spiral",
-     "A helix the camera descends; scroll maps to a place on it, eased between panes"
+     "The twist of the crystal; scroll also turns it"
+    ],
+    [
+     "carousel",
+     "Panes hang on a glass ring; each section turns the ring one page round, eased, and the pane in front is angled to face you"
     ],
     [
      "hanging",
-     "Each pane on a pivot with two wires; a spring reacts to the spiral's turn, so it sways and settles"
+     "Each pane on a pivot with two wires; a spring reacts to the turn, so it swings and settles"
     ]
    ],
-   "anchor": "An exhibition is walked in order; the spiral is the order, and the work you are reading turns to face you.",
+   "anchor": "An exhibition is a set of works to see one by one; the carousel brings each one to you.",
    "reduced": "the spiral jumps to each pane without easing, panes do not sway.",
    "replication": "The panes carry the exhibition's own works; swap them and it is a different show.",
    "rut": "A carousel of artwork photos with a fade between them.",
-   "brief": "Build: a Persuade page for a glass museum's exhibition, so that a visitor can see\n  the works in order and book a time.\nEffect: crystal glass spiral. A glass helix runs down the page; scroll turns it\n  and lowers the eye; each section hangs from it as a glass pane on wires,\n  swings round to face you, sways and settles.\nWorks: glass mobiles on wire; leaded, fused, blown and dichroic glass.\nNot this: an artwork carousel with fades.\nMust have: hero, four works with text, visit details.\nFloor: text stays in HTML beside the 3D; reduced motion removes sway and easing.",
+   "brief": "Build: a Persuade page for a glass museum's exhibition, so that a visitor can see\n  the works and book a time.\nEffect: crystal glass spiral. One big twisted crystal in the middle of the page\n  rises and sinks with scroll; the pages hang round it on a glass ring like a\n  carousel, and each scroll brings the next pane to the front.\nWorks: glass mobiles on wire; leaded, fused, blown and dichroic glass.\nNot this: an artwork carousel with fades.\nMust have: hero, four works with text, visit details.\nFloor: text stays in HTML beside the 3D; reduced motion removes sway and easing.",
    "webgl": true
   },
   {
@@ -99,49 +103,144 @@
    "no": "III",
    "name": "Bas-Relief",
    "words": [
-    "bas-relief",
-    "ceramic"
+    "bas-relief"
    ],
-   "effect": "The whole page is one glazed porcelain screen. Pictures sleep under the glaze: move the cursor across it and the picture beneath rises through the glaze in 3D relief, glossy and lit, then the glaze closes over it again when you move on.",
-   "words_from": "Given as an effect: a complete ceramic screen where hovering reveals a 3D image that sinks back.",
-   "subject": "a porcelain studio",
-   "summary": "A porcelain studio's page drawn as one ceramic surface. The pointer presses a trail into a mask; inside it the hidden picture becomes a height map and rises as lit relief, and the mask heals over two seconds.",
-   "mode": "Persuade, maker",
-   "job": "See the work, book a class",
-   "signature": "A porcelain screen where the pointer raises the hidden picture as glossy relief, then it heals",
+   "effect": "A plain white sheet lies over the whole page. Under it is a painting. Where the cursor or a finger passes, the sheet lifts and the painting rises through it in relief: thick paint lit from the side, a varnish shine, the brush strokes drifting as if wet. When you move on, the sheet settles back.",
+   "words_from": "Given as an effect: a painting under a white sheet; hovering reveals that part in 3D, like ceramic coming to life.",
+   "subject": "an exhibition opening",
+   "summary": "An exhibition reveal: four public domain paintings wait under dust sheets until opening night, and the visitor lifts the sheet with their hand.",
+   "mode": "Persuade, event and reveal",
+   "job": "See the paintings, reserve a place for opening night",
+   "signature": "A white sheet over a painting that lifts under the pointer, showing the paint in lit relief, moving",
    "faces": "Young Serif (titles), Karla (text)",
-   "palette": "Porcelain white, cobalt, crackle grey",
+   "palette": "Sheet white, ink, ultramarine; the paintings bring their own colour",
    "thirdparty": "three.js 0.187.0, vendored in `vendor/three` and checked (no dependencies, npm audit 0 vulnerabilities); everything else hand written; fonts self hosted (OFL).",
-   "purpose": "Persuade. A visitor sees the vessels and relief tiles and books a class.",
+   "purpose": "Persuade. A visitor discovers the paintings and reserves a place for the opening, when the sheets come off.",
    "works": [
-    "Celadon, tenmoku and copper red glazes",
-    "Low relief tiles",
-    "Crackle in old porcelain glaze"
+    "Van Gogh, The Starry Night (1889)",
+    "Hokusai, The Great Wave off Kanagawa (about 1831)",
+    "Turner, The Wreck of a Transport Ship (about 1810)",
+    "Munch, The Scream (1893)",
+    "Dust sheets over paintings during a hang"
    ],
    "translation": [
     [
-     "ceramic",
-     "A shader glaze: porcelain white, fine crackle, soft undulation, a sharp glaze highlight"
+     "bas-relief",
+     "Height from the painting's own brightness at two scales, normals from that height, a side light and a varnish highlight: the paint stands up"
     ],
     [
-     "bas-relief",
-     "Height from the hidden picture's brightness, normals from that height, lit from the upper left"
+     "white sheet",
+     "A plain cloth surface with soft folds and a faint weave; no pattern on it"
     ],
     [
      "reveal",
-     "A mask render target painted by the pointer trail, decaying each frame so the glaze closes again"
+     "A mask painted by the pointer trail; it decays each frame so the sheet settles back over about three seconds"
     ],
     [
-     "lip",
-     "A ridge where the mask is half open, like glaze breaking over an edge"
+     "coming alive",
+     "Inside the reveal each stroke drifts along its own direction, and the painting swells slightly toward the pointer"
     ]
    ],
-   "anchor": "A potter's work is under the glaze; the page makes you find it with your hand.",
-   "reduced": "no opening stroke, the glaze heals more slowly; the pointer still reveals.",
-   "replication": "Each section's hidden picture is the studio's own work; swap in photographs.",
-   "rut": "A white minimal shop grid of product photos.",
-   "brief": "Build: a Persuade page for a porcelain studio, so that a visitor can see the work\n  and book a class.\nEffect: bas-relief. The whole page is a glazed ceramic screen; hovering raises\n  the hidden picture through the glaze as lit 3D relief, which sinks back\n  when the pointer moves on.\nWorks: celadon and copper red glazes; low relief tiles; crackle glaze.\nNot this: a white minimal shop grid.\nMust have: hero, vessels, relief tiles, classes.\nFloor: text in HTML over the glaze; a first stroke shows the effect; touch works.",
+   "anchor": "An opening night is the moment the sheets come off; the page lets you lift one early.",
+   "reduced": "no opening stroke and no drift in the paint; the sheet settles more slowly; the pointer still reveals.",
+   "replication": "Swap in a collection's own pictures and it is that collection's opening.",
+   "rut": "A white gallery grid of framed thumbnails.",
+   "brief": "Build: a Persuade page for an exhibition opening, so that a visitor can discover\n  the paintings and reserve a place for opening night.\nEffect: bas-relief. A plain white sheet covers the page with a painting under it;\n  the pointer lifts the sheet and the painting rises through it as lit relief,\n  its strokes moving; the sheet settles back after.\nWorks: the four paintings; dust sheets over paintings during a hang.\nNot this: a white gallery grid of thumbnails.\nMust have: hero, one section per painting with its label, opening night details.\nFloor: real pictures, plain sheet, text in HTML, touch works, reduced motion stills the paint.",
    "webgl": true
+  },
+  {
+   "slug": "video-glass",
+   "no": "IV",
+   "name": "Video Glass",
+   "words": [
+    "video",
+    "glass"
+   ],
+   "effect": "The whole site is a shop window on a wet evening. Behind the glass a live scene plays: bottles turning on lit plinths, street light passing across the wall. On the glass, rain runs down in drops that act as lenses, leaving trails, and the pane mists over. Your hand wipes it clear to look in; the mist slowly returns. Scrolling walks you along the window from one bottle to the next.",
+   "words_from": "Given as an effect: looking through liquid glass into a video, rain on the glass, the site alive, like window shopping.",
+   "subject": "a perfumery launching a new scent",
+   "summary": "A product reveal through a rainy shop window: the new scent sits under its spotlight behind misted glass, and the visitor wipes the window to see it.",
+   "mode": "Persuade, product reveal",
+   "job": "See the new scent, reserve a bottle",
+   "signature": "A rain covered, misting window over a live 3D shop, wiped clear by the hand",
+   "faces": "Bodoni Moda (gold leaf lettering), Jost (text)",
+   "palette": "Wet night, warm plaster, gold leaf",
+   "thirdparty": "three.js 0.187.0, vendored in `vendor/three` and checked (no dependencies, npm audit 0 vulnerabilities); everything else hand written; fonts self hosted (OFL).",
+   "webgl": true,
+   "purpose": "Persuade. A passer by looks in at the new scent and reserves a bottle.",
+   "works": [
+    "Shop windows on a rainy evening, gold leaf window lettering",
+    "Rain on glass: drops that slide, trails of beads, condensation",
+    "Perfume bottles on stone plinths under spotlights"
+   ],
+   "translation": [
+    [
+     "video",
+     "A live 3D scene rendered each frame to a texture: turning bottles, spotlights, passing street light"
+    ],
+    [
+     "glass",
+     "A full screen pass over that texture: the drops bend the view like lenses, the mist is the scene's blurred levels"
+    ],
+    [
+     "rain",
+     "Sliding drops that wiggle down a grid of columns, leave trails of beads, plus small static drops that come and go"
+    ],
+    [
+     "window shopping",
+     "The hand wipes a clear patch that mists over again; scrolling moves the eye along the window to the next product"
+    ]
+   ],
+   "anchor": "A product seen through a shop window is wanted more; the page makes you wipe the glass to see it.",
+   "reduced": "no rain and no turning; the camera jumps between products; wiping still clears the mist.",
+   "replication": "The bottles, light and lettering are the shop's; swap the scene for a filmed one and it is another shop.",
+   "rut": "A product page with a white background, a big photo and an add to cart button.",
+   "brief": "Build: a Persuade page for a perfumery launching a new scent, so that a passer by\n  can see it and reserve a bottle.\nEffect: video glass. The site is a shop window on a wet evening: a live scene\n  behind the glass, rain sliding down it as lenses, mist the hand wipes clear,\n  scroll walking along the window from product to product.\nWorks: rainy shop windows; gold leaf window lettering; bottles on lit plinths.\nNot this: a white product page with a big photo.\nMust have: hero, the new scent with notes and price, two more scents, the shop.\nFloor: text in HTML on the glass; reduced motion stops the rain."
+  },
+  {
+   "slug": "pixel-space",
+   "no": "V",
+   "name": "Pixel Space",
+   "words": [
+    "pixel",
+    "space"
+   ],
+   "effect": "A room without gravity. Hundreds of pixel cubes drift and tumble; on each section they float together into a shape about the page (the game's name, its hero, the price, the date) and bob there weightless. Run the cursor over a shape and its pixels turn over one by one: their other side spells something else.",
+   "words_from": "Given as an effect: an anti gravity space where pixels are alive and keep forming shapes about the website, and hovering reveals something else.",
+   "subject": "an indie game launch",
+   "summary": "A game launch page in zero gravity: pixels gather into the title, an astronaut, the price and the launch date, and flip over under the hand to show a second message.",
+   "mode": "Persuade, product reveal",
+   "job": "Pre-order the game, play the demo",
+   "signature": "Weightless pixel cubes that form shapes per section and flip to a hidden shape under the hand",
+   "faces": "Silkscreen (pixel titles), Atkinson Hyperlegible (text)",
+   "palette": "Air grey, ink, electric blue, coral, sun yellow",
+   "thirdparty": "three.js 0.187.0, vendored in `vendor/three` and checked (no dependencies, npm audit 0 vulnerabilities); everything else hand written; fonts self hosted (OFL).",
+   "webgl": true,
+   "purpose": "Persuade. A player finds out what the game is and pre-orders it or plays the demo.",
+   "works": [
+    "Pixel fonts and sprites",
+    "Objects floating in a space station",
+    "Flip dot and split flap displays that turn to change a message"
+   ],
+   "translation": [
+    [
+     "pixel",
+     "Each pixel is a cube in an instanced mesh; shapes come from a pixel face and sprites placed by hand"
+    ],
+    [
+     "space",
+     "No gravity: free cubes drift, tumble and wrap round the room; formed shapes float in on a weak spring and bob"
+    ],
+    [
+     "reveal",
+     "Every cube has a front and a back; under the hand it turns half over and becomes the back shape's pixel, or shrinks to a speck"
+    ]
+   ],
+   "anchor": "A game about floating launches on a page where nothing stays put.",
+   "reduced": "shapes appear in place without drifting in; nothing tumbles; the hand still turns pixels over.",
+   "replication": "The shapes spell this game's own title, hero and dates.",
+   "rut": "A game launch page with a trailer embed and store buttons.",
+   "brief": "Build: a Persuade page for an indie game launch, so that a player can pre-order\n  it or play the demo.\nEffect: pixel space. An anti gravity room: pixels drift and tumble, gather into\n  shapes about each section, and turn over under the hand to show another shape.\nWorks: pixel fonts and sprites; floating objects in a station; flip dot displays.\nNot this: a trailer embed with store buttons.\nMust have: hero, the game, pre-order with price, launch date and demo.\nFloor: text in HTML; fewer pixels on phones; reduced motion skips the drift."
   }
  ],
  "studies": [

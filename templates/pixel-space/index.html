@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Orbit, a game about floating</title>
+<meta name="description" content="A game launch page in zero gravity: pixels drift, gather into shapes about the game, and turn over under your hand to show what is on their other side.">
+<meta name="theme-color" content="#eceef3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22 shape-rendering=%22crispEdges%22%3E%3Crect width=%228%22 height=%228%22 fill=%22%23eceef3%22/%3E%3Crect x=%221%22 y=%222%22 width=%222%22 height=%222%22 fill=%22%232b2bd9%22/%3E%3Crect x=%224%22 y=%221%22 width=%222%22 height=%222%22 fill=%22%23ff5a36%22/%3E%3Crect x=%223%22 y=%225%22 width=%222%22 height=%222%22 fill=%22%23ffc21a%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<script type="importmap">{ "imports": { "three": "../../vendor/three/three.module.js" } }</script>
+<style>
+/* Pixel space: a room without gravity. Pixels drift, gather into shapes about the page you are on,
+   and turn over under your hand to show the shape on their other side. */
+:root{--air:#eceef3;--ink:#16172b;--ink-2:#4a4c66;--blue:#2b2bd9;--coral:#ff5a36;--sun:#ffc21a;--focus:#2b2bd9;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip;background:var(--air);color:var(--ink)}
+body{font:400 1.0625rem/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+a{color:var(--blue)}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:9}.skip:focus{left:8px}
+#space{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;touch-action:pan-y}
+.wrap{position:relative;z-index:1;width:min(1320px,100% - 56px);margin-inline:auto;pointer-events:none}
+.wrap a,.wrap nav{pointer-events:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.mark{font:700 1rem/1 Silkscreen,monospace;color:var(--ink);text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font:400 .9rem/1 Silkscreen,monospace;color:var(--ink)}
+nav a:hover{color:var(--blue)}
+h1,h2{font-family:Silkscreen,monospace;font-weight:700;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.2rem,4.6vw,4rem)}
+h2{font-size:clamp(1.7rem,3.2vw,2.8rem)}
+p{margin:0;text-wrap:pretty}
+section{min-height:100svh;display:grid;align-content:center;padding:96px 0}
+.col{max-width:430px}
+.col .no{font:400 .8rem/1 Silkscreen,monospace;color:var(--coral);margin-bottom:16px}
+.col p{margin-top:18px;color:var(--ink-2);font-size:1.1rem}
+.col .hint{font-size:.95rem;color:var(--blue)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;margin-top:26px;background:var(--ink);color:#fff;text-decoration:none;font:700 .95rem/1 Silkscreen,monospace;box-shadow:5px 5px 0 var(--sun);transition:transform .1s ease-out,box-shadow .1s ease-out}
+.btn:hover{background:var(--blue)}.btn:active{transform:translate(5px,5px);box-shadow:none}
+footer{position:relative;z-index:1;width:min(1320px,100% - 56px);margin:0 auto;padding:32px 0 48px;color:var(--ink-2);font-size:.9rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:760px){nav{display:none} section{align-content:end;padding-bottom:56px} .col{background:linear-gradient(transparent,rgba(236,238,243,.92) 22%);padding-top:36px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="wrap"><header><a class="mark" href="#">LOW ORBIT</a><nav aria-label="Main"><ul><li><a href="#game">The game</a></li><li><a href="#preorder">Pre-order</a></li><li><a href="#launch">Launch</a></li></ul></nav></header></div>
+<main id="main" class="wrap">
+  <section data-shape="0" aria-labelledby="h1"><div class="col"><p class="no">A game about floating</p><h1 id="h1">Nothing here falls down</h1>
+    <p>Low Orbit is a puzzle game set in a station where gravity failed. Every pixel on this page is loose too.</p>
+    <p class="hint">Run your cursor over the shape. Pixels have two sides.</p></div></section>
+  <section id="game" data-shape="1" aria-labelledby="h-2"><div class="col"><p class="no">The game</p><h2 id="h-2">You are the last one aboard</h2>
+    <p>Push off walls, drag crates through the air, and rebuild the station's planet map one module at a time.</p></div></section>
+  <section id="preorder" data-shape="2" aria-labelledby="h-3"><div class="col"><p class="no">Pre-order</p><h2 id="h-3">Twenty four, with the soundtrack</h2>
+    <p data-fill>PC and Mac, DRM free. Pre-orders get the soundtrack and the level editor on day one.</p>
+    <a class="btn" href="mailto:hello@example.com">Pre-order Low Orbit</a></div></section>
+  <section id="launch" data-shape="3" aria-labelledby="h-4"><div class="col"><p class="no">Launch</p><h2 id="h-4">Lift off on the twelfth of March</h2>
+    <p data-fill>A demo is out now. Two thousand people have floated through it so far.</p>
+    <a class="btn" href="mailto:hello@example.com">Play the demo</a></div></section>
+</main>
+<footer><span>Low Orbit</span><span>A Design Atlas template. The game, dates and prices are examples.</span></footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from '../../vendor/three/RoomEnvironment.js';
+const canvas = document.getElementById('space');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, small = innerWidth < 760;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor('#eceef3', 1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .6;
+const key = new THREE.DirectionalLight('#ffffff', 2.2); key.position.set(-4, 6, 8); scene.add(key);
+const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, .1, 400);
+
+/* ---------- the shapes: words in a pixel face and sprites placed by hand ---------- */
+await document.fonts.load('400 8px Silkscreen').catch(() => {});
+function textCells(str){
+  const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = '400 8px Silkscreen'; const w = Math.ceil(g.measureText(str).width) + 2; c.width = w; c.height = 10;
+  g.font = '400 8px Silkscreen'; g.textBaseline = 'top'; g.fillStyle = '#000'; g.fillText(str, 1, 1);
+  const d = g.getImageData(0, 0, w, 10).data, out = [];
+  for (let y = 0; y < 10; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 120) out.push([x, y]);
+  return out;
+}
+const sprite = rows => { const out = []; rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== '.') out.push([x, y, ch]); })); return out; };
+const ASTRONAUT = sprite(['......wwww......','....wwwwwwww....','...wwbbbbbbww...','...wbbccbbbbw...','...wbccbbbbbw...','...wbbbbbbbbw...','....wwbbbbww....','..wwwwwwwwwwww..','.wwwwwwrrwwwwww.','.ww.wwwrrwww.ww.','.ww.wwwwwwww.ww.','.oo.wwwwwwww.oo.','....wwwwwwww....','....www..www....','....www..www....','...oooo..oooo...']);
+const PLANET = sprite(['................','......oooo......','....oooooooo....','...oossoooooo...','..oossoooooooo..','yyyooooooooooooy','.yyyyooooooooyyy','..ooyyyyyyyyyyo.','..oooooooyyyyy..','...oooooooooo...','....oooooooo....','......oooo......','................']);
+const PAL = { w: '#f7f7fb', b: '#16172b', c: '#7fd6ff', r: '#ff5a36', o: '#ff5a36', s: '#ffd9a0', y: '#ffc21a' };
+// each shape has a front (what floats together) and a back (what the hand turns up)
+const SHAPES = [
+  { front: textCells('LOW ORBIT'), back: textCells('HELLO'), fc: '#2b2bd9', bc: '#ffc21a' },
+  { front: ASTRONAUT, back: PLANET, fc: null, bc: null },
+  { front: textCells('PRE-ORDER'), back: textCells('24 EUR'), fc: '#16172b', bc: '#ff5a36' },
+  { front: textCells('12 MARCH'), back: textCells('PLAY'), fc: '#ff5a36', bc: '#2b2bd9' },
+];
+// put front and back on one grid, centred; a cell is in the front, the back, or both
+SHAPES.forEach(s => {
+  const all = [...s.front, ...s.back]; const W = Math.max(...all.map(p => p[0])) + 1, H = Math.max(...all.map(p => p[1])) + 1;
+  const bw = Math.max(...s.back.map(p => p[0])) + 1, fw = Math.max(...s.front.map(p => p[0])) + 1, bh = Math.max(...s.back.map(p => p[1])) + 1, fh = Math.max(...s.front.map(p => p[1])) + 1;
+  const map = new Map(), put = (p, side, dx, dy) => { const k = (p[0] + dx) + ',' + (p[1] + dy); const e = map.get(k) || { x: p[0] + dx, y: p[1] + dy }; e[side] = p[2] ? PAL[p[2]] : (side === 'f' ? s.fc : s.bc); map.set(k, e); };
+  const cw = Math.max(fw, bw), ch = Math.max(fh, bh);
+  s.front.forEach(p => put(p, 'f', Math.floor((cw - fw) / 2), Math.floor((ch - fh) / 2))); s.back.forEach(p => put(p, 'b', Math.floor((cw - bw) / 2), Math.floor((ch - bh) / 2)));
+  s.cells = [...map.values()]; s.w = cw; s.h = ch;
+});
+
+/* ---------- the pixels ---------- */
+const N = Math.max(...SHAPES.map(s => s.cells.length)) + (small ? 120 : 260);
+const geo = new THREE.BoxGeometry(.86, .86, .86);
+const mat = new THREE.MeshStandardMaterial({ roughness: .45, metalness: .05 });
+const mesh = new THREE.InstancedMesh(geo, mat, N); mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(mesh);
+const P = Array.from({ length: N }, (_, i) => ({
+  p: new THREE.Vector3((Math.random() - .5) * 90, (Math.random() - .5) * 50, (Math.random() - .5) * 30 - 6), v: new THREE.Vector3(),
+  r: new THREE.Euler(Math.random() * 6, Math.random() * 6, 0), spin: new THREE.Vector3((Math.random() - .5) * .8, (Math.random() - .5) * .8, (Math.random() - .5) * .4),
+  t: null, f: null, b: null, flip: 0, flipT: 0, s: 1, seed: Math.random() * 100,
+}));
+const FREE = ['#c9ccdb', '#b7bbd0', '#d9dbe6', '#2b2bd9', '#ff5a36', '#ffc21a'];
+P.forEach((q, i) => { q.free = FREE[i % 13 === 0 ? 3 + (i % 3) : i % 3]; });
+
+const group = new THREE.Group(); scene.add(group); group.add(mesh);
+let shapeI = -1;
+function form(k){
+  shapeI = k; const s = SHAPES[k], order = [...P.keys()].sort(() => Math.random() - .5);
+  P.forEach(q => { q.t = null; q.f = q.b = null; });
+  s.cells.forEach((c, j) => { const q = P[order[j]]; q.t = new THREE.Vector3(c.x - s.w / 2 + .5, s.h / 2 - c.y - .5, 0); q.f = c.f || null; q.b = c.b || null; if (!reduce){ q.v.add(new THREE.Vector3((Math.random() - .5) * 4, (Math.random() - .5) * 4, (Math.random() - .5) * 4)); } else q.p.copy(q.t); });
+}
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && +en.target.dataset.shape !== shapeI) form(+en.target.dataset.shape); }), { threshold: .5 });
+document.querySelectorAll('[data-shape]').forEach(s => io.observe(s));
+form(0);
+
+/* the hand: a ray onto the shape's plane; pixels near it turn over */
+const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3(), ndc = new THREE.Vector2();
+let hand = null;
+addEventListener('pointermove', e => { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); if (ray.ray.intersectPlane(plane, hit)) hand = group.worldToLocal(hit.clone()); }, { passive: true });
+document.addEventListener('pointerleave', () => { hand = null; });
+
+function layout(){
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false);
+  const wide = innerWidth > 760; camera.position.set(0, 0, wide ? 78 : 96); camera.lookAt(0, 0, 0);
+  group.position.set(wide ? 13 * Math.min(1.5, camera.aspect) : 0, wide ? 0 : 14, 0);
+}
+layout(); addEventListener('resize', layout);
+
+const m4 = new THREE.Matrix4(), qt = new THREE.Quaternion(), sc = new THREE.Vector3(), col = new THREE.Color(), tmp = new THREE.Vector3();
+let prev = performance.now(), T = 0;
+function frame(now){
+  const dt = Math.min((now - prev) / 1000, .05); prev = now; T += dt;
+  const f = dt * 60;
+  P.forEach((q, i) => {
+    if (q.t){
+      // a spring to its place, weak, so it floats in rather than snaps; a slow bob once there
+      tmp.copy(q.t); if (!reduce) tmp.y += Math.sin(T * 1.2 + q.seed) * .12;
+      q.v.addScaledVector(tmp.sub(q.p), .012 * f); q.v.multiplyScalar(Math.pow(.9, f));
+      // the hand turns pixels over
+      const near = hand && Math.hypot(q.t.x - hand.x, q.t.y - hand.y) < (small ? 5 : 6.5);
+      q.flipT = near ? 1 : 0;
+      q.r.x += (0 - q.r.x) * .08 * f; q.r.z += (0 - q.r.z) * .08 * f;
+    } else {
+      // no gravity: drift, tumble, wrap round the room
+      if (!reduce){ q.v.x += Math.sin(T * .3 + q.seed) * .0015 * f; q.v.y += (Math.cos(T * .25 + q.seed * 1.3) * .0015 + .0006) * f; }
+      q.v.multiplyScalar(Math.pow(.995, f));
+      if (q.p.y > 30) q.p.y = -30; if (q.p.x > 50) q.p.x = -50; if (q.p.x < -50) q.p.x = 50;
+      q.flipT = 0;
+      if (!reduce){ q.r.x += q.spin.x * dt; q.r.y += q.spin.y * dt; q.r.z += q.spin.z * dt; }
+    }
+    if (hand && !reduce){ const dx = q.p.x - hand.x, dy = q.p.y - hand.y, d2 = dx * dx + dy * dy; if (d2 < 9 && !q.t){ const d = Math.sqrt(d2) + .01; q.v.x += dx / d * .08 * f; q.v.y += dy / d * .08 * f; } }
+    q.p.addScaledVector(q.v, f * .5);
+    q.flip += (q.flipT - q.flip) * (reduce ? 1 : .12 * f);
+    const yRot = q.t ? q.flip * Math.PI : q.r.y;
+    qt.setFromEuler(new THREE.Euler(q.r.x, yRot, q.r.z));
+    // a pixel is full size on the side that belongs to the shape, a speck on the side that does not
+    const side = q.flip > .5 ? q.b : q.f, size = q.t ? (side ? 1 : .18) : .55;
+    q.s += (size - q.s) * .15 * f; sc.setScalar(q.s);
+    m4.compose(q.p, qt, sc); mesh.setMatrixAt(i, m4);
+    col.set(q.t ? (side || '#c9ccdb') : q.free); mesh.setColorAt(i, col);
+  });
+  mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true;
+  // each shape is scaled to the room it has: right of the text on wide screens, the full width on phones
+  const vis = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect, wide = innerWidth > 760;
+  const room = wide ? vis * .3 : vis * .86, goal = Math.min(wide ? 1.15 : .9, room / SHAPES[shapeI].w);
+  group.scale.setScalar(group.scale.x + (goal - group.scale.x) * (reduce ? 1 : .06 * f));
+  if (!reduce){ group.rotation.y = Math.sin(T * .2) * .12; group.rotation.x = Math.sin(T * .17) * .05; }
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

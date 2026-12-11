@@ -47,8 +47,8 @@ footer{border-top:1px solid var(--rule);padding:28px 0 56px;color:var(--ink-2);f
   <header>
     <h1>Design Atlas <i>Templates</i></h1>
     <div>
-      <p>Websites made with Design Atlas. Each plate is one effect, named in a few words, built as real animation around what the site is for, with the brief that made it.</p>
-      <div class="links"><a href="RECIPE.md">The recipe</a><a href="LEXICON.md">The lexicon</a><a href="IDEAS.md">Ideas not built yet</a><a href="https://github.com/Swarno1996/Design-Atlas">Design Atlas</a></div>
+      <p>Websites made with Design Atlas. Each plate is one effect, named in a few words, built as real animation you drive with scroll and your hand, with the brief that made it. Most of them are reveals: made for launching something.</p>
+      <div class="links"><a href="METHOD.md">How we work</a><a href="RECIPE.md">The recipe</a><a href="LEXICON.md">The lexicon</a><a href="IDEAS.md">Ideas not built yet</a><a href="https://github.com/Swarno1996/Design-Atlas">Design Atlas</a></div>
     </div>
   </header>
   <p class="formula">the effect, in a few words <b>+</b> what the site is for <b>=</b> the page</p>
@@ -61,7 +61,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 56px;color:var(--ink-2);f
 <script>
 const card = t => `
     <article class="plate"><a href="templates/${t.slug}/">
-      <figure><img src="assets/shots/${t.slug}.jpg" alt="${t.name} template: ${t.signature.toLowerCase()}" width="1200" height="750" loading="lazy"></figure>
+      <figure><img src="${t.no === 'study' ? 'assets/shots/' + t.slug + '.jpg' : 'assets/clips/' + t.slug + '.gif'}" alt="${t.name}: ${t.signature.toLowerCase()}" width="1200" height="750" loading="lazy"></figure>
       <div class="no"><span>${t.no === "study" ? "Study" : "Plate " + t.no}</span><span>${t.no === "study" ? "" : t.mode}</span></div>
       <h2>${t.name}</h2>
       <p><span class="w">${t.words.join(', ')}</span> &times; ${t.subject}</p>

@@ -38,7 +38,7 @@ Each endpaper is made for its own book, so the visitor makes it.
 
 ## Review
 
-- Checked in Chrome at 1440 by 900 and 390 by 844: no console errors, no sideways scroll.
+- Checked in Chrome at 1440 by 900 and 390 by 844, scrolled and driven with a pointer: no console errors, no sideways scroll.
 - Reduced motion: the pattern appears whole, without the drop by drop build.
 - Replication test: Each visit seeds a new pattern, and the visitor's own strokes change it.
 - Not this: Cream paper, serif, terracotta: the artisan default.

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pluie, a perfumery behind the rain</title>
+<meta name="description" content="Window shopping through wet glass: rain runs down the window, the glass mists over, and your hand wipes it clear to look in at the bottles.">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%2314110f%22/%3E%3Cpath d=%22M16 6c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z%22 fill=%22%23e7c98b%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<script type="importmap">{ "imports": { "three": "../../vendor/three/three.module.js" } }</script>
+<style>
+/* Video glass: the whole site is a shop window on a wet evening. Behind the glass a live scene plays;
+   rain runs down the pane, the glass mists, and a hand wipes it clear to look in. */
+:root{--night:#14110f;--ink:#f5efe6;--ink-2:#cfc3b2;--gilt:#e7c98b;--gilt-2:#b8913f;--focus:#e7c98b;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip;background:var(--night);color:var(--ink)}
+body{font:400 1.0625rem/1.6 Jost,system-ui,sans-serif}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+a{color:var(--gilt)}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;z-index:9}.skip:focus{left:8px}
+#window{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;touch-action:pan-y}
+.wrap{position:relative;z-index:1;width:min(1320px,100% - 56px);margin-inline:auto;pointer-events:none}
+.wrap a,.wrap nav,.wrap button{pointer-events:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.mark{font:500 1.5rem/1 "Bodoni Moda",serif;letter-spacing:.18em;text-decoration:none;color:var(--ink)}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--gilt)}
+/* gold leaf lettering, the way shop windows are signed */
+.gilt{font-family:"Bodoni Moda",serif;font-weight:500;background:linear-gradient(175deg,#fff1cf 0%,#e7c98b 32%,#b8913f 52%,#f3dca6 70%,#9b7430 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.45))}
+h1,h2{margin:0;line-height:1;text-wrap:balance}
+h1{font-size:clamp(3.4rem,9vw,8.8rem);letter-spacing:.02em}
+h2{font-size:clamp(2.2rem,4.6vw,4.2rem)}
+p{margin:0;text-wrap:pretty}
+section{min-height:100svh;display:grid;align-content:end;padding:96px 0 11vh}
+.hero{min-height:calc(100svh - 80px)}
+.hero p.sub{margin-top:18px;max-width:34ch;font-size:1.25rem;color:var(--ink-2)}
+.hint{margin-top:24px;color:var(--ink-2);font-size:.95rem}
+.card{max-width:400px;padding:22px 24px 24px;background:rgba(20,17,15,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(231,201,139,.25)}
+.right .card{justify-self:end}
+.card .no{font-size:.85rem;letter-spacing:.12em;color:var(--gilt)}
+.card h2{margin-top:10px}
+.card p{margin-top:14px;color:var(--ink-2)}
+.card .notes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.card .notes span{font-size:.85rem;padding:4px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(245,239,230,.3)}
+.price{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}
+.price b{font:500 1.8rem/1 "Bodoni Moda",serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;margin-top:18px;background:var(--gilt);color:#1d150a;text-decoration:none;font-weight:500;letter-spacing:.04em;transition:transform .12s ease-out,background-color .15s}
+.btn:hover{background:#f3dca6}.btn:active{transform:scale(.97)}
+footer{position:relative;z-index:1;width:min(1320px,100% - 56px);margin:0 auto;padding:32px 0 48px;color:var(--ink-2);font-size:.9rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:700px){nav{display:none}.right .card{justify-self:start}.card{max-width:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="window" aria-hidden="true"></canvas>
+<div class="wrap"><header><a class="mark" href="#">PLUIE</a><nav aria-label="Main"><ul><li><a href="#no3">The new one</a></li><li><a href="#shop">The shop</a></li></ul></nav></header></div>
+<main id="main" class="wrap">
+  <section class="hero" data-stop="0" aria-labelledby="h1">
+    <h1 id="h1" class="gilt">Pluie</h1>
+    <p class="sub">A perfumery on the corner, open late on wet evenings. Three scents, each made from the smell of rain.</p>
+    <p class="hint" aria-hidden="true">Wipe the glass to look in</p>
+  </section>
+  <section class="right" id="no3" data-stop="1" aria-labelledby="h-1">
+    <div class="card"><p class="no">NEW, NO. 3</p><h2 id="h-1" class="gilt">Petrichor</h2>
+      <p>The first rain on dry stone: geosmin, warm dust, a cold green note that arrives late.</p>
+      <div class="notes"><span>Geosmin</span><span>Vetiver</span><span>Wet slate</span></div>
+      <div class="price"><span>50 ml</span><b data-fill>€145</b></div>
+      <a class="btn" href="#shop">Reserve a bottle</a></div>
+  </section>
+  <section data-stop="2" aria-labelledby="h-2">
+    <div class="card"><p class="no">NO. 1</p><h2 id="h-2" class="gilt">Night Bus</h2>
+      <p>Wool coats, a heater, the window you lean on with your forehead. Amber and smoke.</p>
+      <div class="price"><span>50 ml</span><b data-fill>€130</b></div></div>
+  </section>
+  <section class="right" data-stop="3" aria-labelledby="h-3">
+    <div class="card"><p class="no">NO. 2</p><h2 id="h-3" class="gilt">Umbrella</h2>
+      <p>Black cotton, rain on silk, a florist's doorway passed at a run. Iris and violet leaf.</p>
+      <div class="price"><span>50 ml</span><b data-fill>€130</b></div></div>
+  </section>
+  <section id="shop" data-stop="0" aria-labelledby="h-s">
+    <div class="card"><p class="no">THE SHOP</p><h2 id="h-s" class="gilt">Come in out of the rain</h2>
+      <p data-fill>Tuesday to Saturday, 12:00 to 21:00. Samples are free; umbrellas can be borrowed. Address to add.</p>
+      <a class="btn" href="mailto:shop@example.com">Book a fitting</a></div>
+  </section>
+</main>
+<footer><span>Pluie</span><span>A Design Atlas template. The shop, scents and prices are examples.</span></footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from '../../vendor/three/RoomEnvironment.js';
+const canvas = document.getElementById('window');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, small = innerWidth < 700;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .9;
+
+/* ---------- behind the glass: the shop, live ---------- */
+const shop = new THREE.Scene(); shop.background = new THREE.Color('#1c1612');
+shop.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture; shop.environmentIntensity = .8;
+const cam = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, .1, 100);
+// the back wall, plaster in warm light, and a long shelf
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 20), new THREE.MeshStandardMaterial({ color: '#94694b', roughness: .9 })); wall.position.set(0, 3, -6); shop.add(wall);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 20), new THREE.MeshStandardMaterial({ color: '#2a1f18', roughness: .35, metalness: .1 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -1.2; shop.add(floor);
+const stone = new THREE.MeshStandardMaterial({ color: '#8f8474', roughness: .6 });
+// bottles: thick glass, coloured juice, a heavy cap, each on its own plinth under its own light
+function bottle(juice, cap, shape){
+  const g = new THREE.Group();
+  const s = new THREE.Shape(); const w = shape === 'tall' ? .42 : .62, h = shape === 'tall' ? 1.45 : 1.05, r = .14;
+  s.moveTo(-w + r, 0); s.lineTo(w - r, 0); s.quadraticCurveTo(w, 0, w, r); s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h); s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r); s.lineTo(-w, r); s.quadraticCurveTo(-w, 0, -w + r, 0);
+  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: .5, bevelEnabled: true, bevelThickness: .08, bevelSize: .06, bevelSegments: 4, curveSegments: 10 }),
+    new THREE.MeshPhysicalMaterial({ color: '#ffffff', transmission: 1, thickness: .9, roughness: .02, ior: 1.5, clearcoat: 1, envMapIntensity: 1.2 }));
+  body.position.z = -.25; g.add(body);
+  const liquid = new THREE.Mesh(new THREE.BoxGeometry(w * 1.7, h * .72, .36), new THREE.MeshStandardMaterial({ color: juice, roughness: .15, metalness: 0, emissive: juice, emissiveIntensity: .35 }));
+  liquid.position.set(0, h * .38, 0); g.add(liquid);
+  const c = new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, .42, 48), new THREE.MeshStandardMaterial({ color: cap, metalness: cap === '#c8a25a' ? 1 : .2, roughness: cap === '#c8a25a' ? .25 : .5 }));
+  c.position.y = h + .3; g.add(c);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .14, 24), new THREE.MeshStandardMaterial({ color: '#c8a25a', metalness: 1, roughness: .3 })); neck.position.y = h + .08; g.add(neck);
+  return g;
+}
+const stops = [
+  { x: 0, juice: '#b9c7a3', cap: '#c8a25a', shape: 'wide' },      // Petrichor, the new one, centre
+  { x: 0, juice: '#b9c7a3', cap: '#c8a25a', shape: 'wide' },
+  { x: -4.2, juice: '#c4772d', cap: '#1d1a17', shape: 'tall' },   // Night Bus
+  { x: 4.2, juice: '#7d6aa8', cap: '#1d1a17', shape: 'tall' },    // Umbrella
+];
+const products = [stops[1], stops[2], stops[3]].map(p => {
+  const grp = new THREE.Group(); grp.position.x = p.x; shop.add(grp);
+  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(.95, 1.05, 1.2, 64), stone); plinth.position.y = -.6; grp.add(plinth);
+  const b = bottle(p.juice, p.cap, p.shape); b.position.y = 0; grp.add(b);
+  const spot = new THREE.SpotLight('#ffd9a6', 70, 16, .32, .6, 1.3); spot.position.set(p.x, 6.5, 2.5); spot.target = b; shop.add(spot);
+  return { grp, b };
+});
+shop.add(new THREE.AmbientLight('#ffb98a', .25)); shop.add(new THREE.HemisphereLight('#ffd7b0', '#2a1f18', .55));
+// rain light from the street: slow passing glows reflected on the wall
+const passers = Array.from({ length: 3 }, (_, i) => { const l = new THREE.PointLight(i === 1 ? '#9bb8ff' : '#ffcf8a', 8, 18, 1.5); l.position.set(-14 + i * 9, 1.5, 4); shop.add(l); return l; });
+
+/* the scene goes to a texture with mipmaps: the mist is its blurred levels */
+const rtOpts = { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, samples: 0 };
+let sceneRT = new THREE.WebGLRenderTarget(16, 16, rtOpts);
+
+/* ---------- the wipe: your hand clears the mist, which slowly returns ---------- */
+const MS = 512, mo = { type: THREE.HalfFloatType, depthBuffer: false };
+let wA = new THREE.WebGLRenderTarget(MS, MS, mo), wB = new THREE.WebGLRenderTarget(MS, MS, mo);
+const quad = new THREE.PlaneGeometry(2, 2), ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const wipeMat = new THREE.ShaderMaterial({
+  uniforms: { prev: { value: null }, a: { value: new THREE.Vector2(-9, -9) }, b: { value: new THREE.Vector2(-9, -9) }, r: { value: .09 }, decay: { value: .995 }, aspect: { value: 1 } },
+  vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader: `precision highp float;varying vec2 v;uniform sampler2D prev;uniform vec2 a,b;uniform float r,decay,aspect;
+    float seg(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/max(dot(ba,ba),1e-6),0.,1.);return length(pa-ba*h);}
+    void main(){ float m=texture2D(prev,v).r*decay; vec2 s=vec2(aspect,1.); float d=seg(v*s,a*s,b*s); float k=1.-smoothstep(r*.55,r,d); gl_FragColor=vec4(max(m,k),0.,0.,1.); }`
+});
+const wipeScene = new THREE.Scene(); wipeScene.add(new THREE.Mesh(quad, wipeMat));
+
+/* ---------- the glass: drops that act as lenses, trails, mist, and the wiped clear patch ---------- */
+const glassMat = new THREE.ShaderMaterial({
+  uniforms: { scene: { value: null }, wipe: { value: null }, res: { value: new THREE.Vector2(1, 1) }, time: { value: 0 }, rain: { value: reduce ? 0 : 1 } },
+  vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader: `precision highp float;varying vec2 v;uniform sampler2D scene,wipe;uniform vec2 res;uniform float time,rain;
+    vec3 N13(float p){vec3 p3=fract(vec3(p)*vec3(.1031,.11369,.13787));p3+=dot(p3,p3.yzx+19.19);return fract(vec3((p3.x+p3.y)*p3.z,(p3.x+p3.z)*p3.y,(p3.y+p3.z)*p3.x));}
+    float N(float t){return fract(sin(t*12345.564)*7658.76);}
+    float saw(float b,float t){return smoothstep(0.,b,t)*smoothstep(1.,b,t);}
+    // one layer of sliding drops: each cell holds one drop that wiggles down and leaves a trail of beads
+    vec2 drops(vec2 uv,float t){
+      vec2 UV=uv; uv.y+=t*.75; vec2 a=vec2(6.,1.), grid=a*2.; vec2 id=floor(uv*grid);
+      float colShift=N(id.x); uv.y+=colShift; id=floor(uv*grid); vec3 n=N13(id.x*35.2+id.y*2376.1); vec2 st=fract(uv*grid)-vec2(.5,0.);
+      float x=n.x-.5; float y=UV.y*20.; float wig=sin(y+sin(y)); x+=wig*(.5-abs(x))*(n.z-.5); x*=.7;
+      float ti=fract(t+n.z); y=(saw(.85,ti)-.5)*.9+.5; vec2 p=vec2(x,y);
+      float d=length((st-p)*a.yx); float main=smoothstep(.4,.0,d);
+      float r=sqrt(smoothstep(1.,y,st.y)); float cd=abs(st.x-x); float trail=smoothstep(.23*r,.15*r*r,cd); float trailFront=smoothstep(-.02,.02,st.y-y); trail*=trailFront*r*r;
+      y=UV.y; float trail2=smoothstep(.2*r,.0,cd); float droplets=max(0.,(sin(y*(1.-y)*120.)-st.y))*trail2*trailFront*n.z; y=fract(y*10.)+(st.y-.5); float dd=length(st-vec2(x,y)); droplets=smoothstep(.3,0.,dd);
+      float m=main+droplets*r*trailFront; return vec2(m,trail);
+    }
+    float statics(vec2 uv,float t){ uv*=40.; vec2 id=floor(uv); uv=fract(uv)-.5; vec3 n=N13(id.x*107.45+id.y*3543.654); vec2 p=(n.xy-.5)*.7; float d=length(uv-p); float fade=saw(.025,fract(t+n.z)); return smoothstep(.3,0.,d)*fract(n.z*10.)*fade; }
+    vec2 rainAt(vec2 uv,float t){ float s=statics(uv,t)*rain; vec2 m1=drops(uv,t)*rain, m2=drops(uv*1.85,t)*rain; float c=s+m1.x+m2.x; c=smoothstep(.3,1.,c); return vec2(c,max(m1.y,m2.y)); }
+    void main(){
+      vec2 uv=v; float aspect=res.x/res.y; vec2 ruv=vec2(uv.x*aspect,uv.y)*.55; float t=time*.18;
+      vec2 c=rainAt(ruv,t); vec2 e=vec2(.0015,0.);
+      float cx=rainAt(ruv+e,t).x, cy=rainAt(ruv+e.yx,t).x; vec2 nrm=vec2(cx-c.x,cy-c.x);       // the drop's slope bends the view
+      float wiped=smoothstep(.1,.8,texture2D(wipe,uv).r);
+      float clear=max(max(c.x,c.y*.8),wiped);                                                     // drops, trails and the hand clear the mist
+      float lod=mix(5.,0.,clear);
+      vec3 col=textureLod(scene,uv+nrm*vec2(1.,aspect)*-.9,lod).rgb;
+      vec3 mist=textureLod(scene,uv,6.).rgb*.7+vec3(.06,.055,.05);
+      col=mix(mist,col,clear);
+      col+=smoothstep(.0,.08,length(nrm))*.06*vec3(1.,.95,.9);                                  // a glint on the edge of each drop
+      col*=1.-.25*length(v-.5);                                                                    // the window frame darkens the corners
+      gl_FragColor=vec4(col,1.);
+    }`
+});
+glassMat.glslVersion = null;
+const glassScene = new THREE.Scene(); glassScene.add(new THREE.Mesh(quad, glassMat));
+
+function size(){ const w = innerWidth, h = innerHeight, d = renderer.getPixelRatio(); renderer.setSize(w, h, false);
+  sceneRT.setSize(Math.round(w * d), Math.round(h * d)); glassMat.uniforms.res.value.set(w * d, h * d); wipeMat.uniforms.aspect.value = w / h; cam.aspect = w / h; cam.updateProjectionMatrix(); }
+size(); addEventListener('resize', size);
+
+let last = null, cur = null; const uvOf = e => [e.clientX / innerWidth, 1 - e.clientY / innerHeight];
+addEventListener('pointermove', e => { cur = uvOf(e); if (!last) last = cur; }, { passive: true });
+addEventListener('pointerdown', e => { cur = uvOf(e); last = cur; }, { passive: true });
+document.addEventListener('pointerleave', () => { last = cur = null; });
+
+/* scroll: the eye walks along the window from one bottle to the next */
+let stop = 0; const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) stop = +en.target.dataset.stop; }), { threshold: .5 });
+document.querySelectorAll('[data-stop]').forEach(s => io.observe(s));
+const camGoal = new THREE.Vector3(), lookGoal = new THREE.Vector3(), look = new THREE.Vector3(0, .6, 0);
+cam.position.set(0, 1.2, 11);
+const demo = []; if (!reduce) for (let i = 0; i <= 80; i++){ const t = i / 80; demo.push([.35 + t * .4, .62 - t * .12 + Math.sin(t * 9) * .03]); }
+let demoI = 0, prev = performance.now(), T = 0, visible = true;
+document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible){ prev = performance.now(); requestAnimationFrame(frame); } });
+function frame(now){
+  if (!visible) return;
+  const dt = Math.min((now - prev) / 1000, .05); prev = now; T += dt;
+  const s = stops[stop], wide = !small;
+  camGoal.set(s.x + (stop === 0 ? 0 : (wide ? (stop % 2 ? 1.8 : -1.8) : 0)), stop === 0 ? 1.6 : 1.1, stop === 0 ? 12 : 6.2); lookGoal.set(s.x + (stop === 0 ? 0 : (wide ? (stop % 2 ? 1.8 : -1.8) : 0)), stop === 0 ? .7 : .55, 0);
+  const k = reduce ? 1 : 1 - Math.pow(.02, dt); cam.position.lerp(camGoal, k); look.lerp(lookGoal, k); cam.lookAt(look);
+  if (!reduce) products.forEach((p, i) => { p.b.rotation.y = Math.sin(T * .35 + i * 2) * .5 + T * .15; });
+  passers.forEach((l, i) => { l.position.x = ((T * (2.5 + i) + i * 9) % 30) - 15; });
+  renderer.setRenderTarget(sceneRT); renderer.render(shop, cam);
+  let a = null, b = null; if (cur && last){ a = last; b = cur; last = cur; } else if (demoI < demo.length - 1){ a = demo[demoI]; b = demo[demoI + 1]; demoI++; }
+  wipeMat.uniforms.a.value.set(...(a || [-9, -9])); wipeMat.uniforms.b.value.set(...(b || [-9, -9])); wipeMat.uniforms.r.value = small ? .16 : .1;
+  wipeMat.uniforms.decay.value = Math.pow(.994, dt * 60); wipeMat.uniforms.prev.value = wA.texture;
+  renderer.setRenderTarget(wB); renderer.render(wipeScene, ortho); [wA, wB] = [wB, wA];
+  renderer.setRenderTarget(null);
+  glassMat.uniforms.scene.value = sceneRT.texture; glassMat.uniforms.wipe.value = wA.texture; glassMat.uniforms.time.value = T;
+  renderer.render(glassScene, ortho);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

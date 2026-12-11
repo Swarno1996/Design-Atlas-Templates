@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0, 11 December 2026
+
+- Bas-Relief rebuilt from the feedback: a plain white sheet over real paintings (Van Gogh, Hokusai, Turner, Munch, all public domain, credited); the hand lifts the sheet and the painting rises in lit relief with its strokes moving. The tiled crackle and the pictures drawn in code are gone.
+- Crystal Glass Spiral restructured, look kept: one big twisted crystal with dispersion in the middle rises and sinks with scroll, and the pages turn round it on a glass ring like a carousel.
+- New: Video Glass (a rainy, misted shop window over a live 3D shop, wiped clear by the hand) and Pixel Space (weightless pixels that form shapes per section and flip under the hand).
+- METHOD.md records how good pages are made here, what went wrong in 0.1 and 0.2, and how to build product reveal pages. RECIPE and LEXICON updated; moving clips of every plate in the README and the gallery.
+
 ## 0.2.0, 11 December 2026
 
 - The reference words now name the effect, and the effect is the core of the page. Three new plates built as real animation: Crystal Glass Spiral (a refracting glass helix with hanging panes that swing to face you as you scroll), Particle Scatter (pictures of up to 32,000 particles that scatter under the hand and morph between sections), Bas-Relief (a porcelain screen where the pointer raises the hidden picture as lit relief that heals).

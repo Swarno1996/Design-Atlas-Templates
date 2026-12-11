@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <script type="importmap">{ "imports": { "three": "../../vendor/three/three.module.js" } }</script>
 <style>
-/* Crystal glass spiral: a glass helix hangs through the page; each section is a pane hanging from it.
-   Scrolling turns the spiral and lowers the eye, so the next pane swings round to face you. */
+/* Crystal glass spiral: one big twisted crystal in the middle of the page rises and sinks as you scroll,
+   and the pages turn round it like a carousel: each section brings the next pane of glass to the front. */
 :root{--dusk:#1b2142;--dusk-2:#2c3566;--ink:#f3f5fb;--ink-2:#c3c9e0;--frost:#dfe8ff;--focus:#ffd8a8;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;overflow-x:clip;background:var(--dusk);color:var(--ink)}
@@ -53,9 +53,9 @@ footer{position:relative;z-index:1;width:min(1320px,100% - 56px);margin:0 auto;p
 <main id="main" class="wrap">
   <section class="hero" aria-labelledby="h1"><div class="col">
     <h1 id="h1">Hanging <i>Light</i></h1>
-    <p>Twelve panes of glass hung from one crystal spiral, three storeys high. An exhibition you walk down, turning.</p>
+    <p>One crystal, twice your height, and four panes of glass turning round it. An exhibition that comes to you.</p>
     <a class="btn" href="#visit">Plan a visit</a>
-    <p class="scrollcue" aria-hidden="true"><i></i>Scroll to turn the spiral</p></div>
+    <p class="scrollcue" aria-hidden="true"><i></i>Scroll to turn the pages round the crystal</p></div>
   </section>
   <section id="works" aria-labelledby="h-1"><div class="col"><p class="no">Pane 1 of 4</p><h2 id="h-1">Leaded <i>cathedral</i></h2><p>Coloured glass cut by hand and set in lead came, the oldest way of making a window, hung where you can walk round it.</p></div></section>
   <section aria-labelledby="h-2"><div class="col"><p class="no">Pane 2 of 4</p><h2 id="h-2">Evening, <i>fused</i></h2><p>Seven sheets fired together at 800 °C until the layers flowed into one sunset.</p></div></section>
@@ -87,16 +87,22 @@ const sky = canvasTex(1024, 1024, (g, w, h) => {
 const back = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: sky, toneMapped: false, depthWrite: false }));
 back.position.z = -40; camera.add(back);
 
-/* the spiral: a glass helix */
-const TURNS = 2.6, HEIGHT = 26, RAD = 2.6;
-class Helix extends THREE.Curve { getPoint(t, o = new THREE.Vector3()){ const a = t * TURNS * Math.PI * 2; return o.set(Math.cos(a) * RAD, HEIGHT / 2 - t * HEIGHT, Math.sin(a) * RAD); } }
-const helix = new Helix();
-const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: .04, transmission: 1, thickness: .9, ior: 1.52, iridescence: .45, iridescenceIOR: 1.3, envMapIntensity: 1.4, clearcoat: 1, clearcoatRoughness: .05, attenuationColor: new THREE.Color('#cfe1ff'), attenuationDistance: 3 });
-const spiral = new THREE.Group(); scene.add(spiral);
-spiral.add(new THREE.Mesh(new THREE.TubeGeometry(helix, 600, .16, 24, false), glass));
-// beads of crystal along the spiral, cut with flat facets
-const bead = new THREE.IcosahedronGeometry(.32, 0);
-for (let i = 0; i <= 26; i++){ const m = new THREE.Mesh(bead, glass); m.position.copy(helix.getPoint(i / 26)); m.rotation.set(i, i * 2, i * .5); spiral.add(m); }
+/* the crystal: one big twisted crystal in the middle of the page, faceted, bending light and splitting it */
+const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0, transmission: 1, thickness: 3, ior: 1.7, dispersion: 6, iridescence: .35, iridescenceIOR: 1.3, envMapIntensity: 1.5, clearcoat: 1, clearcoatRoughness: .04, attenuationColor: new THREE.Color('#b9cdff'), attenuationDistance: 4, flatShading: true });
+function crystalGeo(){
+  const H = 7.2, R = 1.45, g = new THREE.CylinderGeometry(R, R, H, 6, 60, false), p = g.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++){
+    v.fromBufferAttribute(p, i); const t = (v.y + H / 2) / H;                          // 0 at the foot, 1 at the tip
+    const taper = t > .78 ? 1 - (t - .78) / .22 : t < .14 ? .35 + .65 * (t / .14) : 1;     // a point on top, a narrow foot
+    const tw = t * Math.PI * .9;                                                            // the spiral: the prism twists as it rises
+    const x = v.x * taper, z = v.z * taper; v.x = x * Math.cos(tw) - z * Math.sin(tw); v.z = x * Math.sin(tw) + z * Math.cos(tw);
+    if (t > .99) { v.x = 0; v.z = 0; } p.setXYZ(i, v.x, v.y, v.z);
+  }
+  g.computeVertexNormals(); return g;
+}
+const crystal = new THREE.Mesh(crystalGeo(), glass); scene.add(crystal);
+const halo = new THREE.Mesh(new THREE.TorusGeometry(5.2, .05, 12, 160), glass); halo.rotation.x = Math.PI / 2; scene.add(halo);   // the glass ring the pages hang from
+const carousel = new THREE.Group(); scene.add(carousel);
 
 /* the panes: each section is a sheet of glass with its picture inside, hung on two wires */
 const art = [
@@ -124,47 +130,45 @@ const art = [
   }),
 ];
 const PANE_W = 3.4, PANE_H = 2.4, paneGeo = new THREE.BoxGeometry(PANE_W, PANE_H, .14), picGeo = new THREE.PlaneGeometry(PANE_W * .9, PANE_H * .9);
-const paneGlass = glass.clone(); paneGlass.thickness = .3; paneGlass.iridescence = .25;
+const paneGlass = glass.clone(); paneGlass.thickness = .3; paneGlass.iridescence = .25; paneGlass.dispersion = 0; paneGlass.flatShading = false;
 const wireMat = new THREE.MeshBasicMaterial({ color: 0xdfe8ff, transparent: true, opacity: .6 });
-const STOPS = [.1, .32, .54, .76];       // where along the spiral each pane hangs
-const panes = STOPS.map((t, i) => {
-  const anchor = helix.getPoint(t), a = Math.atan2(anchor.z, anchor.x);
-  const pivot = new THREE.Group(); pivot.position.copy(anchor); pivot.rotation.y = -a + Math.PI / 2; spiral.add(pivot);
+const COUNT = art.length, RING = 5.2, FRONT = small ? 0 : .55;   // the slot where the page you are reading rests
+const panes = art.map((tex, i) => {
+  const a = i / COUNT * Math.PI * 2;
+  const pivot = new THREE.Group(); pivot.position.set(Math.sin(a) * RING, 0, Math.cos(a) * RING); pivot.rotation.y = a - FRONT; carousel.add(pivot);   // turned so that, in the front slot, it faces you
   const hang = new THREE.Group(); pivot.add(hang);
-  const pane = new THREE.Mesh(paneGeo, paneGlass); pane.position.set(0, -1.1 - PANE_H / 2, .9); hang.add(pane);
-  const pic = new THREE.Mesh(picGeo, new THREE.MeshBasicMaterial({ map: art[i], toneMapped: false })); pic.position.set(0, 0, 0); pane.add(pic);
-  [-1, 1].forEach(sx => { const from = new THREE.Vector3(0, 0, 0), to = new THREE.Vector3(sx * PANE_W * .4, -1.1, .9); const len = from.distanceTo(to);
-    const wire = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, len, 4), wireMat); wire.position.copy(from.clone().add(to).multiplyScalar(.5)); wire.lookAt(to); wire.rotateX(Math.PI / 2); hang.add(wire); });
-  return { t, a, hang, swing: 0, vel: 0, twist: 0, tv: 0 };
+  const pane = new THREE.Mesh(paneGeo, paneGlass); pane.position.set(0, -1.1 - PANE_H / 2, 0); hang.add(pane);
+  const pic = new THREE.Mesh(picGeo, new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); pane.add(pic);
+  [-1, 1].forEach(sx => { const to = new THREE.Vector3(sx * PANE_W * .42, -1.1, 0), len = to.length();
+    const wire = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, len, 4), wireMat); wire.position.copy(to.clone().multiplyScalar(.5)); wire.lookAt(to); wire.rotateX(Math.PI / 2); hang.add(wire); });
+  return { a, hang, swing: 0, vel: 0, twist: 0, tv: 0 };
 });
 scene.add(new THREE.AmbientLight(0xffffff, .2));
 
-/* scroll maps to a place on the spiral: the camera descends, the spiral turns the pane to face it */
+/* scroll: the crystal rises and sinks with the page, and each section turns the carousel one page round */
 const secs = [...document.querySelectorAll('main section')];
 function progress(){ const max = document.documentElement.scrollHeight - innerHeight; return max > 0 ? scrollY / max : 0; }
-function stopFor(p){ // hero sits above the first pane; each section centres its pane; visit looks up the spiral
-  const k = p * (secs.length - 1); const i = Math.floor(k), f = k - i, seq = [0, ...STOPS, .92]; const a = seq[Math.min(i, seq.length - 1)], b = seq[Math.min(i + 1, seq.length - 1)];
-  const e = f < .5 ? 4 * f ** 3 : 1 - (-2 * f + 2) ** 3 / 2; return a + (b - a) * e; }
-let cur = stopFor(progress()), lastAngle = null;
 function size(){ camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false);
-  const d = 40, hgt = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * d; back.scale.set(hgt * camera.aspect * 1.1, hgt * 1.1, 1); }
+  const d = 40, hgt = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * d; back.scale.set(hgt * camera.aspect * 1.1, hgt * 1.1, 1);
+  camera.position.set(0, small ? 2.5 : 1.2, small ? 19 : 15.5); camera.lookAt(0, small ? -4.5 : -.4, 0); }
 size(); addEventListener('resize', size);
-
-let prev = performance.now(), t = 0;
+let turn = 0, rise = 0, lastTurn = 0, prev = performance.now(), t = 0;
 function frame(now){
   const dt = Math.min((now - prev) / 1000, .05); prev = now; t += dt;
-  const goal = stopFor(progress()); cur += (goal - cur) * (reduce ? 1 : 1 - Math.pow(.0015, dt));
-  const p = helix.getPoint(cur), ang = Math.atan2(p.z, p.x);
-  const targetRot = ang - Math.PI / 2 + (small ? 0 : .22);           // the facing pane sits right of the text
-  const angVel = lastAngle === null ? 0 : (targetRot - lastAngle) / Math.max(dt, 1e-3); lastAngle = targetRot;
-  spiral.rotation.y = targetRot;
-  camera.position.set(small ? 0 : -2.1, p.y - (small ? 3 : 1.6), small ? 13 : 11.5); camera.lookAt(small ? 0 : -2.1, p.y - (small ? 4.6 : 2.3), 0);
-  // panes swing against the turn and settle like glass on wire
-  if (!reduce) panes.forEach(pn => { const k = 18, c = 3.2;
-    pn.vel += (-angVel * .9 - k * pn.swing - c * pn.vel) * dt; pn.swing += pn.vel * dt;
-    pn.tv += (-angVel * .5 - 10 * pn.twist - 2.4 * pn.tv) * dt; pn.twist += pn.tv * dt;
-    const idle = reduce ? 0 : Math.sin(t * .9 + pn.t * 20) * .02;
-    pn.hang.rotation.x = THREE.MathUtils.clamp(pn.swing * .25, -.35, .35) + idle; pn.hang.rotation.y = THREE.MathUtils.clamp(pn.twist * .35, -.6, .6); });
+  const k = progress() * (secs.length - 1);                       // hero, four pages, visit
+  const page = Math.max(0, Math.min(COUNT - 1, k - 1));            // which page faces you, continuous
+  const goalTurn = -page / COUNT * Math.PI * 2 + FRONT, goalRise = Math.sin(progress() * Math.PI * 3) * 1.7;
+  const ease = reduce ? 1 : 1 - Math.pow(.004, dt);
+  turn += (goalTurn - turn) * ease; rise += (goalRise - rise) * ease;
+  const angVel = (turn - lastTurn) / Math.max(dt, 1e-3); lastTurn = turn;
+  carousel.rotation.y = turn;
+  crystal.position.y = rise; crystal.rotation.y = -turn * .6 + (reduce ? 0 : t * .05);
+  halo.position.y = 2.4 + rise * .2; carousel.position.y = 2.4 + rise * .2;
+  if (!reduce) panes.forEach(pn => {                               // glass on wire: swings out with the turn, settles
+    pn.vel += (-angVel * 1.2 - 18 * pn.swing - 3.2 * pn.vel) * dt; pn.swing += pn.vel * dt;
+    pn.tv += (-angVel * .6 - 10 * pn.twist - 2.4 * pn.tv) * dt; pn.twist += pn.tv * dt;
+    pn.hang.rotation.x = THREE.MathUtils.clamp(pn.swing * .25, -.35, .35) + Math.sin(t * .9 + pn.a * 3) * .02;
+    pn.hang.rotation.y = THREE.MathUtils.clamp(pn.twist * .35, -.6, .6); });
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }

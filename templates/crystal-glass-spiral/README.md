@@ -4,15 +4,15 @@
 
 ![Crystal Glass Spiral, desktop](../../assets/shots/crystal-glass-spiral.jpg)
 
-An exhibition page for a glass museum. The page is the spiral: scroll and it turns, and every work hangs from it as a pane of real refracting glass with the picture inside.
+An exhibition page for a glass museum. A faceted crystal twice your height turns in the middle of the page, and the works hang round it on a glass ring like a carousel.
 
-**The effect.** A crystal glass helix runs down the page. Scrolling turns it and lowers your eye; each section is a pane of glass hanging from the spiral on two wires, and the pane for the section you are reading swings round to face you, then sways against the turn and settles.
+**The effect.** One big twisted crystal stands in the middle of the page, bending and splitting the light behind it. It rises and sinks as you scroll. Round it, on a glass ring, hang the pages as panes of glass: each scroll turns the carousel and brings the next pane to the front, where it swings, faces you and settles.
 
 | | |
 |---|---|
 | Mode | Persuade, place |
 | Visitor's job | See the works, plan a visit |
-| Signature | A refracting glass helix that turns with scroll, with panes that hang, swing and settle |
+| Signature | A central crystal that rises and sinks with scroll, with the pages turning round it as glass panes |
 | Faces | Newsreader (titles), Work Sans (text) |
 | Palette | Dusk blue, violet, ember orange, frost white |
 | Third party code | three.js 0.187.0, vendored in `vendor/three` and checked (no dependencies, npm audit 0 vulnerabilities); everything else hand written; fonts self hosted (OFL). |
@@ -21,10 +21,10 @@ An exhibition page for a glass museum. The page is the spiral: scroll and it tur
 
 ```text
 Build: a Persuade page for a glass museum's exhibition, so that a visitor can see
-  the works in order and book a time.
-Effect: crystal glass spiral. A glass helix runs down the page; scroll turns it
-  and lowers the eye; each section hangs from it as a glass pane on wires,
-  swings round to face you, sways and settles.
+  the works and book a time.
+Effect: crystal glass spiral. One big twisted crystal in the middle of the page
+  rises and sinks with scroll; the pages hang round it on a glass ring like a
+  carousel, and each scroll brings the next pane to the front.
 Works: glass mobiles on wire; leaded, fused, blown and dichroic glass.
 Not this: an artwork carousel with fades.
 Must have: hero, four works with text, visit details.
