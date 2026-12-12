@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1, 12 December 2026
+
+- The repo now holds only what you need to use it: the four early pages from 0.1 (Pixel Desk, Projection Room, Endpaper, Apiary) and the development notes are removed. METHOD.md keeps the way of working, the check every build passes before it is shown, and the fixes that check has found.
+
 ## 0.4.0, 12 December 2026
 
 - LEARNINGS.md: why builds kept failing (built from words instead of references, faked modelled form, judged by "it runs", never compared), what the liked plates share, and the gate every build now passes: a reference, one line, the signature built alone, a side by side with the reference and the best plate, then the whole page.

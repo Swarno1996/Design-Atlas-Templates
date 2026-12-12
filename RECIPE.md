@@ -1,6 +1,6 @@
 # The recipe: how a new website is made from Design Atlas
 
-Every plate in this repo was made the same way. This page is that way, written so you can make the next one. [METHOD.md](METHOD.md) records how the method was learned, what went wrong first, and how reveal pages for products are built. It follows [Design Atlas](https://github.com/Swarno1996/Design-Atlas) module 00 (reference point) and module 15 (signature).
+Every plate in this repo was made the same way. This page is that way, written so you can make the next one. [METHOD.md](METHOD.md) has the way of working, the check every build passes, and how reveal pages for products are built. It follows [Design Atlas](https://github.com/Swarno1996/Design-Atlas) module 00 (reference point) and module 15 (signature).
 
 ## The short version
 

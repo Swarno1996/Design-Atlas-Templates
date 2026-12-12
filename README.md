@@ -31,16 +31,13 @@ The clips were recorded in a browser without a graphics card, so they run slower
 
 Open them in a browser; the root `index.html` is a gallery. With GitHub Pages on (Settings, Pages, deploy from `main`) it is served at `https://swarno1996.github.io/Design-Atlas-Templates/`.
 
-The four pages from 0.1 (Pixel Desk, Projection Room, Endpaper, Apiary) are kept as **earlier studies**: built before the effect first method, for reference rather than as examples to follow.
-
 ## Make a new one
 
-1. Read [LEARNINGS.md](LEARNINGS.md) first: why early builds failed, what the liked ones share, and the gate every build passes before it is shown.
-2. Read [METHOD.md](METHOD.md): how this repo learned to make good pages, what went wrong first, and how reveal pages for products are built.
-3. Read [RECIPE.md](RECIPE.md). It has the brief card to fill in, the steps, and a worked example.
-4. Pick or invent an effect: [LEXICON.md](LEXICON.md) lists the built effects and single words with the mechanisms they can become.
-5. Or take a seed from [IDEAS.md](IDEAS.md): twenty combinations not built yet.
-6. Give the filled brief card to Claude with Design Atlas installed.
+1. Read [METHOD.md](METHOD.md): the way of working, the check every build passes before it is shown, and how reveal pages for products are built.
+2. Read [RECIPE.md](RECIPE.md). It has the brief card to fill in, the steps, and a worked example.
+3. Pick or invent an effect: [LEXICON.md](LEXICON.md) lists the built effects and single words with the mechanisms they can become.
+4. Or take a seed from [IDEAS.md](IDEAS.md): twenty combinations not built yet.
+5. Give the filled brief card to Claude with Design Atlas installed.
 
 The brief card, short form:
 
@@ -72,8 +69,7 @@ Copy its folder, and `vendor/three` with it for the plates (fix the path in the 
 ```text
 index.html            gallery of the plates
 catalog.json          one table that the cards and the gallery are built from
-LEARNINGS.md          why builds failed, what works, the gate before showing
-METHOD.md             how we work, what went wrong first, reveal pages for products
+METHOD.md             the way of working, the check before showing, reveal pages for products
 RECIPE.md             the brief card and the steps
 LEXICON.md            reference words and their mechanisms
 IDEAS.md              combinations not built yet

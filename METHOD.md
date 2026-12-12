@@ -1,15 +1,10 @@
 # How good websites are made here
 
-This repo did not start good. The first pages were still and dull, and one of the second round looked ugly. This page records what went wrong, what changed, and the way of working that now produces pages people want to touch. Read [LEARNINGS.md](LEARNINGS.md) first: it holds the honest diagnosis and **the gate** every build passes before it is shown.
+The way of working behind every plate, and the check each build passes before anyone sees it. Read it before building a new plate.
 
-## What went wrong, in order
+## What makes a page work
 
-| Version | What was built | What was wrong | What it taught |
-|---|---|---|---|
-| 0.1 | Six pages, each a business crossed with a reference word used as a quiet metaphor (a watch shop with a hairspring, a cast museum with raking light) | The words were read as moods. The pages were still, with one small effect in the hero. They looked like every other template | The words name **the effect**. The effect is the page |
-| 0.2 | Three effects built as real animation | Crystal Glass Spiral and Particle Scatter worked. Bas-Relief looked ugly: a tiled crackle pattern over the whole screen, pictures drawn in code, a blobby trail | Use **real pictures**. Keep the covering surface **plain**. A revealed picture must look like the picture |
-| 0.3 | Bas-Relief rebuilt over public domain paintings; Crystal Glass made a central crystal with a carousel; Video Glass and Pixel Space added | Bas-Relief was "not improving": a brightness height map over a picture is not sculpture. Pixel Space was text in cubes, generated looking. Video Glass misted only the scene, not the site | Change **only what was disliked**: Crystal kept its look and changed its structure |
-| 0.4 | Built against reference recordings he sent: Bas-Relief as modelled plaster flowers rising from a wall; Pixel Space as a 3D cherry tree of pixels; Video Glass misting the whole site; Crystal given colour | | **Build from a reference, model real form, and compare side by side before showing** (LEARNINGS.md) |
+The plates that work all rest on something real: a simulated phenomenon (particles on springs, rain that acts as lenses), a real material (glass that bends light, plaster that takes shadow) or real form (modelled flowers, a grown tree). Pages that fail substitute something cheap for what should be made: a brightness map for sculpture, text in cubes for an object, a picture drawn in code for art. The substitute always shows.
 
 ## The way of working
 
@@ -51,7 +46,36 @@ Show the first effect before building the rest. When feedback comes, change what
 
 ### 7. Record it
 
-Write the brief, the one line and the references into the plate's `README.md` and `REFERENCES.md`, and add what was learned to this page.
+Write the brief, the one line and the references into the plate's `README.md` and `REFERENCES.md`. Add any fix the check found to the list below.
+
+## The check before showing
+
+No build is shown until it passes this.
+
+Before code:
+
+1. **Reference.** There is a reference image, recording or site for the effect: the person's, or one found and named. No reference, no build: ask for one.
+2. **One line.** What the page is made of, what scroll does, what the hand does. Where the person described it, use their words.
+3. **What it is made of.** Name the material and form. Anything sculpted, grown or a product gets real 3D geometry or real pictures, never a brightness map or a stand in.
+4. **The bar.** Name the plate it has to match in quality.
+
+While building:
+
+5. **Signature alone first.** Build only the effect, then stop.
+6. **Side by side.** Put a screenshot of the effect next to the reference and next to the bar plate. Write down what matches and what does not. Fix it before building the rest of the page.
+
+After:
+
+7. **The whole page**, compared again at desktop and phone width, moving.
+
+### Fixes the check has found
+
+- Thin deformed petals read as paper: give petals thickness and round tips.
+- A piece that starts behind a surface pops in at the end: start it as a flat imprint and let it swell.
+- A point cloud on a solid shows its back through the gaps: put most points on the side the viewer sees.
+- Floating dust drawn normally leaves dark specks on bright shapes: let it add light.
+- Dark materials vanish on a night backdrop: lift their darkest value.
+- Fog meant to cover a whole site must cover its text too: paint the words into the scene behind the glass and keep the HTML in place, invisible, for links and screen readers.
 
 ## Product reveal pages
 

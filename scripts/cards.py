@@ -55,7 +55,7 @@ def readme(t):
 ![{t['name']}, desktop](../../assets/shots/{t['slug']}.jpg)
 
 {t['summary']}
-{('' if not t.get('effect') else chr(10) + '**The effect.** ' + t['effect'] + chr(10))}{('' if not t.get('study') else chr(10) + '> An early study from 0.1, built before the effect first method. Kept for reference; see the main plates for the current way of working.' + chr(10))}
+{('' if not t.get('effect') else chr(10) + '**The effect.** ' + t['effect'] + chr(10))}
 | | |
 |---|---|
 | Mode | {t['mode']} |
@@ -82,7 +82,7 @@ def readme(t):
 ![{t['name']}, phone](../../assets/shots/{t['slug']}-phone.jpg)
 """
 
-for t in T['templates'] + T.get('studies', []):
+for t in T['templates']:
     d = os.path.join('templates', t['slug'])
     open(os.path.join(d, 'REFERENCES.md'), 'w').write(references(t))
     open(os.path.join(d, 'README.md'), 'w').write(readme(t))
