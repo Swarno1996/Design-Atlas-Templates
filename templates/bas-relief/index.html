@@ -3,174 +3,206 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unveiled, four paintings under the sheet</title>
-<meta name="description" content="An exhibition page where the paintings wait under a white sheet. Move across it and the painting beneath rises through it in relief and starts to move.">
-<meta name="theme-color" content="#f3f1ec">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%224%22 fill=%22%23f3f1ec%22/%3E%3Ccircle cx=%2220%22 cy=%2213%22 r=%227%22 fill=%22%231e3a8a%22/%3E%3C/svg%3E">
+<title>Gesso, a studio that casts in plaster</title>
+<meta name="description" content="A plaster casting studio. The page is a white wall; flowers, leaves and butterflies rise out of the mould as you scroll and lift toward your hand.">
+<meta name="theme-color" content="#eceae5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23eceae5%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%23fff%22 stroke=%22%23bdb9b0%22 stroke-width=%221.5%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
 <script type="importmap">{ "imports": { "three": "../../vendor/three/three.module.js" } }</script>
 <style>
-/* Bas-relief: a white sheet lies over the page. Under it, a painting.
-   Where the pointer passes, the sheet gives way and the painting rises through it in relief, and moves. */
-:root{--sheet:#f3f1ec;--ink:#1c1b19;--ink-2:#4b4842;--accent:#1e3a8a;--focus:#1e3a8a;color-scheme:light}
+/* Bas-relief: the page is a white plaster wall. Sculpted flowers, leaves and butterflies wait inside it
+   and rise out of the mould as their section arrives; near the hand they lift further into the light. */
+:root{--plaster:#eceae5;--ink:#26241f;--ink-2:#6f6b63;--focus:#26241f;color-scheme:light}
 *{box-sizing:border-box}
-html,body{margin:0;overflow-x:clip;background:var(--sheet);color:var(--ink)}
-body{font:400 1.0625rem/1.6 Karla,system-ui,sans-serif}
-:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-a{color:var(--accent)}
+html,body{margin:0;overflow-x:clip;background:var(--plaster);color:var(--ink)}
+body{font:400 1rem/1.6 Karla,system-ui,sans-serif}
+:focus-visible{outline:1.5px solid var(--focus);outline-offset:4px}
+a{color:inherit}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:9}.skip:focus{left:8px}
-#sheet{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;touch-action:pan-y}
-.wrap{position:relative;z-index:1;width:min(1320px,100% - 56px);margin-inline:auto;pointer-events:none}
+#wall{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
+.wrap{position:relative;z-index:1;width:min(1380px,100% - 64px);margin-inline:auto;pointer-events:none}
 .wrap a,.wrap nav{pointer-events:auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
-.mark{font:400 1.2rem/1 "Young Serif",serif;color:var(--ink);text-decoration:none}
-nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
-nav a{text-decoration:none;font-weight:500;color:var(--ink)}
-nav a:hover{color:var(--accent)}
-h1,h2{font-family:"Young Serif",serif;font-weight:400;margin:0;line-height:1.02;text-wrap:balance}
-h1{font-size:clamp(3rem,8vw,7.8rem);letter-spacing:-.02em}
-h2{font-size:clamp(2rem,4.2vw,3.8rem);letter-spacing:-.01em}
+header{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+.mark{font:400 .8rem/1 Karla,sans-serif;letter-spacing:.32em;text-transform:uppercase;text-decoration:none}
+nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-size:.82rem;color:var(--ink-2)}
+nav a:hover{color:var(--ink)}
+h1,h2{font-family:"Libre Caslon Text",serif;font-weight:400;margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(1.35rem,2vw,1.8rem)}
+h2{font-size:clamp(1.3rem,1.9vw,1.7rem)}
+h1 i,h2 i{font-style:italic}
 p{margin:0;text-wrap:pretty}
-section{min-height:100svh;display:grid;align-content:end;padding:96px 0 12vh}
-.hero{min-height:calc(100svh - 72px)}
-.lede{margin-top:22px;max-width:34ch;font-size:1.25rem;color:var(--ink-2)}
-.hint{margin-top:28px;font-size:.95rem;color:var(--accent);display:flex;gap:10px;align-items:center}
-.hint i{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--accent);position:relative}
-.hint i::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--accent);animation:p 2.2s ease-in-out infinite}
-@keyframes p{0%,100%{transform:scale(.5);opacity:.35}50%{transform:scale(1);opacity:1}}
-.label{max-width:360px;background:rgba(243,241,236,.86);padding:18px 20px 20px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
-.right .label{justify-self:end}
-.label .who{font-weight:600}
-.label .what{color:var(--ink-2);font-size:.95rem}
-.label h2{margin:10px 0 0}
-.label p.note{margin-top:12px;color:var(--ink-2)}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin-top:22px;border-radius:999px;background:var(--ink);color:var(--sheet);text-decoration:none;font-weight:600;transition:transform .12s ease-out,background-color .15s}
-.btn:hover{background:var(--accent)}.btn:active{transform:scale(.97)}
-footer{position:relative;z-index:1;width:min(1320px,100% - 56px);margin:0 auto;padding:36px 0 48px;color:var(--ink-2);font-size:.9rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.nogl #sheet{display:none}
-@media (max-width:700px){nav{display:none}.right .label{justify-self:start}}
-@media (prefers-reduced-motion:reduce){.hint i::after{animation:none}}
+section{min-height:100svh;display:grid;align-content:center;padding:80px 0}
+.text{max-width:330px;justify-self:center;text-align:center}
+.text.left{justify-self:start;text-align:left;margin-left:28%}
+.text p{margin-top:14px;color:var(--ink-2);font-size:.95rem}
+.text .no{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-2);margin:0 0 14px}
+.cta{display:inline-block;margin-top:22px;font-size:.85rem;letter-spacing:.06em;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.cta:hover{color:var(--ink-2)}
+.scroll{position:fixed;right:32px;bottom:28px;z-index:1;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+footer{position:relative;z-index:1;width:min(1380px,100% - 64px);margin:0 auto;padding:28px 0 40px;color:var(--ink-2);font-size:.8rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:760px){nav,.scroll{display:none} .text,.text.left{justify-self:center;text-align:center;margin-left:0} section{align-content:end;padding-bottom:72px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<canvas id="sheet" aria-hidden="true"></canvas>
-<div class="wrap"><header><a class="mark" href="#">Kunsthalle Nord</a><nav aria-label="Main"><ul><li><a href="#works">The paintings</a></li><li><a href="#visit">Opening night</a></li></ul></nav></header></div>
+<canvas id="wall" aria-hidden="true"></canvas>
+<div class="wrap"><header><a class="mark" href="#">Gesso</a><nav aria-label="Main"><ul><li><a href="#work">Work</a></li><li><a href="#studio">Studio</a></li><li><a href="#contact">Contact</a></li></ul></nav></header></div>
+<p class="scroll" aria-hidden="true">Scroll</p>
 <main id="main" class="wrap">
-  <section class="hero" data-paint="0" aria-labelledby="h1">
-    <h1 id="h1">Unveiled</h1>
-    <p class="lede">Four paintings wait under dust sheets until opening night. Lift a corner before anyone else.</p>
-    <p class="hint" aria-hidden="true"><i></i>Move across the sheet</p>
-  </section>
-  <section class="right" id="works" data-paint="1" aria-labelledby="h-2">
-    <div class="label"><p class="who">Katsushika Hokusai</p><p class="what">The Great Wave off Kanagawa, about 1831. Woodblock print.</p><h2 id="h-2">The wave, held</h2><p class="note">The boats are fishing boats, and the small grey peak inside the wave is Mount Fuji.</p></div>
-  </section>
-  <section data-paint="2" aria-labelledby="h-3">
-    <div class="label"><p class="who">J. M. W. Turner</p><p class="what">The Wreck of a Transport Ship, about 1810. Oil on canvas.</p><h2 id="h-3">Weather as the subject</h2><p class="note">The storm fills the canvas; the people in it are small and already losing.</p></div>
-  </section>
-  <section class="right" data-paint="3" aria-labelledby="h-4">
-    <div class="label"><p class="who">Edvard Munch</p><p class="what">The Scream, 1893. Tempera and crayon on cardboard.</p><h2 id="h-4">A scream through nature</h2><p class="note">Munch wrote of feeling it pass through the sky above the fjord at sunset.</p></div>
-  </section>
-  <section id="visit" data-paint="0" aria-labelledby="h-v">
-    <div class="label"><p class="who">Opening night</p><h2 id="h-v">The sheets come off</h2><p class="note" data-fill>Friday 19:00, doors at 18:30. Free with a reserved place. Address to add.</p><a class="btn" href="mailto:tickets@example.com">Reserve a place</a></div>
-  </section>
+  <section data-scene="0" aria-labelledby="h1"><div class="text left"><h1 id="h1">Plaster, cast by <i>hand</i></h1><p>A small studio making relief panels, ceiling roses and casts for walls that want to be touched.</p></div></section>
+  <section id="work" data-scene="1" aria-labelledby="h-2"><div class="text"><p class="no">Work</p><h2 id="h-2">Peony panel, <i>for a stairwell</i></h2><p>Twelve flowers in one pour, two metres long, taken from a clay model carved over three weeks.</p></div></section>
+  <section data-scene="2" aria-labelledby="h-3"><div class="text left"><p class="no">Work</p><h2 id="h-3">The <i>moth</i> frieze</h2><p>Wings cast thin enough to hold the light. A frieze for a reading room, run along four walls.</p></div></section>
+  <section id="studio" data-scene="3" aria-labelledby="h-4"><div class="text"><p class="no">Studio</p><h2 id="h-4">From clay to <i>gesso</i></h2><p>Every piece starts as clay, becomes a rubber mould, and is poured in plaster, one at a time.</p></div></section>
+  <section id="contact" data-scene="0" aria-labelledby="h-5"><div class="text"><p class="no">Contact</p><h2 id="h-5">Commission a <i>wall</i></h2><p data-fill>Panels from €900. Visits by appointment, address to add.</p><a class="cta" href="mailto:studio@example.com">Write to the studio</a></div></section>
 </main>
-<footer><span>Kunsthalle Nord</span><span>A Design Atlas template. The exhibition is an example; the paintings are in the public domain.</span></footer>
+<footer><span>Gesso</span><span>A Design Atlas template. The studio and prices are examples.</span></footer>
 
 <script type="module">
 import * as THREE from 'three';
-const canvas = document.getElementById('sheet');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const hold = new URLSearchParams(location.search).has('hold');   // ?hold keeps every reveal open, for stills
-let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false }); } catch (e) { document.documentElement.classList.add('nogl'); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const canvas = document.getElementById('wall');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, small = innerWidth < 760;
+const still = new URLSearchParams(location.search).has('rise') ? +new URLSearchParams(location.search).get('rise') : null;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#eceae5');
+const camera = new THREE.PerspectiveCamera(28, innerWidth / innerHeight, 1, 100); camera.position.set(0, 0, 24);
 
-/* the paintings under the sheet (public domain; see paintings/CREDITS.md). Swap in any picture. */
-const loader = new THREE.TextureLoader();
-const files = ['starry-night', 'great-wave', 'minotaur', 'scream'];
-const paints = files.map(f => { const t = loader.load(`paintings/${f}.jpg`); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t; });
-const asp = i => { const img = paints[i].image; return img && img.width ? img.width / img.height : 1.26; };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+/* the plaster: one matte white for the wall and everything cast in it */
+const plaster = new THREE.MeshStandardMaterial({ color: '#ecebe7', roughness: .95, metalness: 0 });
+const trowel = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#808080'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 260; i++){ const x = rnd() * 512, y = rnd() * 512, r = 20 + rnd() * 90, a = rnd() * Math.PI; const gr = g.createRadialGradient(x, y, 1, x, y, r); const v = 128 + (rnd() - .5) * 40;
+    gr.addColorStop(0, `rgba(${v},${v},${v},.35)`); gr.addColorStop(1, 'rgba(128,128,128,0)'); g.fillStyle = gr; g.save(); g.translate(x, y); g.rotate(a); g.scale(1.8, .6); g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fill(); g.restore(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2); return t; })();
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(80, 50), new THREE.MeshStandardMaterial({ color: '#e3e2de', roughness: .97, bumpMap: trowel, bumpScale: 5 }));
+wall.receiveShadow = true; scene.add(wall);
 
-/* the reveal mask: the pointer lifts the sheet, the sheet settles back */
-const MS = 512, rto = { type: THREE.HalfFloatType, depthBuffer: false };
-let rtA = new THREE.WebGLRenderTarget(MS, MS, rto), rtB = new THREE.WebGLRenderTarget(MS, MS, rto);
-const quad = new THREE.PlaneGeometry(2, 2), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-const maskMat = new THREE.ShaderMaterial({
-  uniforms: { prev: { value: null }, a: { value: new THREE.Vector2(-9, -9) }, b: { value: new THREE.Vector2(-9, -9) }, r: { value: .14 }, decay: { value: .985 }, aspect: { value: 1 } },
-  vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
-  fragmentShader: `precision highp float;varying vec2 v;uniform sampler2D prev;uniform vec2 a,b;uniform float r,decay,aspect;
-    float seg(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/max(dot(ba,ba),1e-6),0.,1.);return length(pa-ba*h);}
-    void main(){ float m=texture2D(prev,v).r*decay; vec2 s=vec2(aspect,1.); float d=seg(v*s,a*s,b*s);
-      float brush=1.-smoothstep(0.,r,d); brush=brush*brush*(3.-2.*brush);
-      m=max(m,brush*.98); gl_FragColor=vec4(m,0.,0.,1.); }`
-});
-const maskScene = new THREE.Scene(); maskScene.add(new THREE.Mesh(quad, maskMat));
+/* light: one low raking light from the upper left, the way plaster is photographed, and a soft fill */
+const sun = new THREE.DirectionalLight('#fffaf2', 2.7); sun.position.set(-12, 7, 7); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 14; sun.shadow.blurSamples = 24; sun.shadow.bias = -.0004;
+Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 14, bottom: -14, near: 1, far: 40 }); scene.add(sun);
+scene.add(new THREE.HemisphereLight('#ffffff', '#c9c5bd', 1.05));
 
-/* the sheet and the painting under it */
-const mat = new THREE.ShaderMaterial({
-  uniforms: { mask: { value: null }, pA: { value: paints[0] }, pB: { value: paints[0] }, mixAB: { value: 0 }, aspA: { value: 1.26 }, aspB: { value: 1.26 }, res: { value: new THREE.Vector2(1, 1) }, ptr: { value: new THREE.Vector2(.5, .5) }, time: { value: 0 }, alive: { value: reduce ? 0 : 1 } },
-  vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
-  fragmentShader: `precision highp float;varying vec2 v;
-    uniform sampler2D mask,pA,pB;uniform float mixAB,aspA,aspB,time,alive;uniform vec2 res,ptr;
-    vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return fract(sin(p)*43758.5453);}
-    float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=h2(i).x,b=h2(i+vec2(1,0)).x,c=h2(i+vec2(0,1)).x,d=h2(i+vec2(1,1)).x;return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
-    vec2 cover(vec2 uv,float asp){ float sa=res.x/res.y; vec2 c=uv-.5; if(sa>asp) c.y*=asp/sa; else c.x*=sa/asp; return c+.5; }
-    vec3 paint(vec2 uv,float lod){ return mix(texture2D(pA,cover(uv,aspA),lod).rgb,texture2D(pB,cover(uv,aspB),lod).rgb,mixAB); }
-    float lum(vec3 c){return dot(c,vec3(.3,.59,.11));}
-    float H(vec2 uv){ return lum(paint(uv,1.5))*.55+lum(paint(uv,4.))*.45; }   // the strokes as height, fine on broad
-    void main(){
-      vec2 px=1./res;
-      float m=smoothstep(.05,.85,texture2D(mask,v).r);
-      vec2 uv=v+(ptr-v)*m*.045;                                   // the painting swells toward you where the sheet lifts
-      float l0=lum(paint(uv,3.)), lx=lum(paint(uv+vec2(px.x*6.,0.),3.)), ly=lum(paint(uv+vec2(0.,px.y*6.),3.));
-      vec2 grad=vec2(lx-l0,ly-l0), along=vec2(-grad.y,grad.x);     // each stroke drifts along its own direction
-      float ph=n2(uv*res/260.)*6.28;
-      uv+=along*sin(time*1.6+ph)*.035*alive*m+(vec2(n2(uv*4.+time*.12),n2(uv*4.-time*.1))-.5)*.0025*alive*m;
-      vec3 pic=paint(uv,0.);
-      float e=1.5, hx=H(uv+vec2(px.x*e,0.))-H(uv-vec2(px.x*e,0.)), hy=H(uv+vec2(0.,px.y*e))-H(uv-vec2(0.,px.y*e));
-      vec3 n=normalize(vec3(-hx*16.*m,-hy*16.*m,1.)), L=normalize(vec3(-.45,.55,.7)), Hh=normalize(L+vec3(0.,0.,1.));
-      vec3 painted=pic*(dot(n,L)*.6+.5)+pow(max(dot(n,Hh),0.),48.)*.3*m;   // relief light and a varnish highlight
-      vec2 a2=v*vec2(res.x/res.y,1.);                               // the sheet: plain white cloth, soft folds, faint weave
-      float fold=n2(a2*2.2)*.6+n2(a2*5.1)*.4, fx=n2(a2*2.2+vec2(.02,0.))-n2(a2*2.2-vec2(.02,0.));
-      vec3 sheet=vec3(.953,.945,.925)*(.965+fold*.05-fx*.5)+(n2(v*res/2.2)-.5)*.016;
-      float edge=smoothstep(0.,.35,m)*(1.-smoothstep(.35,.9,m));  // the lifting edge throws a soft shadow
-      gl_FragColor=vec4(mix(sheet,painted,m)*(1.-edge*.22),1.);
-    }`
-});
-const scene = new THREE.Scene(); scene.add(new THREE.Mesh(quad, mat));
-function size(){ renderer.setSize(innerWidth, innerHeight, false); mat.uniforms.res.value.set(innerWidth * renderer.getPixelRatio(), innerHeight * renderer.getPixelRatio()); maskMat.uniforms.aspect.value = innerWidth / innerHeight; }
+/* ---------- modelling: petals, leaves, stems, wings, all real geometry ---------- */
+// petals and leaves are thick, rounded bodies, the way plaster takes them, not paper
+function petalGeo(len, wid, cup, curl, ruffle = .05){
+  const g = new THREE.SphereGeometry(.5, 28, 20), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++){
+    const sx = p.getX(i) * 2, sy = p.getY(i) * 2, sz = p.getZ(i) * 2;          // unit sphere
+    const v = (sy + 1) / 2;                                                       // 0 at the base, 1 at the tip
+    const e = (v - .6) / .6, w = wid * Math.sqrt(Math.max(0, 1 - e * e)) * (.55 + .45 * Math.min(1, v * 2.2));   // a round tip, a narrow claw
+    const x = sx * w * .5, th = w * .3 * (1 - v * .35);
+    let z = sz * th + cup * sx * sx * w * .55 - curl * Math.pow(v, 3) * len + ruffle * len * Math.sin(sx * 4 + v * 6) * v * v * Math.abs(sx);
+    p.setXYZ(i, x, v * len, z);
+  }
+  g.computeVertexNormals(); return g;
+}
+function leafGeo(len, wid){
+  const g = new THREE.SphereGeometry(.5, 24, 24), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++){
+    const sx = p.getX(i) * 2, sy = p.getY(i) * 2, sz = p.getZ(i) * 2, v = (sy + 1) / 2;
+    const w = wid * Math.pow(Math.sin(Math.PI * Math.min(1, v * 1.02)), .9), rib = Math.max(0, 1 - Math.abs(sx) * 3);
+    p.setXYZ(i, sx * w * .5, v * len, sz * w * .12 + .1 * w * Math.abs(sx) - .06 * w * rib + .07 * len * Math.sin(v * 3.1));
+  }
+  g.computeVertexNormals(); return g;
+}
+const mesh = g => { const m = new THREE.Mesh(g, plaster); m.castShadow = m.receiveShadow = true; return m; };
+// a flower: layers of petals, inner ones standing up, outer ones laid open
+function flower(size, layers = 4, kind = 'rose'){
+  const f = new THREE.Group();
+  for (let L = 0; L < layers; L++){
+    const t = L / (layers - 1), n = kind === 'rose' ? 4 + L * 2 : 5 + L * 2;
+    const len = size * (kind === 'rose' ? .38 + t * .62 : .5 + t * .5), wid = size * (kind === 'rose' ? .55 + t * .45 : .5 + t * .35);
+    const geo = petalGeo(len, wid, kind === 'rose' ? .8 - t * .3 : .5, kind === 'rose' ? .12 + t * .25 : .18 + t * .2, kind === 'peony' ? .09 : .04);
+    for (let i = 0; i < n; i++){
+      const holder = new THREE.Group(); holder.rotation.z = i / n * Math.PI * 2 + L * .55 + rnd() * .2;
+      const pm = mesh(geo); const tilt = (1 - t) * 1.05 + .22 + rnd() * .06; pm.rotation.x = tilt; pm.userData.tilt = tilt; pm.userData.open = t;
+      pm.position.z = (1 - t) * size * .05; holder.add(pm); f.add(holder);
+    }
+  }
+  const bud = mesh(new THREE.SphereGeometry(size * .12, 16, 12)); bud.scale.z = .7; bud.position.z = size * .2; f.add(bud);
+  return f;
+}
+const leaf = (len, wid) => mesh(leafGeo(len, wid));
+function stem(points, r = .045){ const c = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(p[0], p[1], p[2] ?? .08))); return mesh(new THREE.TubeGeometry(c, 60, r, 8)); }
+function butterfly(size){
+  const b = new THREE.Group(); const wing = top => { const s = new THREE.Shape(); s.moveTo(0, 0);
+    if (top){ s.bezierCurveTo(size * .3, size * .9, size * 1.15, size * 1.05, size * 1.05, size * .35); s.bezierCurveTo(size * .95, size * .05, size * .4, -size * .02, 0, 0); }
+    else { s.bezierCurveTo(size * .5, -size * .1, size * .85, -size * .55, size * .55, -size * .85); s.bezierCurveTo(size * .3, -size * .9, size * .05, -size * .4, 0, 0); }
+    return new THREE.ExtrudeGeometry(s, { depth: size * .02, bevelEnabled: true, bevelThickness: size * .02, bevelSize: size * .02, bevelSegments: 2, curveSegments: 18 }); };
+  [1, -1].forEach(side => { const w = new THREE.Group(); w.scale.x = side; [true, false].forEach(top => { const m = mesh(wing(top)); m.rotation.x = top ? -.22 : .26; w.add(m); }); w.rotation.y = -.5 * side; w.position.z = size * .12; b.add(w); });
+  const body = mesh(new THREE.CapsuleGeometry(size * .05, size * .7, 4, 10)); body.position.z = size * .04; b.add(body);
+  return b;
+}
+// a spray: a stem that curves, flowers and buds on it, leaves along it
+function spray(x, y, scale, dir, kinds){
+  const g = new THREE.Group(); g.position.set(x, y, 0); g.scale.setScalar(scale);
+  const at = t => [dir * (t * 3.2 + Math.sin(t * 3) * .4), -t * 4.2 + Math.sin(t * 2.2) * .6];
+  const pts = []; for (let i = 0; i <= 6; i++) pts.push([...at(i / 6), .06]);
+  g.add(stem(pts, .05));
+  kinds.forEach((k, i) => { const t = (i + .5) / kinds.length, [bx, by] = at(t); const fl = flower(k.size, k.layers || 4, k.kind || 'rose');
+    const px = bx + (rnd() - .5) * .8, py = by + (rnd() - .5) * .6; fl.position.set(px, py, .15); fl.rotation.set((rnd() - .5) * .5, (rnd() - .5) * .5, rnd() * 6); g.add(fl);
+    g.add(stem([[bx, by], [(bx + px) / 2, (by + py) / 2 + .1], [px, py]], .035)); });
+  for (let i = 0; i < 7; i++){ const t = (i + .3) / 7, [lx, ly] = at(t), l = leaf(1.3 + rnd() * .6, .55 + rnd() * .2); l.position.set(lx, ly, .07);
+    l.rotation.set(.18, 0, (i % 2 ? 1 : -1) * (.9 + rnd() * .5) + (dir < 0 ? Math.PI * .1 : 0)); g.add(l); }
+  return g;
+}
+
+/* ---------- compositions: what rises for each section ---------- */
+const reliefs = [];
+function add(obj, scenes){ obj.userData.scenes = scenes; obj.userData.rise = 0; obj.userData.lift = 0; obj.userData.depth = 2.6; obj.userData.baseZ = obj.scale.z; obj.position.z = -.12; obj.visible = false; scene.add(obj); reliefs.push(obj); return obj; }
+add(spray(small ? -1.8 : -8.4, small ? 5.6 : 2.4, small ? .62 : .95, 1, [{ size: 1.5 }, { size: 1.1, layers: 3 }, { size: .7, layers: 3 }]), [0]);
+add(spray(small ? 2.7 : 8.6, small ? 1.4 : 1.6, small ? .66 : 1.05, -1, [{ size: 1.7, kind: 'peony' }, { size: 1.2 }, { size: .8, layers: 3 }]), [0, 3]);
+// the peony panel: one garland that runs across the wall, as a carver would compose it, flowers of every size along it
+function garland(){
+  const g = new THREE.Group(), at = t => [-10 + t * 20, Math.sin(t * Math.PI * 1.6 + .4) * 1.5 - 2.9];
+  const pts = []; for (let i = 0; i <= 24; i++) pts.push([...at(i / 24), .06]); g.add(stem(pts, .06));
+  const blooms = [[.1, .8, 'rose', 3], [.24, 1.5, 'peony', 4], [.4, 1.05, 'rose', 4], [.63, 1.7, 'peony', 4], [.8, 1.15, 'rose', 4], [.93, .75, 'rose', 3]];
+  blooms.forEach(([t, sz, kind, layers], i) => { const [x, y] = at(t); const f = flower(sz, layers, kind); f.position.set(x, y + (i % 2 ? .7 : -.7) * sz * .6, .15); f.rotation.set((rnd() - .5) * .4, (rnd() - .5) * .4, rnd() * 6); g.add(f);
+    g.add(stem([[x, y], [x + .2, y + (i % 2 ? .4 : -.4) * sz], [x, y + (i % 2 ? .7 : -.7) * sz * .6]], .035)); });
+  for (let i = 0; i < 16; i++){ const t = (i + .5) / 16, [x, y] = at(t), l = leaf(1.1 + rnd() * .7, .5 + rnd() * .2); l.position.set(x, y, .07); l.rotation.set(.15, 0, (i % 2 ? .5 : -.5) + (i % 2 ? Math.PI : 0) + (rnd() - .5) * .6 + Math.PI / 2 * (i % 3 === 0 ? 1 : 0)); g.add(l); }
+  return g;
+}
+add(garland(), [1]);
+for (let i = 0; i < 4; i++){ const b = butterfly(1 + rnd() * .5); b.position.set(small ? (i % 2 ? 1.3 : -1.1) : -1.5 + i * 3.2, small ? 5 - i * 1.9 : (i % 2 ? 2.4 : -2), 0); if (small) b.scale.setScalar(.7); b.rotation.z = (rnd() - .5) * .9; add(b, [2]); }
+add(spray(small ? -2.4 : -8.6, small ? -.4 : -1.4, small ? .5 : .7, 1, [{ size: 1.2 }, { size: .8, layers: 3 }]), [2]);
+add(spray(small ? -2 : -9, small ? 5.4 : 4.3, small ? .66 : 1.05, 1, [{ size: 1.9, kind: 'peony' }, { size: 1.2 }]), [3]);
+
+/* ---------- scroll chooses the scene; the hand lifts what is near it ---------- */
+let current = 0;
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) current = +en.target.dataset.scene; }), { threshold: .5 });
+document.querySelectorAll('[data-scene]').forEach(s => io.observe(s));
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hand = new THREE.Vector3(); let hasHand = false;
+addEventListener('pointermove', e => { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); hasHand = !!ray.ray.intersectPlane(plane, hand); }, { passive: true });
+document.addEventListener('pointerleave', () => { hasHand = false; });
+function size(){ camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false);
+  camera.position.z = innerWidth < 760 ? 40 : 24 * Math.max(1, 1.6 / camera.aspect); }
 size(); addEventListener('resize', size);
-
-let last = null, cur = null; const ptrS = new THREE.Vector2(.5, .5), tmp = new THREE.Vector2();
-const uvOf = e => [e.clientX / innerWidth, 1 - e.clientY / innerHeight];
-addEventListener('pointermove', e => { cur = uvOf(e); if (!last) last = cur; }, { passive: true });
-addEventListener('pointerdown', e => { cur = uvOf(e); last = cur; }, { passive: true });
-document.addEventListener('pointerleave', () => { last = cur = null; });
-
-let target = 0, shown = 0;
-const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) target = +en.target.dataset.paint; }), { threshold: .5 });
-document.querySelectorAll('[data-paint]').forEach(s => io.observe(s));
-
-const demo = []; if (!reduce) for (let i = 0; i <= 110; i++){ const t = i / 110; demo.push([.42 + t * .42, .5 + Math.sin(t * Math.PI * 1.6) * .18]); }
-let demoI = 0, prevT = performance.now(), visible = true;
-document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible){ prevT = performance.now(); requestAnimationFrame(frame); } });
+const wp = new THREE.Vector3();
+let prev = performance.now(), T = 0;
 function frame(now){
-  if (!visible) return;
-  const dt = Math.min((now - prevT) / 1000, .05); prevT = now;
-  let a = null, b = null;
-  if (cur && last){ a = last; b = cur; last = cur; } else if (demoI < demo.length - 1){ a = demo[demoI]; b = demo[demoI + 1]; demoI++; }
-  maskMat.uniforms.a.value.set(...(a || [-9, -9])); maskMat.uniforms.b.value.set(...(b || [-9, -9]));
-  maskMat.uniforms.r.value = innerWidth < 700 ? .24 : .18;
-  maskMat.uniforms.decay.value = hold ? 1 : Math.pow(reduce ? .992 : .989, dt * 60);
-  maskMat.uniforms.prev.value = rtA.texture; renderer.setRenderTarget(rtB); renderer.render(maskScene, cam); renderer.setRenderTarget(null); [rtA, rtB] = [rtB, rtA];
-  if (b) ptrS.lerp(tmp.set(b[0], b[1]), .12);
-  const U = mat.uniforms;
-  if (target !== shown){ if (U.mixAB.value > .5){ U.pA.value = U.pB.value; U.aspA.value = U.aspB.value; } U.pB.value = paints[target]; U.mixAB.value = 0; shown = target; if (!reduce) demoI = 0; }
-  U.aspB.value = asp(shown); if (U.pA.value === paints[shown]) U.aspA.value = asp(shown);
-  U.mixAB.value = Math.min(1, U.mixAB.value + dt * 1.5); if (U.mixAB.value >= 1){ U.pA.value = U.pB.value; U.aspA.value = U.aspB.value; }
-  U.mask.value = rtA.texture; U.ptr.value.copy(ptrS); U.time.value = now / 1000;
-  renderer.render(scene, cam); requestAnimationFrame(frame);
+  const dt = Math.min((now - prev) / 1000, .05); prev = now; T += dt;
+  reliefs.forEach((r, i) => {
+    const on = r.userData.scenes.includes(current) ? 1 : 0;
+    // each piece rises out of the mould at its own pace, and sinks back the same way
+    const sp = reduce ? 1 : (on ? .9 : 1.6) * dt * (.7 + (i % 5) * .08);
+    r.userData.rise += Math.sign(on - r.userData.rise) * Math.min(Math.abs(on - r.userData.rise), sp);
+    if (still !== null) r.userData.rise = on * still;                                  // ?rise=0.5 freezes the pour for stills
+    const e = r.userData.rise, ease = e * e * (3 - 2 * e);
+    r.getWorldPosition(wp); const d = hasHand ? Math.hypot(wp.x - hand.x, wp.y - hand.y) : 99;
+    const near = Math.max(0, 1 - d / 4.5) * ease; r.userData.lift += (near - r.userData.lift) * (reduce ? 1 : Math.min(1, dt * 4));
+    // the form swells out of the flat wall: first a faint imprint, then the full relief, the way a cast fills
+    r.visible = e > .002;
+    r.position.z = -.12 * (1 - ease) + r.userData.lift * .9;
+    r.scale.z = r.userData.baseZ * (.02 + .53 * ease + r.userData.lift * .35);
+    // flowers open a little toward the hand
+    r.traverse(o => { if (o.userData.tilt !== undefined) o.rotation.x = o.userData.tilt - r.userData.lift * .35 * (1 - o.userData.open * .6) + (reduce ? 0 : Math.sin(T * .6 + i) * .015); });
+  });
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 </script>

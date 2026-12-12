@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0, 12 December 2026
+
+- LEARNINGS.md: why builds kept failing (built from words instead of references, faked modelled form, judged by "it runs", never compared), what the liked plates share, and the gate every build now passes: a reference, one line, the signature built alone, a side by side with the reference and the best plate, then the whole page.
+- Bas-Relief rebuilt from a reference (a plaster wall site): the page is a plaster wall, and modelled roses, a peony garland and moths swell out of it like a filling mould as each section arrives, lifting toward the hand. The paintings and the sheet are gone.
+- Pixel Space rebuilt from a reference (a pixel tree site): a 3D cherry tree of 30,000 pixels on a mossy stone in a misty wood; touch blows the pixels away like petals into weightless dust that drifts home, drag turns the tree, and scroll gathers them into cherries, a blossom and tree rings. The game page and its pixel text are gone.
+- Video Glass: the page's own words now sit behind the glass with the shop, so the drops bend them and the mist hides them until the hand wipes it clear; the HTML stays for links, focus and screen readers. Touch and keyboard focus wipe too.
+- Crystal Glass Spiral: the crystal is zoned in colour (violet, blue, sea green, honey, rose) with a lit core that its faces split and bend; everything else kept.
+
 ## 0.3.0, 11 December 2026
 
 - Bas-Relief rebuilt from the feedback: a plain white sheet over real paintings (Van Gogh, Hokusai, Turner, Munch, all public domain, credited); the hand lifts the sheet and the painting rises in lit relief with its strokes moving. The tiled crackle and the pictures drawn in code are gone.

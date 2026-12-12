@@ -1,34 +1,33 @@
 # Bas-Relief
 
-**bas-relief** &times; an exhibition opening
+**bas-relief** &times; a plaster casting studio
 
 ![Bas-Relief, desktop](../../assets/shots/bas-relief.jpg)
 
-An exhibition reveal: four public domain paintings wait under dust sheets until opening night, and the visitor lifts the sheet with their hand.
+A plaster studio's page that is itself a cast wall: sprays of roses, a peony garland and a moth frieze rise out of the plaster as you scroll, and lift toward your hand.
 
-**The effect.** A plain white sheet lies over the whole page. Under it is a painting. Where the cursor or a finger passes, the sheet lifts and the painting rises through it in relief: thick paint lit from the side, a varnish shine, the brush strokes drifting as if wet. When you move on, the sheet settles back.
+**The effect.** The page is a white plaster wall. As each section arrives, flowers, leaves and moths swell out of the flat wall the way a cast fills its mould: first a faint imprint, then the full relief, lit from the side so every petal throws a soft shadow. Near the hand they lift further into the light and their petals open a little.
 
 | | |
 |---|---|
-| Mode | Persuade, event and reveal |
-| Visitor's job | See the paintings, reserve a place for opening night |
-| Signature | A white sheet over a painting that lifts under the pointer, showing the paint in lit relief, moving |
-| Faces | Young Serif (titles), Karla (text) |
-| Palette | Sheet white, ink, ultramarine; the paintings bring their own colour |
+| Mode | Persuade, studio and portfolio |
+| Visitor's job | See the studio's work, commission a piece |
+| Signature | Real modelled plaster flowers that swell out of a flat wall per section and lift toward the hand |
+| Faces | Libre Caslon Text (titles), Karla (text) |
+| Palette | Plaster grey white, soft shadow, ink |
 | Third party code | three.js 0.187.0, vendored in `vendor/three` and checked (no dependencies, npm audit 0 vulnerabilities); everything else hand written; fonts self hosted (OFL). |
 
 ## The brief that makes it
 
 ```text
-Build: a Persuade page for an exhibition opening, so that a visitor can discover
-  the paintings and reserve a place for opening night.
-Effect: bas-relief. A plain white sheet covers the page with a painting under it;
-  the pointer lifts the sheet and the painting rises through it as lit relief,
-  its strokes moving; the sheet settles back after.
-Works: the four paintings; dust sheets over paintings during a hang.
-Not this: a white gallery grid of thumbnails.
-Must have: hero, one section per painting with its label, opening night details.
-Floor: real pictures, plain sheet, text in HTML, touch works, reduced motion stills the paint.
+Build: a Persuade page for a plaster casting studio, so that a client can see
+  the work and commission a piece.
+Effect: bas-relief. The page is a plaster wall; per section, modelled flowers and
+  moths swell out of the flat wall like a filling mould and lift toward the hand.
+Works: Immersive Garden's plaster wall site; ceiling roses; carved garlands.
+Not this: a portfolio grid of photos; a flat image with a brightness height map.
+Must have: hero, two works, the studio, contact.
+Floor: real geometry, text in HTML, phone placements, reduced motion shows full relief.
 ```
 
 ## Use it

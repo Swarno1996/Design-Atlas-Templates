@@ -1,33 +1,34 @@
 # Pixel Space
 
-**pixel, space** &times; an indie game launch
+**pixel, space** &times; a night garden of old cherry trees
 
 ![Pixel Space, desktop](../../assets/shots/pixel-space.jpg)
 
-A game launch page in zero gravity: pixels gather into the title, an astronaut, the price and the launch date, and flip over under the hand to show a second message.
+A garden's page for its flowering nights: a cherry tree made of pixels that scatters under the hand and reforms, section by section, into cherries, a blossom and tree rings.
 
-**The effect.** A room without gravity. Hundreds of pixel cubes drift and tumble; on each section they float together into a shape about the page (the game's name, its hero, the price, the date) and bob there weightless. Run the cursor over a shape and its pixels turn over one by one: their other side spells something else.
+**The effect.** An old cherry tree stands on a mossy stone in a misty wood at night, and every part of it is a pixel: thousands of square points making bark, blossom and stone, lit by the moon. Touch it and the pixels under your hand blow away like petals, float a while without weight, glowing, then drift home. Drag to turn the tree. Scroll and the pixels lift off and gather into the next shape: a pair of cherries, a single blossom, the rings of a cut trunk.
 
 | | |
 |---|---|
-| Mode | Persuade, product reveal |
-| Visitor's job | Pre-order the game, play the demo |
-| Signature | Weightless pixel cubes that form shapes per section and flip to a hidden shape under the hand |
-| Faces | Silkscreen (pixel titles), Atkinson Hyperlegible (text) |
-| Palette | Air grey, ink, electric blue, coral, sun yellow |
+| Mode | Persuade, place and membership |
+| Visitor's job | Learn about the garden, adopt a tree, visit when it opens |
+| Signature | A 3D tree built from pixels that blow away under the hand like petals and gather again into each section's shape |
+| Faces | Newsreader (titles and text), IBM Plex Mono (labels) |
+| Palette | Night blue, mist grey, blossom pink, bark brown, cherry red |
 | Third party code | three.js 0.187.0, vendored in `vendor/three` and checked (no dependencies, npm audit 0 vulnerabilities); everything else hand written; fonts self hosted (OFL). |
 
 ## The brief that makes it
 
 ```text
-Build: a Persuade page for an indie game launch, so that a player can pre-order
-  it or play the demo.
-Effect: pixel space. An anti gravity room: pixels drift and tumble, gather into
-  shapes about each section, and turn over under the hand to show another shape.
-Works: pixel fonts and sprites; floating objects in a station; flip dot displays.
-Not this: a trailer embed with store buttons.
-Must have: hero, the game, pre-order with price, launch date and demo.
-Floor: text in HTML; fewer pixels on phones; reduced motion skips the drift.
+Build: a Persuade page for a night garden of old cherries, so that a visitor can
+  learn about it, adopt a tree and come when it flowers.
+Effect: pixel space. A 3D cherry tree made of pixels in a misty wood; the hand
+  scatters them like petals into weightless dust that drifts home; scroll gathers
+  them into cherries, a blossom and tree rings.
+Works: mengto's Saltmere tree; yozakura; tree rings.
+Not this: a photo slider; pixel text cubes.
+Must have: hero with the tree, the trees, the flower, adopt, visit.
+Floor: text in HTML, fewer pixels on phones, touch scatters, reduced motion snaps shapes.
 ```
 
 ## Use it

@@ -1,6 +1,6 @@
 # How good websites are made here
 
-This repo did not start good. The first pages were still and dull, and one of the second round looked ugly. This page records what went wrong, what changed, and the way of working that now produces pages people want to touch. Read it before building a new plate.
+This repo did not start good. The first pages were still and dull, and one of the second round looked ugly. This page records what went wrong, what changed, and the way of working that now produces pages people want to touch. Read [LEARNINGS.md](LEARNINGS.md) first: it holds the honest diagnosis and **the gate** every build passes before it is shown.
 
 ## What went wrong, in order
 
@@ -8,7 +8,8 @@ This repo did not start good. The first pages were still and dull, and one of th
 |---|---|---|---|
 | 0.1 | Six pages, each a business crossed with a reference word used as a quiet metaphor (a watch shop with a hairspring, a cast museum with raking light) | The words were read as moods. The pages were still, with one small effect in the hero. They looked like every other template | The words name **the effect**. The effect is the page |
 | 0.2 | Three effects built as real animation | Crystal Glass Spiral and Particle Scatter worked. Bas-Relief looked ugly: a tiled crackle pattern over the whole screen, pictures drawn in code, a blobby trail | Use **real pictures**. Keep the covering surface **plain**. A revealed picture must look like the picture |
-| 0.3 | Bas-Relief rebuilt over public domain paintings; Crystal Glass made a central crystal with a carousel; Video Glass and Pixel Space added | | Change **only what was disliked**: Crystal kept its look and changed its structure |
+| 0.3 | Bas-Relief rebuilt over public domain paintings; Crystal Glass made a central crystal with a carousel; Video Glass and Pixel Space added | Bas-Relief was "not improving": a brightness height map over a picture is not sculpture. Pixel Space was text in cubes, generated looking. Video Glass misted only the scene, not the site | Change **only what was disliked**: Crystal kept its look and changed its structure |
+| 0.4 | Built against reference recordings he sent: Bas-Relief as modelled plaster flowers rising from a wall; Pixel Space as a 3D cherry tree of pixels; Video Glass misting the whole site; Crystal given colour | | **Build from a reference, model real form, and compare side by side before showing** (LEARNINGS.md) |
 
 ## The way of working
 
@@ -28,7 +29,7 @@ The effect fills the screen and runs through every section. It is not a hero orn
 
 ### 3. Use real pictures
 
-Pictures drawn in code look generated. Use, in this order: the person's own photographs or footage; public domain works (paintings by painters dead for more than seventy years, published before 1929); licensed images. For products, render the product itself in 3D. Record where each picture comes from next to it.
+Pictures drawn in code look generated; anything sculpted or modelled gets real 3D geometry, never a brightness height map. Use, in this order: the person's own photographs or footage; public domain works (paintings by painters dead for more than seventy years, published before 1929); licensed images. For products, render the product itself in 3D. Record where each picture comes from next to it.
 
 ### 4. Build the effect alone, then make it feel physical
 

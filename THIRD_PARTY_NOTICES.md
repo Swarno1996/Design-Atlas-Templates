@@ -1,14 +1,10 @@
 # Third party notices
 
-Third party material in this repository: fonts, four public domain paintings, and three.js in `vendor/three`. Everything else (the templates' scripts, shaders and painted pictures) is written for this repo.
+Third party material in this repository: fonts, and three.js in `vendor/three`. Everything else (the templates' scripts, shaders, models and painted pictures) is written for this repo.
 
 ## three.js 0.187.0
 
 Copyright 2010-2026 three.js authors, MIT licence (`vendor/three/LICENSE`). From the npm package `three@0.187.0`; checks recorded in `vendor/three/README.md`.
-
-## Paintings
-
-`templates/bas-relief/paintings/` holds four public domain paintings (Van Gogh, Hokusai, Turner, Munch), each painter dead for more than seventy years and each work published before 1929. Sources and checks are in `templates/bas-relief/paintings/CREDITS.md`.
 
 ## Fonts
 
@@ -19,7 +15,7 @@ Fonts are self hosted, latin subset only, taken from the `@fontsource` npm packa
 | im-fell-english | `assets/fonts` | Google Inc. (as named in the package licence) |
 | public-sans | `templates/apiary/fonts` | Copyright 2015 The Public Sans Project Authors (https://github.com/uswds/public-sans) |
 | karla | `templates/bas-relief/fonts` | Copyright 2019 The Karla Project Authors (https://github.com/googlefonts/karla) |
-| young-serif | `templates/bas-relief/fonts` | Copyright 2023 The Young Serif Project Authors (https://github.com/noirblancrouge/YoungSerif) |
+| libre-caslon-text | `templates/bas-relief/fonts` | Copyright 2012 The Libre Caslon Text Project Authors (https://github.com/impallari/Libre-Caslon-Text) |
 | newsreader | `templates/crystal-glass-spiral/fonts` | Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader) |
 | work-sans | `templates/crystal-glass-spiral/fonts` | Copyright 2019 The Work Sans Project Authors (https://github.com/weiweihuanghuang/Work-Sans) |
 | libre-caslon-display | `templates/endpaper/fonts` | Copyright 2012 The Libre Caslon Display Authors (https://github.com/impallari/Libre-Caslon-Display) |
@@ -28,8 +24,8 @@ Fonts are self hosted, latin subset only, taken from the `@fontsource` npm packa
 | red-hat-text | `templates/particle-scatter/fonts` | Copyright 2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont) |
 | atkinson-hyperlegible | `templates/pixel-desk/fonts` | Copyright 2020 Braille Institute of America, Inc. |
 | silkscreen | `templates/pixel-desk/fonts` | Copyright 2001 The Silkscreen Project Authors (https://github.com/googlefonts/silkscreen) |
-| atkinson-hyperlegible | `templates/pixel-space/fonts` | Copyright 2020 Braille Institute of America, Inc. |
-| silkscreen | `templates/pixel-space/fonts` | Copyright 2001 The Silkscreen Project Authors (https://github.com/googlefonts/silkscreen) |
+| ibm-plex-mono | `templates/pixel-space/fonts` | Copyright 2017 IBM Corp. (as named in the package licence) |
+| newsreader | `templates/pixel-space/fonts` | Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader) |
 | archivo | `templates/projection-room/fonts` | Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo) |
 | big-shoulders-display | `templates/projection-room/fonts` | Google Inc. (as named in the package licence) |
 | bodoni-moda | `templates/video-glass/fonts` | Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni) |

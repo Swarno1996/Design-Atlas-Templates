@@ -51,7 +51,7 @@ Floor: [constraints: stack, budget, phones, reduced motion, no unchecked code]
 
 ## 3. Give the subject to the effect, with real pictures
 
-The effect carries the subject's own things: the panes carry the museum's works, the particles form the planetarium's shows, the sheet hides the exhibition's paintings, the shop window holds the new scent. Use real pictures (the client's photographs, public domain works, licensed images) or render the product itself; never pictures drawn in code to stand in for art. Swap the subject's pictures in and the same effect becomes a different site.
+The effect carries the subject's own things: the panes carry the museum's works, the particles form the planetarium's shows, the wall grows the studio's casts, the pixels build the garden's tree, the shop window holds the new scent. Use real pictures (the client's photographs, public domain works, licensed images) or render the product itself; never pictures drawn in code to stand in for art. Swap the subject's pictures in and the same effect becomes a different site.
 
 ## 4. Build the effect alone first
 

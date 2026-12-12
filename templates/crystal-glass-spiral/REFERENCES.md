@@ -28,6 +28,7 @@ These works are where the idea started. They were drawn from knowledge of them, 
 | Reference | Mechanism on the page |
 |---|---|
 | crystal | A six sided prism twisted as it rises and cut to a point, in a glass material with dispersion, so the light splits into colour |
+| colour | Colour zoning grown along its height, the way tourmaline and fluorite grow, with a lit core of the same colours inside that the faces split and bend |
 | glass | Transmission and refraction: the crystal and the panes bend the painted dusk and each other |
 | spiral | The twist of the crystal; scroll also turns it |
 | carousel | Panes hang on a glass ring; each section turns the ring one page round, eased, and the pane in front is angled to face you |

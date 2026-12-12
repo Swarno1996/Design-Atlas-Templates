@@ -30,7 +30,7 @@ These works are where the idea started. They were drawn from knowledge of them, 
 | video | A live 3D scene rendered each frame to a texture: turning bottles, spotlights, passing street light |
 | glass | A full screen pass over that texture: the drops bend the view like lenses, the mist is the scene's blurred levels |
 | rain | Sliding drops that wiggle down a grid of columns, leave trails of beads, plus small static drops that come and go |
-| window shopping | The hand wipes a clear patch that mists over again; scrolling moves the eye along the window to the next product |
+| window shopping | The page's text is painted into the scene behind the glass, word by word where the browser laid it out, so drops bend it and mist hides it; the hand wipes a clear patch that mists over again |
 
 ## Anchor
 
@@ -39,6 +39,6 @@ A product seen through a shop window is wanted more; the page makes you wipe the
 ## Review
 
 - Checked in Chrome at 1440 by 900 and 390 by 844, scrolled and driven with a pointer: no console errors, no sideways scroll.
-- Reduced motion: no rain and no turning; the camera jumps between products; wiping still clears the mist.
+- Reduced motion: no rain and no turning; the mist stays thin so the page reads; wiping still clears it.
 - Replication test: The bottles, light and lettering are the shop's; swap the scene for a filmed one and it is another shop.
 - Not this: A product page with a white background, a big photo and an add to cart button.

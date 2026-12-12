@@ -3,183 +3,287 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Low Orbit, a game about floating</title>
-<meta name="description" content="A game launch page in zero gravity: pixels drift, gather into shapes about the game, and turn over under your hand to show what is on their other side.">
-<meta name="theme-color" content="#eceef3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22 shape-rendering=%22crispEdges%22%3E%3Crect width=%228%22 height=%228%22 fill=%22%23eceef3%22/%3E%3Crect x=%221%22 y=%222%22 width=%222%22 height=%222%22 fill=%22%232b2bd9%22/%3E%3Crect x=%224%22 y=%221%22 width=%222%22 height=%222%22 fill=%22%23ff5a36%22/%3E%3Crect x=%223%22 y=%225%22 width=%222%22 height=%222%22 fill=%22%23ffc21a%22/%3E%3C/svg%3E">
+<title>Yozakura, old cherries at night</title>
+<meta name="description" content="A night garden of old cherry trees. The tree on the page is made of pixels: touch it and they blow away like petals, then drift home and gather into the next shape.">
+<meta name="theme-color" content="#0d1320">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22 shape-rendering=%22crispEdges%22%3E%3Crect width=%228%22 height=%228%22 fill=%22%230d1320%22/%3E%3Crect x=%222%22 y=%221%22 width=%222%22 height=%222%22 fill=%22%23f6b8cf%22/%3E%3Crect x=%224%22 y=%222%22 width=%222%22 height=%222%22 fill=%22%23fff1f4%22/%3E%3Crect x=%223%22 y=%224%22 width=%221%22 height=%223%22 fill=%22%236b5444%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
 <script type="importmap">{ "imports": { "three": "../../vendor/three/three.module.js" } }</script>
 <style>
-/* Pixel space: a room without gravity. Pixels drift, gather into shapes about the page you are on,
-   and turn over under your hand to show the shape on their other side. */
-:root{--air:#eceef3;--ink:#16172b;--ink-2:#4a4c66;--blue:#2b2bd9;--coral:#ff5a36;--sun:#ffc21a;--focus:#2b2bd9;color-scheme:light}
+/* Pixel space: an old cherry tree in a misty wood at night, built from pixels. Touch scatters them like
+   blown petals, they float a while without weight and drift home; scroll gathers them into the next shape. */
+:root{--night:#0d1320;--ink:#eef0f6;--ink-2:#a9b1c4;--blossom:#f6b8cf;--line:rgba(220,228,255,.18);color-scheme:dark}
 *{box-sizing:border-box}
-html,body{margin:0;overflow-x:clip;background:var(--air);color:var(--ink)}
-body{font:400 1.0625rem/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-a{color:var(--blue)}
-.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:9}.skip:focus{left:8px}
-#space{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;touch-action:pan-y}
+html,body{margin:0;overflow-x:clip;background:var(--night);color:var(--ink)}
+body{font:400 1.0625rem/1.6 Newsreader,Georgia,serif}
+:focus-visible{outline:2px solid var(--blossom);outline-offset:4px}
+a{color:var(--blossom)}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;z-index:9}.skip:focus{left:8px}
+#wood{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;touch-action:pan-y}
 .wrap{position:relative;z-index:1;width:min(1320px,100% - 56px);margin-inline:auto;pointer-events:none}
 .wrap a,.wrap nav{pointer-events:auto}
+.mono{font-family:"Plex Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
 header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
-.mark{font:700 1rem/1 Silkscreen,monospace;color:var(--ink);text-decoration:none}
-nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
-nav a{text-decoration:none;font:400 .9rem/1 Silkscreen,monospace;color:var(--ink)}
-nav a:hover{color:var(--blue)}
-h1,h2{font-family:Silkscreen,monospace;font-weight:700;margin:0;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(2.2rem,4.6vw,4rem)}
-h2{font-size:clamp(1.7rem,3.2vw,2.8rem)}
+.mark{font:500 1.35rem/1 Newsreader,serif;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.mark i{color:var(--blossom)}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;color:var(--ink-2)}
+nav a:hover{color:var(--ink)}
+h1,h2{font-weight:400;margin:0;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(3rem,6.4vw,5.8rem)}
+h2{font-size:clamp(2.2rem,4.2vw,3.8rem)}
+h1 i,h2 i{color:var(--blossom)}
 p{margin:0;text-wrap:pretty}
-section{min-height:100svh;display:grid;align-content:center;padding:96px 0}
-.col{max-width:430px}
-.col .no{font:400 .8rem/1 Silkscreen,monospace;color:var(--coral);margin-bottom:16px}
-.col p{margin-top:18px;color:var(--ink-2);font-size:1.1rem}
-.col .hint{font-size:.95rem;color:var(--blue)}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;margin-top:26px;background:var(--ink);color:#fff;text-decoration:none;font:700 .95rem/1 Silkscreen,monospace;box-shadow:5px 5px 0 var(--sun);transition:transform .1s ease-out,box-shadow .1s ease-out}
-.btn:hover{background:var(--blue)}.btn:active{transform:translate(5px,5px);box-shadow:none}
-footer{position:relative;z-index:1;width:min(1320px,100% - 56px);margin:0 auto;padding:32px 0 48px;color:var(--ink-2);font-size:.9rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media (max-width:760px){nav{display:none} section{align-content:end;padding-bottom:56px} .col{background:linear-gradient(transparent,rgba(236,238,243,.92) 22%);padding-top:36px}}
+section{min-height:100svh;display:grid;align-content:center;padding:96px 0;position:relative}
+.col{max-width:440px}
+.col .no{color:var(--blossom);margin-bottom:18px}
+.col p{margin-top:20px;color:var(--ink-2);font-size:1.15rem}
+.col .hint{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--ink-2)}.col .hint span{white-space:nowrap}
+.col .hint span::before{content:"";display:inline-block;width:6px;height:6px;background:var(--blossom);margin-right:8px;vertical-align:1px}
+/* small glass labels beside the tree, the way field notes are pinned up */
+.notes{position:absolute;right:0;top:46%;display:grid;gap:14px;width:200px}
+.note{padding:14px 16px;border-radius:14px;background:rgba(20,28,46,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--line)}
+.note .mono{color:var(--ink-2)}
+.note b{display:block;margin-top:6px;font:400 1.7rem/1 Newsreader,serif}
+.note b small{font-size:.9rem;color:var(--ink-2);margin-left:4px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;margin-top:28px;border-radius:999px;background:var(--blossom);color:#2a1220;text-decoration:none;font:500 1rem/1 "Plex Mono",monospace;letter-spacing:.04em;transition:transform .12s ease-out,background-color .15s}
+.btn:hover{background:#ffd3e2}.btn:active{transform:scale(.97)}
+footer{position:relative;z-index:1;width:min(1320px,100% - 56px);margin:0 auto;padding:32px 0 48px;color:var(--ink-2);font-size:.95rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line)}
+@media (max-width:760px){nav{display:none}.notes{display:none}section{align-content:end;padding-bottom:56px}
+  .col{background:linear-gradient(transparent,rgba(13,19,32,.9) 24%);padding-top:40px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<canvas id="space" aria-hidden="true"></canvas>
-<div class="wrap"><header><a class="mark" href="#">LOW ORBIT</a><nav aria-label="Main"><ul><li><a href="#game">The game</a></li><li><a href="#preorder">Pre-order</a></li><li><a href="#launch">Launch</a></li></ul></nav></header></div>
+<canvas id="wood" aria-hidden="true"></canvas>
+<div class="wrap"><header><a class="mark" href="#">Yo<i>zakura</i></a><nav aria-label="Main"><ul><li><a href="#stone">The trees</a></li><li><a href="#adopt">Adopt one</a></li><li><a href="#visit">Visit</a></li></ul></nav></header></div>
 <main id="main" class="wrap">
-  <section data-shape="0" aria-labelledby="h1"><div class="col"><p class="no">A game about floating</p><h1 id="h1">Nothing here falls down</h1>
-    <p>Low Orbit is a puzzle game set in a station where gravity failed. Every pixel on this page is loose too.</p>
-    <p class="hint">Run your cursor over the shape. Pixels have two sides.</p></div></section>
-  <section id="game" data-shape="1" aria-labelledby="h-2"><div class="col"><p class="no">The game</p><h2 id="h-2">You are the last one aboard</h2>
-    <p>Push off walls, drag crates through the air, and rebuild the station's planet map one module at a time.</p></div></section>
-  <section id="preorder" data-shape="2" aria-labelledby="h-3"><div class="col"><p class="no">Pre-order</p><h2 id="h-3">Twenty four, with the soundtrack</h2>
-    <p data-fill>PC and Mac, DRM free. Pre-orders get the soundtrack and the level editor on day one.</p>
-    <a class="btn" href="mailto:hello@example.com">Pre-order Low Orbit</a></div></section>
-  <section id="launch" data-shape="3" aria-labelledby="h-4"><div class="col"><p class="no">Launch</p><h2 id="h-4">Lift off on the twelfth of March</h2>
-    <p data-fill>A demo is out now. Two thousand people have floated through it so far.</p>
-    <a class="btn" href="mailto:hello@example.com">Play the demo</a></div></section>
+  <section data-shape="0" aria-labelledby="h1"><div class="col"><p class="no mono">A night garden</p><h1 id="h1">Old cherries, <i>after dark</i></h1>
+    <p>Forty cherry trees in a clearing in the wood, lit for the few nights they are in flower. This one is made of pixels; touch it.</p>
+    <p class="hint mono" aria-hidden="true"><span>Touch to scatter</span><span>Drag to turn</span></p></div>
+    <div class="notes" aria-label="About this tree"><div class="note"><span class="mono">Tree no. 7</span><b>about 90 <small>years</small></b></div><div class="note"><span class="mono">In flower</span><b>early April</b></div></div></section>
+  <section id="stone" data-shape="1" aria-labelledby="h-2"><div class="col"><p class="no mono">The trees</p><h2 id="h-2">Every one began <i>as a stone</i></h2>
+    <p>The oldest trees were grown from cherry stones a gardener planted along the path. Each spring we keep the fruit that falls and sow a few more.</p></div></section>
+  <section data-shape="2" aria-labelledby="h-3"><div class="col"><p class="no mono">The flower</p><h2 id="h-3">Five petals, <i>one week</i></h2>
+    <p>A blossom lasts about a week, so the garden opens at short notice. We write to you the evening the first tree opens.</p></div></section>
+  <section id="adopt" data-shape="3" aria-labelledby="h-4"><div class="col"><p class="no mono">Adopt one</p><h2 id="h-4">A ring for <i>every year</i></h2>
+    <p data-fill>Adopt a tree and its name goes on a tag by the trunk. You get a key to the gate for the flowering nights. Price to add.</p>
+    <a class="btn" href="mailto:garden@example.com">Ask about a tree</a></div></section>
+  <section id="visit" data-shape="0" aria-labelledby="h-5"><div class="col"><p class="no mono">Visit</p><h2 id="h-5">Come when <i>it opens</i></h2>
+    <p data-fill>The clearing is a short walk from the north gate. Bring a coat; the wood is cold at night. Address to add.</p>
+    <a class="btn" href="mailto:garden@example.com">Write to the garden</a></div></section>
 </main>
-<footer><span>Low Orbit</span><span>A Design Atlas template. The game, dates and prices are examples.</span></footer>
+<footer><span>Yozakura</span><span>A Design Atlas template. The garden, trees and dates are examples.</span></footer>
 
 <script type="module">
 import * as THREE from 'three';
-import { RoomEnvironment } from '../../vendor/three/RoomEnvironment.js';
-const canvas = document.getElementById('space');
+const canvas = document.getElementById('wood');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, small = innerWidth < 760;
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor('#eceef3', 1);
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
 const scene = new THREE.Scene();
-scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .6;
-const key = new THREE.DirectionalLight('#ffffff', 2.2); key.position.set(-4, 6, 8); scene.add(key);
-const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, .1, 400);
+const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, .1, 200);
+camera.position.set(0, .7, 14); camera.lookAt(0, .7, 0); scene.add(camera);
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const L = new THREE.Vector3(-.6, .75, .45).normalize();                         // moonlight from the upper left, as in the backdrop
+const shade = n => .28 + .72 * Math.max(0, n.dot(L));
 
-/* ---------- the shapes: words in a pixel face and sprites placed by hand ---------- */
-await document.fonts.load('400 8px Silkscreen').catch(() => {});
-function textCells(str){
-  const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = '400 8px Silkscreen'; const w = Math.ceil(g.measureText(str).width) + 2; c.width = w; c.height = 10;
-  g.font = '400 8px Silkscreen'; g.textBaseline = 'top'; g.fillStyle = '#000'; g.fillText(str, 1, 1);
-  const d = g.getImageData(0, 0, w, 10).data, out = [];
-  for (let y = 0; y < 10; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 120) out.push([x, y]);
-  return out;
-}
-const sprite = rows => { const out = []; rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== '.') out.push([x, y, ch]); })); return out; };
-const ASTRONAUT = sprite(['......wwww......','....wwwwwwww....','...wwbbbbbbww...','...wbbccbbbbw...','...wbccbbbbbw...','...wbbbbbbbbw...','....wwbbbbww....','..wwwwwwwwwwww..','.wwwwwwrrwwwwww.','.ww.wwwrrwww.ww.','.ww.wwwwwwww.ww.','.oo.wwwwwwww.oo.','....wwwwwwww....','....www..www....','....www..www....','...oooo..oooo...']);
-const PLANET = sprite(['................','......oooo......','....oooooooo....','...oossoooooo...','..oossoooooooo..','yyyooooooooooooy','.yyyyooooooooyyy','..ooyyyyyyyyyyo.','..oooooooyyyyy..','...oooooooooo...','....oooooooo....','......oooo......','................']);
-const PAL = { w: '#f7f7fb', b: '#16172b', c: '#7fd6ff', r: '#ff5a36', o: '#ff5a36', s: '#ffd9a0', y: '#ffc21a' };
-// each shape has a front (what floats together) and a back (what the hand turns up)
-const SHAPES = [
-  { front: textCells('LOW ORBIT'), back: textCells('HELLO'), fc: '#2b2bd9', bc: '#ffc21a' },
-  { front: ASTRONAUT, back: PLANET, fc: null, bc: null },
-  { front: textCells('PRE-ORDER'), back: textCells('24 EUR'), fc: '#16172b', bc: '#ff5a36' },
-  { front: textCells('12 MARCH'), back: textCells('PLAY'), fc: '#ff5a36', bc: '#2b2bd9' },
-];
-// put front and back on one grid, centred; a cell is in the front, the back, or both
-SHAPES.forEach(s => {
-  const all = [...s.front, ...s.back]; const W = Math.max(...all.map(p => p[0])) + 1, H = Math.max(...all.map(p => p[1])) + 1;
-  const bw = Math.max(...s.back.map(p => p[0])) + 1, fw = Math.max(...s.front.map(p => p[0])) + 1, bh = Math.max(...s.back.map(p => p[1])) + 1, fh = Math.max(...s.front.map(p => p[1])) + 1;
-  const map = new Map(), put = (p, side, dx, dy) => { const k = (p[0] + dx) + ',' + (p[1] + dy); const e = map.get(k) || { x: p[0] + dx, y: p[1] + dy }; e[side] = p[2] ? PAL[p[2]] : (side === 'f' ? s.fc : s.bc); map.set(k, e); };
-  const cw = Math.max(fw, bw), ch = Math.max(fh, bh);
-  s.front.forEach(p => put(p, 'f', Math.floor((cw - fw) / 2), Math.floor((ch - fh) / 2))); s.back.forEach(p => put(p, 'b', Math.floor((cw - bw) / 2), Math.floor((ch - bh) / 2)));
-  s.cells = [...map.values()]; s.w = cw; s.h = ch;
-});
-
-/* ---------- the pixels ---------- */
-const N = Math.max(...SHAPES.map(s => s.cells.length)) + (small ? 120 : 260);
-const geo = new THREE.BoxGeometry(.86, .86, .86);
-const mat = new THREE.MeshStandardMaterial({ roughness: .45, metalness: .05 });
-const mesh = new THREE.InstancedMesh(geo, mat, N); mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(mesh);
-const P = Array.from({ length: N }, (_, i) => ({
-  p: new THREE.Vector3((Math.random() - .5) * 90, (Math.random() - .5) * 50, (Math.random() - .5) * 30 - 6), v: new THREE.Vector3(),
-  r: new THREE.Euler(Math.random() * 6, Math.random() * 6, 0), spin: new THREE.Vector3((Math.random() - .5) * .8, (Math.random() - .5) * .8, (Math.random() - .5) * .4),
-  t: null, f: null, b: null, flip: 0, flipT: 0, s: 1, seed: Math.random() * 100,
-}));
-const FREE = ['#c9ccdb', '#b7bbd0', '#d9dbe6', '#2b2bd9', '#ff5a36', '#ffc21a'];
-P.forEach((q, i) => { q.free = FREE[i % 13 === 0 ? 3 + (i % 3) : i % 3]; });
-
-const group = new THREE.Group(); scene.add(group); group.add(mesh);
-let shapeI = -1;
-function form(k){
-  shapeI = k; const s = SHAPES[k], order = [...P.keys()].sort(() => Math.random() - .5);
-  P.forEach(q => { q.t = null; q.f = q.b = null; });
-  s.cells.forEach((c, j) => { const q = P[order[j]]; q.t = new THREE.Vector3(c.x - s.w / 2 + .5, s.h / 2 - c.y - .5, 0); q.f = c.f || null; q.b = c.b || null; if (!reduce){ q.v.add(new THREE.Vector3((Math.random() - .5) * 4, (Math.random() - .5) * 4, (Math.random() - .5) * 4)); } else q.p.copy(q.t); });
-}
-const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && +en.target.dataset.shape !== shapeI) form(+en.target.dataset.shape); }), { threshold: .5 });
-document.querySelectorAll('[data-shape]').forEach(s => io.observe(s));
-form(0);
-
-/* the hand: a ray onto the shape's plane; pixels near it turn over */
-const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3(), ndc = new THREE.Vector2();
-let hand = null;
-addEventListener('pointermove', e => { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); if (ray.ray.intersectPlane(plane, hit)) hand = group.worldToLocal(hit.clone()); }, { passive: true });
-document.addEventListener('pointerleave', () => { hand = null; });
-
-function layout(){
-  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false);
-  const wide = innerWidth > 760; camera.position.set(0, 0, wide ? 78 : 96); camera.lookAt(0, 0, 0);
-  group.position.set(wide ? 13 * Math.min(1.5, camera.aspect) : 0, wide ? 0 : 14, 0);
-}
-layout(); addEventListener('resize', layout);
-
-const m4 = new THREE.Matrix4(), qt = new THREE.Quaternion(), sc = new THREE.Vector3(), col = new THREE.Color(), tmp = new THREE.Vector3();
-let prev = performance.now(), T = 0;
-function frame(now){
-  const dt = Math.min((now - prev) / 1000, .05); prev = now; T += dt;
-  const f = dt * 60;
-  P.forEach((q, i) => {
-    if (q.t){
-      // a spring to its place, weak, so it floats in rather than snaps; a slow bob once there
-      tmp.copy(q.t); if (!reduce) tmp.y += Math.sin(T * 1.2 + q.seed) * .12;
-      q.v.addScaledVector(tmp.sub(q.p), .012 * f); q.v.multiplyScalar(Math.pow(.9, f));
-      // the hand turns pixels over
-      const near = hand && Math.hypot(q.t.x - hand.x, q.t.y - hand.y) < (small ? 5 : 6.5);
-      q.flipT = near ? 1 : 0;
-      q.r.x += (0 - q.r.x) * .08 * f; q.r.z += (0 - q.r.z) * .08 * f;
-    } else {
-      // no gravity: drift, tumble, wrap round the room
-      if (!reduce){ q.v.x += Math.sin(T * .3 + q.seed) * .0015 * f; q.v.y += (Math.cos(T * .25 + q.seed * 1.3) * .0015 + .0006) * f; }
-      q.v.multiplyScalar(Math.pow(.995, f));
-      if (q.p.y > 30) q.p.y = -30; if (q.p.x > 50) q.p.x = -50; if (q.p.x < -50) q.p.x = 50;
-      q.flipT = 0;
-      if (!reduce){ q.r.x += q.spin.x * dt; q.r.y += q.spin.y * dt; q.r.z += q.spin.z * dt; }
+/* ---------- the wood behind: painted once, in layers that get paler with distance ---------- */
+function canvasTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+const woodTex = canvasTex(1600, 1000, (g, w, h) => {
+  const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#080c16'); sky.addColorStop(.45, '#141d2c'); sky.addColorStop(.7, '#1c2738'); sky.addColorStop(1, '#090d14'); g.fillStyle = sky; g.fillRect(0, 0, w, h);
+  const moon = g.createRadialGradient(w * .22, h * .1, 10, w * .22, h * .1, w * .55); moon.addColorStop(0, 'rgba(190,205,235,.35)'); moon.addColorStop(1, 'rgba(190,205,235,0)'); g.fillStyle = moon; g.fillRect(0, 0, w, h);
+  let s = 3; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  // three rows of pines; the far row is pale with mist, the near row nearly black
+  [['rgba(62,76,98,.5)', .6, .26, 46, 7], ['rgba(30,39,54,.78)', .68, .34, 30, 3.5], ['rgba(10,14,21,.95)', .8, .52, 14, 1.2]].forEach(([c, base, tall, n, blur]) => {
+    g.fillStyle = c; g.filter = `blur(${blur}px)`;
+    for (let i = 0; i < n; i++){
+      const x = r() * w, hh = h * tall * (.6 + r() * .6), y = h * base, half = hh * (.12 + r() * .06);
+      g.beginPath(); g.moveTo(x, y - hh); const tiers = 9 + Math.floor(r() * 5); for (let k = 1; k <= tiers; k++){ const t = k / tiers, jag = (k % 2 ? 1.35 : .8) * (.85 + r() * .3); g.lineTo(x + half * t * jag, y - hh + hh * t * (k % 2 ? 1 : .97)); } g.lineTo(x - half, y);
+      for (let k = tiers; k >= 1; k--){ const t = k / tiers, jag = (k % 2 ? 1.35 : .8) * (.85 + r() * .3); g.lineTo(x - half * t * jag, y - hh + hh * t * (k % 2 ? 1 : .97)); } g.closePath(); g.fill();
     }
-    if (hand && !reduce){ const dx = q.p.x - hand.x, dy = q.p.y - hand.y, d2 = dx * dx + dy * dy; if (d2 < 9 && !q.t){ const d = Math.sqrt(d2) + .01; q.v.x += dx / d * .08 * f; q.v.y += dy / d * .08 * f; } }
-    q.p.addScaledVector(q.v, f * .5);
-    q.flip += (q.flipT - q.flip) * (reduce ? 1 : .12 * f);
-    const yRot = q.t ? q.flip * Math.PI : q.r.y;
-    qt.setFromEuler(new THREE.Euler(q.r.x, yRot, q.r.z));
-    // a pixel is full size on the side that belongs to the shape, a speck on the side that does not
-    const side = q.flip > .5 ? q.b : q.f, size = q.t ? (side ? 1 : .18) : .55;
-    q.s += (size - q.s) * .15 * f; sc.setScalar(q.s);
-    m4.compose(q.p, qt, sc); mesh.setMatrixAt(i, m4);
-    col.set(q.t ? (side || '#c9ccdb') : q.free); mesh.setColorAt(i, col);
-  });
-  mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true;
-  // each shape is scaled to the room it has: right of the text on wide screens, the full width on phones
-  const vis = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect, wide = innerWidth > 760;
-  const room = wide ? vis * .3 : vis * .86, goal = Math.min(wide ? 1.15 : .9, room / SHAPES[shapeI].w);
-  group.scale.setScalar(group.scale.x + (goal - group.scale.x) * (reduce ? 1 : .06 * f));
-  if (!reduce){ group.rotation.y = Math.sin(T * .2) * .12; group.rotation.x = Math.sin(T * .17) * .05; }
+    const mist = g.createLinearGradient(0, h * (base - .12), 0, h * (base + .06)); mist.addColorStop(0, 'rgba(120,138,165,0)'); mist.addColorStop(1, 'rgba(120,138,165,.22)'); g.fillStyle = mist; g.fillRect(0, h * (base - .12), w, h * .18);
+  }); g.filter = 'none';
+  const ground = g.createLinearGradient(0, h * .8, 0, h); ground.addColorStop(0, 'rgba(8,11,17,0)'); ground.addColorStop(1, 'rgba(8,11,17,1)'); g.fillStyle = ground; g.fillRect(0, h * .8, w, h * .2);
+});
+const back = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: woodTex, depthWrite: false })); back.position.z = -60; camera.add(back);
+// light falling through the canopy: soft slanted shafts, very faint
+const shaftTex = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); const v = g.createLinearGradient(0, 0, 0, h); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(.25, 'rgba(0,0,0,1)'); v.addColorStop(1, 'rgba(0,0,0,0)'); g.globalCompositeOperation = 'destination-in'; g.fillStyle = v; g.fillRect(0, 0, w, h); });
+const shafts = [[-5, 1.6, .05], [-1.5, 2.2, .07], [2.5, 1.2, .045]].map(([x, wd, a]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(wd, 22), new THREE.MeshBasicMaterial({ map: shaftTex, color: '#c9d6ff', transparent: true, opacity: a, blending: THREE.AdditiveBlending, depthWrite: false }));
+  m.position.set(x, 3, -8); m.rotation.z = -.38; m.userData.a = a; scene.add(m); return m; });
+// mist that sits on the ground and moves slowly
+const puffTex = canvasTex(128, 128, (g, w, h) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+const puffs = Array.from({ length: 9 }, (_, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, color: '#8fa0bf', transparent: true, opacity: .16, depthWrite: false }));
+  s.position.set(-12 + i * 3 + rnd() * 2, -2.6 + rnd() * .8, -2 - rnd() * 6); s.scale.set(7 + rnd() * 4, 2.2 + rnd(), 1); s.userData.v = .12 + rnd() * .15; scene.add(s); return s; });
+
+/* ---------- the shapes: every one is N points with a colour; the pixels move between them ---------- */
+const N = small ? 15000 : 30000;
+const v3 = () => new THREE.Vector3();
+function bez(a, c, b, t, out){ const u = 1 - t; return out.set(u * u * a.x + 2 * u * t * c.x + t * t * b.x, u * u * a.y + 2 * u * t * c.y + t * t * b.y, u * u * a.z + 2 * u * t * c.z + t * t * b.z); }
+function bezT(a, c, b, t, out){ return out.set(2 * (1 - t) * (c.x - a.x) + 2 * t * (b.x - c.x), 2 * (1 - t) * (c.y - a.y) + 2 * t * (b.y - c.y), 2 * (1 - t) * (c.z - a.z) + 2 * t * (b.z - c.z)).normalize(); }
+// sample a tube along a curve: a point on its skin, lit by the moon
+function tubePoint(a, c, b, r0, r1, out, nOut){ const t = Math.pow(rnd(), .9), p = bez(a, c, b, t, v3()), tg = bezT(a, c, b, t, v3());
+  const u = Math.abs(tg.y) < .9 ? v3().crossVectors(tg, new THREE.Vector3(0, 1, 0)).normalize() : v3().crossVectors(tg, new THREE.Vector3(1, 0, 0)).normalize(), w = v3().crossVectors(tg, u);
+  const th = rnd() * Math.PI * 2, n = u.multiplyScalar(Math.cos(th)).add(w.multiplyScalar(Math.sin(th))), r = r0 + (r1 - r0) * t;
+  out.copy(p).addScaledVector(n, r * (.92 + rnd() * .12)); nOut.copy(n); return t; }
+const mix3 = (a, b, k) => new THREE.Color(a).lerp(new THREE.Color(b), k);
+function shapeTree(){
+  const P = new Float32Array(N * 3), C = new Float32Array(N * 3), branches = [], tips = [];
+  function grow(a, dir, len, rad, depth){
+    const b = a.clone().addScaledVector(dir, len), bend = v3().set(rnd() - .5, rnd() * .3, rnd() - .5).multiplyScalar(len * .35), c = a.clone().lerp(b, .5).add(bend);
+    branches.push({ a, b, c, r0: rad, r1: rad * .72, depth, len });
+    if (depth >= 3) tips.push({ p: b, r: .5 - depth * .04 + rnd() * .2 }, { p: c.clone().lerp(b, .55), r: .32 + rnd() * .16 });
+    if (depth === 5) return;
+    const kids = depth === 0 ? 3 : depth < 3 ? 2 + (rnd() < .4 ? 1 : 0) : 2;
+    for (let k = 0; k < kids; k++){
+      const az = (k / kids) * Math.PI * 2 + rnd() * 1.2 + depth, spread = (depth === 0 ? .62 : .5) + rnd() * .35;
+      const nd = dir.clone().applyAxisAngle(v3().set(Math.cos(az), 0, Math.sin(az)), spread); nd.y = Math.max(nd.y, depth > 2 ? -.15 : .2); nd.add(v3().set(0, .12, 0)).normalize();
+      grow(b, nd, len * (.7 + rnd() * .12), rad * .64, depth + 1);
+    }
+  }
+  grow(v3().set(0, -2.05, 0), v3().set(.16, 1, .05).normalize(), 1.7, .34, 0);
+  const nBark = Math.floor(N * .36), nRock = Math.floor(N * .12), nBloom = N - nBark - nRock;
+  const weights = branches.map(b => b.len * (b.r0 + .02)), total = weights.reduce((s, x) => s + x, 0);
+  const pick = () => { let x = rnd() * total; for (let i = 0; i < weights.length; i++){ x -= weights[i]; if (x <= 0) return branches[i]; } return branches[0]; };
+  const p = v3(), n = v3(), c = new THREE.Color();
+  for (let i = 0; i < nBark; i++){ const br = pick(); tubePoint(br.a, br.c, br.b, br.r0, br.r1, p, n);
+    c.set(rnd() < .15 ? '#c2ab92' : rnd() < .5 ? '#9a7e66' : '#7a604d').multiplyScalar(.3 + shade(n) * 1.05); P.set([p.x, p.y, p.z], i * 3); C.set([c.r, c.g, c.b], i * 3); }
+  // blossom: clouds of petals at the ends of the branches, densest at the surface of each cloud
+  for (let i = 0; i < nBloom; i++){ const tp = tips[Math.floor(rnd() * tips.length)];
+    n.set(rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1).normalize(); const r = tp.r * Math.pow(rnd(), .35);
+    p.copy(tp.p).addScaledVector(n, r); p.y -= r * .25;                                        // clusters hang a little
+    const k = rnd(); c.copy(k < .45 ? mix3('#f7c2d6', '#fff2f6', rnd()) : k < .85 ? mix3('#e88fb2', '#f7c2d6', rnd()) : mix3('#c86b94', '#e88fb2', rnd()));
+    c.multiplyScalar(.45 + .75 * shade(n)); P.set([p.x, p.y, p.z], (nBark + i) * 3); C.set([c.r, c.g, c.b], (nBark + i) * 3); }
+  // the stone it grows from, with moss on the top
+  for (let i = 0; i < nRock; i++){ n.set(rnd() * 2 - 1, rnd() * 1.2 - .2, rnd() * 2 - 1).normalize(); const bump = 1 + Math.sin(n.x * 7 + n.z * 5) * .07 + Math.sin(n.z * 11) * .04;
+    p.set(n.x * 1.9 * bump, -2.25 + n.y * .55 * bump, n.z * 1.4 * bump); const moss = n.y > .55 && rnd() < .5;
+    c.set(moss ? '#6d8f5f' : rnd() < .5 ? '#9aa3b3' : '#7f8899').multiplyScalar(.3 + shade(n) * 1.0); const j = nBark + nBloom + i; P.set([p.x, p.y, p.z], j * 3); C.set([c.r, c.g, c.b], j * 3); }
+  return { P, C };
+}
+function shapeCherries(){
+  const P = new Float32Array(N * 3), C = new Float32Array(N * 3), p = v3(), n = v3(), c = new THREE.Color();
+  const fruit = [[v3().set(-.85, -1.1, .2), 1.05], [v3().set(1.05, -1.5, -.2), .95]], top = v3().set(.35, 2.2, 0);
+  for (let i = 0; i < N; i++){
+    const k = i / N;
+    if (k < .82){ const [ctr, r] = fruit[i % 2]; n.set(rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1).normalize(); if (n.y > .8) n.y = .8 + (n.y - .8) * .3;   // a dimple where the stem goes in
+      if (n.z < -.15 && rnd() < .85) n.z = -n.z;                                   // this shape only sways, so most pixels go on the side you see
+      p.copy(ctr).addScaledVector(n, r * (n.y > .85 ? .9 : 1)); const spec = Math.pow(Math.max(0, v3().copy(L).add(v3().set(0, 0, 1)).normalize().dot(n)), 30);
+      c.set(rnd() < .5 ? '#a3102f' : '#c21d44').multiplyScalar(.35 + .9 * shade(n)).lerp(new THREE.Color('#ffe4ec'), spec * .9); }
+    else if (k < .94){ const [ctr, r] = fruit[i % 2], a = ctr.clone().add(v3().set(0, r * .85, 0)), mid = a.clone().lerp(top, .5).add(v3().set((i % 2 ? .5 : -.4), 0, 0)); tubePoint(a, mid, top, .045, .03, p, n); c.set('#6e7a3c').multiplyScalar(shade(n) * 1.2); }
+    else { const u = Math.sqrt(rnd()), s = (rnd() * 2 - 1) * Math.sin(Math.PI * u) * .55; p.set(top.x + u * 1.9, top.y + u * .7 + s * .3, s * .6 + u * u * .2); c.set(rnd() < .5 ? '#3f6b3a' : '#507f44').multiplyScalar(.7 + rnd() * .4); }
+    P.set([p.x, p.y, p.z], i * 3); C.set([c.r, c.g, c.b], i * 3);
+  }
+  return { P, C };
+}
+function shapeBlossom(){
+  const P = new Float32Array(N * 3), C = new Float32Array(N * 3), p = v3(), c = new THREE.Color(), tilt = new THREE.Euler(.45, -.35, .1), R = 2.7;
+  for (let i = 0; i < N; i++){
+    if (i < N * .9){ const k = Math.floor(rnd() * 5), a0 = k / 5 * Math.PI * 2 + Math.PI / 2, u = Math.sqrt(rnd());
+      const notch = u > .82 ? Math.max(0, 1 - Math.abs(rnd() * 2 - 1) / .25) * (u - .82) / .18 : 0, half = Math.pow(Math.sin(Math.PI * Math.min(.99, u * .92 + .04)), .55) * .62 * (1 - notch);
+      const w = (rnd() * 2 - 1) * half, a = a0 + w * (1 - u * .4), r = u * R; p.set(Math.cos(a) * r, Math.sin(a) * r, u * u * .9 - Math.abs(w) * .25);   // cupped petals with a notch at the tip
+      c.copy(mix3('#d45d8f', '#ffeef4', Math.pow(u, .7))).multiplyScalar(.8 + .35 * (1 - Math.abs(w) / .62)); }
+    else { const k = Math.floor(rnd() * 34), a = k / 34 * Math.PI * 2 + k, len = .7 + (k % 5) * .1, u = rnd(); p.set(Math.cos(a) * len * u, Math.sin(a) * len * u, .3 + u * .5);
+      c.set(u > .88 ? '#ffd76a' : '#f4e6ea'); }
+    p.applyEuler(tilt); p.y += .4; P.set([p.x, p.y, p.z], i * 3); C.set([c.r, c.g, c.b], i * 3);
+  }
+  return { P, C };
+}
+function shapeRings(){
+  const P = new Float32Array(N * 3), C = new Float32Array(N * 3), p = v3(), c = new THREE.Color(), R = 2.6, tilt = new THREE.Euler(-.25, .5, 0);
+  for (let i = 0; i < N; i++){
+    const face = rnd() < .84, a = rnd() * Math.PI * 2, wob = 1 + Math.sin(a * 3) * .025 + Math.sin(a * 7 + 1) * .012;
+    if (face){ const r = Math.sqrt(rnd()) * R, ring = Math.sin(r / R * Math.PI * 2 * 15 * wob), late = ring > .55;            // a dark band of late wood each year
+      p.set(Math.cos(a) * r * wob, Math.sin(a) * r * wob, .18); c.set(r > R * .96 ? '#3b2a20' : late ? '#a0745a' : '#e4c6a6').multiplyScalar(.85 + rnd() * .2); }
+    else { const z = rnd() * .36 - .18; p.set(Math.cos(a) * R * wob, Math.sin(a) * R * wob, z); c.set('#4a3528').multiplyScalar(.6 + .6 * Math.max(0, Math.cos(a - 2.3))); }
+    p.applyEuler(tilt); p.y += .3; P.set([p.x, p.y, p.z], i * 3); C.set([c.r, c.g, c.b], i * 3);
+  }
+  return { P, C };
+}
+const shapes = [shapeTree(), shapeCherries(), shapeBlossom(), shapeRings()];
+
+/* ---------- the pixels: square points that spring home, scatter under the hand and float without weight ---------- */
+const pos = new Float32Array(shapes[0].P), vel = new Float32Array(N * 3), col = new Float32Array(shapes[0].C), glow = new Float32Array(N), free = new Float32Array(N), delay = new Float32Array(N), rnds = new Float32Array(N);
+for (let i = 0; i < N; i++) rnds[i] = rnd();
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
+geo.setAttribute('color', new THREE.BufferAttribute(col, 3).setUsage(THREE.DynamicDrawUsage));
+geo.setAttribute('glow', new THREE.BufferAttribute(glow, 1).setUsage(THREE.DynamicDrawUsage));
+geo.setAttribute('rnd', new THREE.BufferAttribute(rnds, 1));
+const mat = new THREE.ShaderMaterial({
+  uniforms: { size: { value: 3.5 }, px: { value: 1 }, time: { value: 0 }, fogc: { value: new THREE.Color('#1a2436') } },
+  vertexShader: `attribute vec3 color;attribute float glow,rnd;uniform float size,px,time;varying vec3 vc;varying float vf;
+    void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*mv;
+      gl_PointSize=size*px*(14./-mv.z)*(1.+glow*.9)*(.85+rnd*.3);
+      vc=color*(1.+glow*1.1)+glow*vec3(.25,.22,.3); vf=clamp((-mv.z-11.)/12.,0.,.7); }`,
+  fragmentShader: `uniform vec3 fogc;varying vec3 vc;varying float vf; void main(){ gl_FragColor=vec4(mix(vc,fogc,vf),1.); }`   // square pixels: no rounding
+});
+const tree = new THREE.Points(geo, mat); tree.frustumCulled = false;
+const stage = new THREE.Group(); stage.add(tree); scene.add(stage);
+// loose petals and dust in the air, drifting; they belong to no shape
+const DUST = small ? 260 : 520, dp = new Float32Array(DUST * 3), dc = new Float32Array(DUST * 3), dg = new Float32Array(DUST), dr = new Float32Array(DUST);
+for (let i = 0; i < DUST; i++){ dp.set([(rnd() - .5) * 22, (rnd() - .5) * 12, (rnd() - .5) * 8 - 1], i * 3); const k = rnd(); const c = new THREE.Color(k < .55 ? '#f7c2d6' : '#9fb0d0').multiplyScalar(.5 + rnd() * .5); dc.set([c.r, c.g, c.b], i * 3); dr[i] = rnd(); }
+const dgeo = new THREE.BufferGeometry(); dgeo.setAttribute('position', new THREE.BufferAttribute(dp, 3).setUsage(THREE.DynamicDrawUsage)); dgeo.setAttribute('color', new THREE.BufferAttribute(dc, 3)); dgeo.setAttribute('glow', new THREE.BufferAttribute(dg, 1)); dgeo.setAttribute('rnd', new THREE.BufferAttribute(dr, 1));
+const dustMat = mat.clone(); dustMat.blending = THREE.AdditiveBlending; dustMat.depthWrite = false; dustMat.transparent = true; dustMat.uniforms = mat.uniforms;   // light, never a dark speck on the tree
+const dust = new THREE.Points(dgeo, dustMat); dust.frustumCulled = false; scene.add(dust);
+
+/* ---------- layout ---------- */
+let wide = true;
+function size(){ const w = innerWidth, h = innerHeight; wide = w >= 760; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); mat.uniforms.px.value = renderer.getPixelRatio() * Math.min(1.25, h / 820);
+  const d = camera.position.z - back.position.z, vh = 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); back.scale.set(Math.max(vh * camera.aspect, vh * 1.6), Math.max(vh, vh * camera.aspect / 1.6), 1);
+  stage.position.set(wide ? 2.2 : 0, wide ? 0 : 1.6, 0); stage.scale.setScalar(wide ? 1 : .62); }
+size(); addEventListener('resize', size);
+
+/* ---------- input: the hand scatters, a click blows harder, a drag turns the tree ---------- */
+const hand = { x: 0, y: 0, on: false, burst: 0 }; let drag = null, spin = 0, spinV = 0;
+const toNdc = e => { hand.x = e.clientX / innerWidth * 2 - 1; hand.y = -(e.clientY / innerHeight) * 2 + 1; hand.on = true; };
+addEventListener('pointermove', e => { toNdc(e); if (drag !== null){ spinV = (e.clientX - drag) * .006; spin += spinV; drag = e.clientX; } }, { passive: true });
+addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; toNdc(e); drag = e.clientX; hand.burst = 1; }, { passive: true });
+addEventListener('pointerup', () => { drag = null; }); document.addEventListener('pointerleave', () => { hand.on = false; drag = null; });
+addEventListener('touchmove', e => { if (e.touches[0]) toNdc(e.touches[0]); }, { passive: true });
+addEventListener('touchend', () => { hand.on = false; }, { passive: true });
+
+/* scroll: the pixels leave one shape and gather into the next */
+let shape = 0; const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) setShape(+en.target.dataset.shape); }), { threshold: .5 });
+document.querySelectorAll('[data-shape]').forEach(s => io.observe(s));
+function setShape(k){ if (k === shape) return; shape = k; for (let i = 0; i < N; i++){ delay[i] = reduce ? 0 : rnds[i] * .9; const a = rnds[i] * 6.283;
+  if (!reduce){ vel[i * 3] += Math.cos(a) * .8; vel[i * 3 + 1] += 1.2 + rnds[i]; vel[i * 3 + 2] += Math.sin(a) * .8; } } }   // they lift off first, then fly to their places
+
+/* ---------- the loop ---------- */
+const mvp = new THREE.Matrix4(); let prev = performance.now(), T = 0, visible = true;
+document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible){ prev = performance.now(); requestAnimationFrame(frame); } });
+function frame(now){
+  if (!visible) return;
+  const dt = Math.min((now - prev) / 1000, .05); prev = now; T += dt;
+  if (drag === null){ spinV *= Math.pow(.05, dt); spin += spinV + (reduce ? 0 : dt * .06); }
+  stage.rotation.y = spin * (shape === 0 ? 1 : .35) + (shape === 0 ? 0 : Math.sin(T * .3) * .15);
+  stage.updateMatrixWorld(); camera.updateMatrixWorld(); mvp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(tree.matrixWorld);
+  const m = mvp.elements, aspect = camera.aspect, S = shapes[shape], P = S.P, C = S.C;
+  const R = (hand.burst ? .2 : .085) * (wide ? 1 : 1.6), R2 = R * R, push = hand.burst ? 7 : 2.6, cy = Math.cos(stage.rotation.y), sy = Math.sin(stage.rotation.y), inv = 1 / stage.scale.x;
+  const kHome = reduce ? 40 : 7, damp = Math.pow(.06, dt), dampFree = Math.pow(.55, dt), cs = reduce ? 1 : Math.min(1, dt * 2.5);
+  for (let i = 0; i < N; i++){
+    const ix = i * 3, iy = ix + 1, iz = ix + 2; let x = pos[ix], y = pos[iy], z = pos[iz];
+    // where is this pixel on screen?
+    if (hand.on){ const w = m[3] * x + m[7] * y + m[11] * z + m[15], sx = (m[0] * x + m[4] * y + m[8] * z + m[12]) / w, sy2 = (m[1] * x + m[5] * y + m[9] * z + m[13]) / w;
+      const dx = (sx - hand.x) * aspect, dy = sy2 - hand.y, d2 = dx * dx + dy * dy;
+      if (d2 < R2){ const d = Math.sqrt(d2) + 1e-4, f = (1 - d / R) * push * inv, wx = dx / d * f, wy = dy / d * f + f * .6, wz = (rnds[i] - .3) * f * 1.6;   // away from the hand and up, never down
+        vel[ix] += wx * cy - wz * sy; vel[iy] += wy; vel[iz] += wx * sy + wz * cy; free[i] = 1.4 + rnds[i] * 1.6; } }
+    let k = kHome, dmp = damp;
+    if (free[i] > 0){ free[i] -= dt; k = .25; dmp = dampFree; vel[iy] += dt * .35; }                       // loose: almost no pull, no gravity, a slow rise
+    if (delay[i] > 0){ delay[i] -= dt; k = .4; }
+    const tx = P[ix], ty = P[iy], tz = P[iz];
+    let vx = (vel[ix] + (tx - x) * k * dt) * dmp, vy = (vel[iy] + (ty - y) * k * dt) * dmp, vz = (vel[iz] + (tz - z) * k * dt) * dmp;
+    if (!reduce && free[i] <= 0){ const b = Math.sin(T * 1.3 + rnds[i] * 40) * .0009; vx += b; vy += b * .7; }    // alive even at rest
+    vel[ix] = vx; vel[iy] = vy; vel[iz] = vz; pos[ix] = x + vx * dt * 6; pos[iy] = y + vy * dt * 6; pos[iz] = z + vz * dt * 6;
+    if (reduce && free[i] <= 0 && delay[i] <= 0){ pos[ix] = tx; pos[iy] = ty; pos[iz] = tz; }
+    col[ix] += (C[ix] - col[ix]) * cs; col[iy] += (C[iy] - col[iy]) * cs; col[iz] += (C[iz] - col[iz]) * cs;
+    glow[i] += ((free[i] > 0 ? 1 : 0) - glow[i]) * Math.min(1, dt * 3);
+  }
+  hand.burst = 0;
+  geo.attributes.position.needsUpdate = geo.attributes.color.needsUpdate = geo.attributes.glow.needsUpdate = true;
+  if (!reduce){ for (let i = 0; i < DUST; i++){ const ix = i * 3; dp[ix] += Math.sin(T * .4 + dr[i] * 20) * dt * .25; dp[ix + 1] += (dr[i] < .55 ? -.18 : .12) * dt; if (dp[ix + 1] < -6) dp[ix + 1] = 6; if (dp[ix + 1] > 6) dp[ix + 1] = -6; } dgeo.attributes.position.needsUpdate = true;
+    puffs.forEach(p => { p.position.x += p.userData.v * dt; if (p.position.x > 13) p.position.x = -13; });
+    shafts.forEach((s, i) => { s.material.opacity = s.userData.a * (.75 + .25 * Math.sin(T * .3 + i * 2)); }); }
+  mat.uniforms.time.value = T;
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }

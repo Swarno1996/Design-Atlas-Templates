@@ -9,7 +9,7 @@
     "glass",
     "spiral"
    ],
-   "effect": "One big twisted crystal stands in the middle of the page, bending and splitting the light behind it. It rises and sinks as you scroll. Round it, on a glass ring, hang the pages as panes of glass: each scroll turns the carousel and brings the next pane to the front, where it swings, faces you and settles.",
+   "effect": "One big twisted crystal, zoned in colour from a violet foot through blue, sea green and honey to a rose tip, stands in the middle of the page, bending and splitting the light behind it. It rises and sinks as you scroll. Round it, on a glass ring, hang the pages as panes of glass: each scroll turns the carousel and brings the next pane to the front, where it swings, faces you and settles.",
    "words_from": "Given as an effect: a page like a crystal glass spiral, each section hanging from the glass.",
    "subject": "a glass museum's exhibition",
    "summary": "An exhibition page for a glass museum. A faceted crystal twice your height turns in the middle of the page, and the works hang round it on a glass ring like a carousel.",
@@ -17,7 +17,7 @@
    "job": "See the works, plan a visit",
    "signature": "A central crystal that rises and sinks with scroll, with the pages turning round it as glass panes",
    "faces": "Newsreader (titles), Work Sans (text)",
-   "palette": "Dusk blue, violet, ember orange, frost white",
+   "palette": "Dusk blue, violet, ember orange, frost white, and the crystal's zones: violet, blue, sea green, honey, rose",
    "thirdparty": "three.js 0.187.0, vendored in `vendor/three` and checked (no dependencies, npm audit 0 vulnerabilities); everything else hand written; fonts self hosted (OFL).",
    "purpose": "Persuade. A visitor walks the exhibition by scrolling and books a time.",
    "works": [
@@ -29,6 +29,10 @@
     [
      "crystal",
      "A six sided prism twisted as it rises and cut to a point, in a glass material with dispersion, so the light splits into colour"
+    ],
+    [
+     "colour",
+     "Colour zoning grown along its height, the way tourmaline and fluorite grow, with a lit core of the same colours inside that the faces split and bend"
     ],
     [
      "glass",
@@ -105,47 +109,45 @@
    "words": [
     "bas-relief"
    ],
-   "effect": "A plain white sheet lies over the whole page. Under it is a painting. Where the cursor or a finger passes, the sheet lifts and the painting rises through it in relief: thick paint lit from the side, a varnish shine, the brush strokes drifting as if wet. When you move on, the sheet settles back.",
-   "words_from": "Given as an effect: a painting under a white sheet; hovering reveals that part in 3D, like ceramic coming to life.",
-   "subject": "an exhibition opening",
-   "summary": "An exhibition reveal: four public domain paintings wait under dust sheets until opening night, and the visitor lifts the sheet with their hand.",
-   "mode": "Persuade, event and reveal",
-   "job": "See the paintings, reserve a place for opening night",
-   "signature": "A white sheet over a painting that lifts under the pointer, showing the paint in lit relief, moving",
-   "faces": "Young Serif (titles), Karla (text)",
-   "palette": "Sheet white, ink, ultramarine; the paintings bring their own colour",
+   "effect": "The page is a white plaster wall. As each section arrives, flowers, leaves and moths swell out of the flat wall the way a cast fills its mould: first a faint imprint, then the full relief, lit from the side so every petal throws a soft shadow. Near the hand they lift further into the light and their petals open a little.",
+   "words_from": "Given as an effect, with a reference: half the screen is a blank 3D plaster wall where pictures rise from the mould (Immersive Garden's site was the reference he sent).",
+   "subject": "a plaster casting studio",
+   "summary": "A plaster studio's page that is itself a cast wall: sprays of roses, a peony garland and a moth frieze rise out of the plaster as you scroll, and lift toward your hand.",
+   "mode": "Persuade, studio and portfolio",
+   "job": "See the studio's work, commission a piece",
+   "signature": "Real modelled plaster flowers that swell out of a flat wall per section and lift toward the hand",
+   "faces": "Libre Caslon Text (titles), Karla (text)",
+   "palette": "Plaster grey white, soft shadow, ink",
    "thirdparty": "three.js 0.187.0, vendored in `vendor/three` and checked (no dependencies, npm audit 0 vulnerabilities); everything else hand written; fonts self hosted (OFL).",
-   "purpose": "Persuade. A visitor discovers the paintings and reserves a place for the opening, when the sheets come off.",
+   "purpose": "Persuade. A client sees the studio's casts on its own plaster wall and commissions a piece.",
    "works": [
-    "Van Gogh, The Starry Night (1889)",
-    "Hokusai, The Great Wave off Kanagawa (about 1831)",
-    "Turner, The Wreck of a Transport Ship (about 1810)",
-    "Munch, The Scream (1893)",
-    "Dust sheets over paintings during a hang"
+    "Immersive Garden studio site: a white plaster wall with flowers in relief (seen in a screen recording he sent)",
+    "Plaster ceiling roses and casts",
+    "Carved stone garlands and friezes"
    ],
    "translation": [
     [
      "bas-relief",
-     "Height from the painting's own brightness at two scales, normals from that height, a side light and a varnish highlight: the paint stands up"
+     "Flowers, leaves, stems and moths modelled as real 3D geometry (thick petals bent from spheres, tube stems, extruded wings) in a matt plaster material, against a plaster wall with a trowelled bump"
     ],
     [
-     "white sheet",
-     "A plain cloth surface with soft folds and a faint weave; no pattern on it"
+     "mould",
+     "Each piece starts flush with the wall and swells to full depth, so it rises out of the plaster rather than sliding in"
     ],
     [
-     "reveal",
-     "A mask painted by the pointer trail; it decays each frame so the sheet settles back over about three seconds"
+     "light",
+     "One low side light with soft shadows and a cool fill: the shadows carry the relief, as on a real wall"
     ],
     [
      "coming alive",
-     "Inside the reveal each stroke drifts along its own direction, and the painting swells slightly toward the pointer"
+     "Near the hand a piece lifts further and its petals open toward you, then settles back"
     ]
    ],
-   "anchor": "An opening night is the moment the sheets come off; the page lets you lift one early.",
-   "reduced": "no opening stroke and no drift in the paint; the sheet settles more slowly; the pointer still reveals.",
-   "replication": "Swap in a collection's own pictures and it is that collection's opening.",
-   "rut": "A white gallery grid of framed thumbnails.",
-   "brief": "Build: a Persuade page for an exhibition opening, so that a visitor can discover\n  the paintings and reserve a place for opening night.\nEffect: bas-relief. A plain white sheet covers the page with a painting under it;\n  the pointer lifts the sheet and the painting rises through it as lit relief,\n  its strokes moving; the sheet settles back after.\nWorks: the four paintings; dust sheets over paintings during a hang.\nNot this: a white gallery grid of thumbnails.\nMust have: hero, one section per painting with its label, opening night details.\nFloor: real pictures, plain sheet, text in HTML, touch works, reduced motion stills the paint.",
+   "anchor": "A plaster studio shows its craft best on a wall of its own plaster.",
+   "reduced": "pieces appear at full relief without the swell; no breathing; the hand still lifts them.",
+   "replication": "Model the studio's own pieces (a ceiling rose, a cornice, a frieze) and they rise from the same wall.",
+   "rut": "A white portfolio grid of product photos.",
+   "brief": "Build: a Persuade page for a plaster casting studio, so that a client can see\n  the work and commission a piece.\nEffect: bas-relief. The page is a plaster wall; per section, modelled flowers and\n  moths swell out of the flat wall like a filling mould and lift toward the hand.\nWorks: Immersive Garden's plaster wall site; ceiling roses; carved garlands.\nNot this: a portfolio grid of photos; a flat image with a brightness height map.\nMust have: hero, two works, the studio, contact.\nFloor: real geometry, text in HTML, phone placements, reduced motion shows full relief.",
    "webgl": true
   },
   {
@@ -156,13 +158,13 @@
     "video",
     "glass"
    ],
-   "effect": "The whole site is a shop window on a wet evening. Behind the glass a live scene plays: bottles turning on lit plinths, street light passing across the wall. On the glass, rain runs down in drops that act as lenses, leaving trails, and the pane mists over. Your hand wipes it clear to look in; the mist slowly returns. Scrolling walks you along the window from one bottle to the next.",
+   "effect": "The whole site is a shop window on a wet evening, and the page itself is behind the glass with the shop. Rain runs down in drops that act as lenses, the pane mists over, and the words and bottles blur away. Your hand wipes the fog and the drops clear and the website shows through; the mist slowly returns. Scrolling walks you along the window from one bottle to the next.",
    "words_from": "Given as an effect: looking through liquid glass into a video, rain on the glass, the site alive, like window shopping.",
    "subject": "a perfumery launching a new scent",
    "summary": "A product reveal through a rainy shop window: the new scent sits under its spotlight behind misted glass, and the visitor wipes the window to see it.",
    "mode": "Persuade, product reveal",
    "job": "See the new scent, reserve a bottle",
-   "signature": "A rain covered, misting window over a live 3D shop, wiped clear by the hand",
+   "signature": "A rain covered, misting window over the whole site, text included, wiped clear by the hand",
    "faces": "Bodoni Moda (gold leaf lettering), Jost (text)",
    "palette": "Wet night, warm plaster, gold leaf",
    "thirdparty": "three.js 0.187.0, vendored in `vendor/three` and checked (no dependencies, npm audit 0 vulnerabilities); everything else hand written; fonts self hosted (OFL).",
@@ -188,11 +190,11 @@
     ],
     [
      "window shopping",
-     "The hand wipes a clear patch that mists over again; scrolling moves the eye along the window to the next product"
+     "The page's text is painted into the scene behind the glass, word by word where the browser laid it out, so drops bend it and mist hides it; the hand wipes a clear patch that mists over again"
     ]
    ],
    "anchor": "A product seen through a shop window is wanted more; the page makes you wipe the glass to see it.",
-   "reduced": "no rain and no turning; the camera jumps between products; wiping still clears the mist.",
+   "reduced": "no rain and no turning; the mist stays thin so the page reads; wiping still clears it.",
    "replication": "The bottles, light and lettering are the shop's; swap the scene for a filmed one and it is another shop.",
    "rut": "A product page with a white background, a big photo and an add to cart button.",
    "brief": "Build: a Persuade page for a perfumery launching a new scent, so that a passer by\n  can see it and reserve a bottle.\nEffect: video glass. The site is a shop window on a wet evening: a live scene\n  behind the glass, rain sliding down it as lenses, mist the hand wipes clear,\n  scroll walking along the window from product to product.\nWorks: rainy shop windows; gold leaf window lettering; bottles on lit plinths.\nNot this: a white product page with a big photo.\nMust have: hero, the new scent with notes and price, two more scents, the shop.\nFloor: text in HTML on the glass; reduced motion stops the rain."
@@ -205,42 +207,46 @@
     "pixel",
     "space"
    ],
-   "effect": "A room without gravity. Hundreds of pixel cubes drift and tumble; on each section they float together into a shape about the page (the game's name, its hero, the price, the date) and bob there weightless. Run the cursor over a shape and its pixels turn over one by one: their other side spells something else.",
-   "words_from": "Given as an effect: an anti gravity space where pixels are alive and keep forming shapes about the website, and hovering reveals something else.",
-   "subject": "an indie game launch",
-   "summary": "A game launch page in zero gravity: pixels gather into the title, an astronaut, the price and the launch date, and flip over under the hand to show a second message.",
-   "mode": "Persuade, product reveal",
-   "job": "Pre-order the game, play the demo",
-   "signature": "Weightless pixel cubes that form shapes per section and flip to a hidden shape under the hand",
-   "faces": "Silkscreen (pixel titles), Atkinson Hyperlegible (text)",
-   "palette": "Air grey, ink, electric blue, coral, sun yellow",
+   "effect": "An old cherry tree stands on a mossy stone in a misty wood at night, and every part of it is a pixel: thousands of square points making bark, blossom and stone, lit by the moon. Touch it and the pixels under your hand blow away like petals, float a while without weight, glowing, then drift home. Drag to turn the tree. Scroll and the pixels lift off and gather into the next shape: a pair of cherries, a single blossom, the rings of a cut trunk.",
+   "words_from": "Given as an effect: an anti gravity space where pixels are alive, keep forming shapes about the website, and do something under the hand; with a reference he sent (mengto's Saltmere tree that turns to pixel dust on touch).",
+   "subject": "a night garden of old cherry trees",
+   "summary": "A garden's page for its flowering nights: a cherry tree made of pixels that scatters under the hand and reforms, section by section, into cherries, a blossom and tree rings.",
+   "mode": "Persuade, place and membership",
+   "job": "Learn about the garden, adopt a tree, visit when it opens",
+   "signature": "A 3D tree built from pixels that blow away under the hand like petals and gather again into each section's shape",
+   "faces": "Newsreader (titles and text), IBM Plex Mono (labels)",
+   "palette": "Night blue, mist grey, blossom pink, bark brown, cherry red",
    "thirdparty": "three.js 0.187.0, vendored in `vendor/three` and checked (no dependencies, npm audit 0 vulnerabilities); everything else hand written; fonts self hosted (OFL).",
    "webgl": true,
-   "purpose": "Persuade. A player finds out what the game is and pre-orders it or plays the demo.",
+   "purpose": "Persuade. A visitor meets the garden through one tree, adopts a tree or comes on a flowering night.",
    "works": [
-    "Pixel fonts and sprites",
-    "Objects floating in a space station",
-    "Flip dot and split flap displays that turn to change a message"
+    "mengto's Saltmere site: a blossoming 3D tree in a misty forest that scatters into pixel dust on touch (seen in a screen recording he sent)",
+    "Cherry viewing at night (yozakura)",
+    "Tree rings in a cut trunk"
    ],
    "translation": [
     [
      "pixel",
-     "Each pixel is a cube in an instanced mesh; shapes come from a pixel face and sprites placed by hand"
+     "About 30,000 square points (15,000 on phones), each with a colour baked from the moon's angle to the surface it sits on"
     ],
     [
      "space",
-     "No gravity: free cubes drift, tumble and wrap round the room; formed shapes float in on a weak spring and bob"
+     "Scattered pixels lose their weight: almost no pull home, no gravity, a slow rise and a glow, then they drift back"
+    ],
+    [
+     "forming shapes",
+     "Each section has its own shape made from the same pixels: the tree (branches grown by a recursive rule, blossom clouds at the tips, a stone), cherries, a five petal blossom, tree rings"
     ],
     [
      "reveal",
-     "Every cube has a front and a back; under the hand it turns half over and becomes the back shape's pixel, or shrinks to a speck"
+     "Moving the hand scatters what it touches; a click blows harder; a drag turns the tree"
     ]
    ],
-   "anchor": "A game about floating launches on a page where nothing stays put.",
-   "reduced": "shapes appear in place without drifting in; nothing tumbles; the hand still turns pixels over.",
-   "replication": "The shapes spell this game's own title, hero and dates.",
-   "rut": "A game launch page with a trailer embed and store buttons.",
-   "brief": "Build: a Persuade page for an indie game launch, so that a player can pre-order\n  it or play the demo.\nEffect: pixel space. An anti gravity room: pixels drift and tumble, gather into\n  shapes about each section, and turn over under the hand to show another shape.\nWorks: pixel fonts and sprites; floating objects in a station; flip dot displays.\nNot this: a trailer embed with store buttons.\nMust have: hero, the game, pre-order with price, launch date and demo.\nFloor: text in HTML; fewer pixels on phones; reduced motion skips the drift."
+   "anchor": "A garden that opens for a few nights a year, shown as blossom that blows away when you touch it.",
+   "reduced": "shapes snap into place, nothing drifts or turns by itself; the hand still scatters.",
+   "replication": "Grow the garden's own tree and its own shapes (its fruit, its leaf, its gate) from the same pixels.",
+   "rut": "A garden page with a photo slider and opening hours.",
+   "brief": "Build: a Persuade page for a night garden of old cherries, so that a visitor can\n  learn about it, adopt a tree and come when it flowers.\nEffect: pixel space. A 3D cherry tree made of pixels in a misty wood; the hand\n  scatters them like petals into weightless dust that drifts home; scroll gathers\n  them into cherries, a blossom and tree rings.\nWorks: mengto's Saltmere tree; yozakura; tree rings.\nNot this: a photo slider; pixel text cubes.\nMust have: hero with the tree, the trees, the flower, adopt, visit.\nFloor: text in HTML, fewer pixels on phones, touch scatters, reduced motion snaps shapes."
   }
  ],
  "studies": [

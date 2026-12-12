@@ -98,9 +98,21 @@ function crystalGeo(){
     const x = v.x * taper, z = v.z * taper; v.x = x * Math.cos(tw) - z * Math.sin(tw); v.z = x * Math.sin(tw) + z * Math.cos(tw);
     if (t > .99) { v.x = 0; v.z = 0; } p.setXYZ(i, v.x, v.y, v.z);
   }
+  // colour zoning, the way tourmaline and fluorite grow: a violet foot, blue and sea green through the body, honey, then a rose tip
+  const zones = ['#5a2bff', '#2a6dff', '#13b8c9', '#36d68a', '#ffd04a', '#ff7a3d', '#ff3d8b'].map(c => new THREE.Color(c)), col = new Float32Array(p.count * 3), c = new THREE.Color();
+  for (let i = 0; i < p.count; i++){
+    const t = THREE.MathUtils.clamp((p.getY(i) + H / 2) / H, 0, 1), a = Math.atan2(p.getZ(i), p.getX(i));
+    const f = THREE.MathUtils.clamp(t * 1.08 + Math.sin(a * 3 + t * 9) * .035, 0, .999) * (zones.length - 1), k = Math.floor(f);   // the bands ripple a little around the faces
+    c.copy(zones[k]).lerp(zones[k + 1], THREE.MathUtils.smoothstep(f - k, .2, .8)); col.set([c.r, c.g, c.b], i * 3);
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.computeVertexNormals(); return g;
 }
-const crystal = new THREE.Mesh(crystalGeo(), glass); scene.add(crystal);
+const gem = glass.clone(); gem.vertexColors = true; gem.iridescence = .85; gem.iridescenceThicknessMinimum = 180; gem.iridescenceThicknessMaximum = 820; gem.attenuationColor = new THREE.Color('#ffffff'); gem.attenuationDistance = 6; gem.dispersion = 8;
+const crystal = new THREE.Mesh(crystalGeo(), gem);
+// a lit core of the same colours inside it, which the faces break up and split: the crystal glows from within
+{ const coreGeo = crystalGeo(), cc = coreGeo.attributes.color; for (let i = 0; i < cc.count; i++) cc.setXYZ(i, cc.getX(i) * .95, cc.getY(i) * .95, cc.getZ(i) * .95);
+  const core = new THREE.Mesh(coreGeo, new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false })); core.scale.set(.3, .86, .3); crystal.add(core); } scene.add(crystal);
 const halo = new THREE.Mesh(new THREE.TorusGeometry(5.2, .05, 12, 160), glass); halo.rotation.x = Math.PI / 2; scene.add(halo);   // the glass ring the pages hang from
 const carousel = new THREE.Group(); scene.add(carousel);
 

@@ -5,7 +5,7 @@ If you adopt the template, keep this file next to it: Design Atlas reads it befo
 
 ## Purpose
 
-Persuade. A player finds out what the game is and pre-orders it or plays the demo.
+Persuade. A visitor meets the garden through one tree, adopts a tree or comes on a flowering night.
 
 ## Keep
 
@@ -13,13 +13,13 @@ Nothing: this was a new build. If you adapt it, list here what you want kept (la
 
 ## Words
 
-pixel, space. Given as an effect: an anti gravity space where pixels are alive and keep forming shapes about the website, and hovering reveals something else.
+pixel, space. Given as an effect: an anti gravity space where pixels are alive, keep forming shapes about the website, and do something under the hand; with a reference he sent (mengto's Saltmere tree that turns to pixel dust on touch).
 
 ## Works
 
-- Pixel fonts and sprites
-- Objects floating in a space station
-- Flip dot and split flap displays that turn to change a message
+- mengto's Saltmere site: a blossoming 3D tree in a misty forest that scatters into pixel dust on touch (seen in a screen recording he sent)
+- Cherry viewing at night (yozakura)
+- Tree rings in a cut trunk
 
 These works are where the idea started. They were drawn from knowledge of them, not opened in a browser for this build.
 
@@ -27,17 +27,18 @@ These works are where the idea started. They were drawn from knowledge of them, 
 
 | Reference | Mechanism on the page |
 |---|---|
-| pixel | Each pixel is a cube in an instanced mesh; shapes come from a pixel face and sprites placed by hand |
-| space | No gravity: free cubes drift, tumble and wrap round the room; formed shapes float in on a weak spring and bob |
-| reveal | Every cube has a front and a back; under the hand it turns half over and becomes the back shape's pixel, or shrinks to a speck |
+| pixel | About 30,000 square points (15,000 on phones), each with a colour baked from the moon's angle to the surface it sits on |
+| space | Scattered pixels lose their weight: almost no pull home, no gravity, a slow rise and a glow, then they drift back |
+| forming shapes | Each section has its own shape made from the same pixels: the tree (branches grown by a recursive rule, blossom clouds at the tips, a stone), cherries, a five petal blossom, tree rings |
+| reveal | Moving the hand scatters what it touches; a click blows harder; a drag turns the tree |
 
 ## Anchor
 
-A game about floating launches on a page where nothing stays put.
+A garden that opens for a few nights a year, shown as blossom that blows away when you touch it.
 
 ## Review
 
 - Checked in Chrome at 1440 by 900 and 390 by 844, scrolled and driven with a pointer: no console errors, no sideways scroll.
-- Reduced motion: shapes appear in place without drifting in; nothing tumbles; the hand still turns pixels over.
-- Replication test: The shapes spell this game's own title, hero and dates.
-- Not this: A game launch page with a trailer embed and store buttons.
+- Reduced motion: shapes snap into place, nothing drifts or turns by itself; the hand still scatters.
+- Replication test: Grow the garden's own tree and its own shapes (its fruit, its leaf, its gate) from the same pixels.
+- Not this: A garden page with a photo slider and opening hours.

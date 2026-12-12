@@ -6,13 +6,13 @@
 
 A product reveal through a rainy shop window: the new scent sits under its spotlight behind misted glass, and the visitor wipes the window to see it.
 
-**The effect.** The whole site is a shop window on a wet evening. Behind the glass a live scene plays: bottles turning on lit plinths, street light passing across the wall. On the glass, rain runs down in drops that act as lenses, leaving trails, and the pane mists over. Your hand wipes it clear to look in; the mist slowly returns. Scrolling walks you along the window from one bottle to the next.
+**The effect.** The whole site is a shop window on a wet evening, and the page itself is behind the glass with the shop. Rain runs down in drops that act as lenses, the pane mists over, and the words and bottles blur away. Your hand wipes the fog and the drops clear and the website shows through; the mist slowly returns. Scrolling walks you along the window from one bottle to the next.
 
 | | |
 |---|---|
 | Mode | Persuade, product reveal |
 | Visitor's job | See the new scent, reserve a bottle |
-| Signature | A rain covered, misting window over a live 3D shop, wiped clear by the hand |
+| Signature | A rain covered, misting window over the whole site, text included, wiped clear by the hand |
 | Faces | Bodoni Moda (gold leaf lettering), Jost (text) |
 | Palette | Wet night, warm plaster, gold leaf |
 | Third party code | three.js 0.187.0, vendored in `vendor/three` and checked (no dependencies, npm audit 0 vulnerabilities); everything else hand written; fonts self hosted (OFL). |
