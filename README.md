@@ -33,11 +33,12 @@ Open them in a browser; the root `index.html` is a gallery. With GitHub Pages on
 
 ## Make a new one
 
-1. Read [METHOD.md](METHOD.md): the way of working, the check every build passes before it is shown, and how reveal pages for products are built.
-2. Read [RECIPE.md](RECIPE.md). It has the brief card to fill in, the steps, and a worked example.
-3. Pick or invent an effect: [LEXICON.md](LEXICON.md) lists the built effects and single words with the mechanisms they can become.
-4. Or take a seed from [IDEAS.md](IDEAS.md): twenty combinations not built yet.
-5. Give the filled brief card to Claude with Design Atlas installed.
+1. Search the [design ledger](ledger/) with your brief: it answers with measured references, what past builds taught and the rules that apply.
+2. Read [METHOD.md](METHOD.md): the way of working, the check every build passes before it is shown, and how reveal pages for products are built.
+3. Read [RECIPE.md](RECIPE.md). It has the brief card to fill in, the steps, and a worked example.
+4. Pick or invent an effect: [LEXICON.md](LEXICON.md) lists the built effects and single words with the mechanisms they can become.
+5. Or take a seed from [IDEAS.md](IDEAS.md): twenty combinations not built yet.
+6. Give the filled brief card to Claude with Design Atlas installed.
 
 The brief card, short form:
 
@@ -49,6 +50,16 @@ Works: [real things to study]
 Not this: [the first design anyone would make]
 Must have: [sections, facts, actions]
 Floor: [constraints]
+```
+
+## The design ledger
+
+Building from nothing gives the most likely page. [ledger/](ledger/) keeps what is already known: the type of good sites measured in the browser, every build with the verdict it got, and rules drawn from both.
+
+```bash
+python3 ledger/ledger.py search "planetarium, night sky, dark, 3d"   # closest references, builds, rules
+python3 ledger/ledger.py check plan.json                              # does this type plan hold?
+python3 ledger/ledger.py verdict <build> "liked" "why"                # what the person said
 ```
 
 ## Use a template
@@ -71,6 +82,7 @@ index.html            gallery of the plates
 catalog.json          one table that the cards and the gallery are built from
 METHOD.md             the way of working, the check before showing, reveal pages for products
 RECIPE.md             the brief card and the steps
+ledger/               references, builds, rules, and the check for a type plan
 LEXICON.md            reference words and their mechanisms
 IDEAS.md              combinations not built yet
 templates/<name>/     index.html, README.md, REFERENCES.md, fonts/

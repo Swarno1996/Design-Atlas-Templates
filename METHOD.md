@@ -46,7 +46,7 @@ Show the first effect before building the rest. When feedback comes, change what
 
 ### 7. Record it
 
-Write the brief, the one line and the references into the plate's `README.md` and `REFERENCES.md`. Add any fix the check found to the list below.
+Add the build and the person's verdict to the [design ledger](ledger/), good or bad, the same day. Write the brief, the one line and the references into the plate's `README.md` and `REFERENCES.md`. Add any fix the check found to the list below.
 
 ## The check before showing
 
@@ -58,15 +58,17 @@ Before code:
 2. **One line.** What the page is made of, what scroll does, what the hand does. Where the person described it, use their words.
 3. **What it is made of.** Name the material and form. Anything sculpted, grown or a product gets real 3D geometry or real pictures, never a brightness map or a stand in.
 4. **The bar.** Name the plate it has to match in quality.
+5. **Type.** Search the [ledger](ledger/) with the brief, set the real words in two or three faces over the real picture, and run its check on the choice. A typeface picked for its story, not by looking, is the fault to expect.
+6. **Is it true there?** Ask of every effect whether it could happen in that place. Rain belongs on a shop window in the street, not on a window in space.
 
 While building:
 
-5. **Signature alone first.** Build only the effect, then stop.
-6. **Side by side.** Put a screenshot of the effect next to the reference and next to the bar plate. Write down what matches and what does not. Fix it before building the rest of the page.
+7. **Signature alone first.** Build only the effect, then stop.
+8. **Side by side.** Put a screenshot of the effect next to the reference and next to the bar plate. Write down what matches and what does not. Fix it before building the rest of the page.
 
 After:
 
-7. **The whole page**, compared again at desktop and phone width, moving.
+9. **The whole page**, compared again at desktop and phone width, moving.
 
 ### Fixes the check has found
 
@@ -74,6 +76,9 @@ After:
 - A piece that starts behind a surface pops in at the end: start it as a flat imprint and let it swell.
 - A point cloud on a solid shows its back through the gaps: put most points on the side the viewer sees.
 - Floating dust drawn normally leaves dark specks on bright shapes: let it add light.
+- Words over a busy picture get lost: lower the picture's own lights where the words stand, in the shader, instead of putting a dark box behind them.
+- A horizon placed as a share of the width climbs into the headline on a squarer screen: hold it at one height for every screen shape.
+- A scene that runs well on one machine stutters on another: time it on the visitor's kind of graphics card. First skip what is out of sight, then make still noise once as a texture, then work out glow at a quarter of the size.
 - Dark materials vanish on a night backdrop: lift their darkest value.
 - Fog meant to cover a whole site must cover its text too: paint the words into the scene behind the glass and keep the HTML in place, invisible, for links and screen readers.
 

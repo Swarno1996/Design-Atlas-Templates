@@ -14,6 +14,10 @@ video glass            a rainy shop window over a live scene; the hand wipes the
 pixel space            no gravity; pixels gather into shapes about the page and flip under the hand to show another
 ```
 
+## 0. Search the ledger
+
+`python3 ledger/ledger.py search "<the brief in a few words>"` gives the closest references with their type, what past builds taught and the rules that apply. Start from its answer, never from nothing. See [ledger/](ledger/).
+
 ## 1. Write the effect in one line
 
 Before anything else, say what the words do on screen, in three parts:

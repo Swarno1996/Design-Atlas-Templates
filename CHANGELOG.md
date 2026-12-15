@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0, 15 December 2026
+
+- New: the design ledger (`ledger/`). Seventeen references with the typeface, size, weight, spacing, buttons and place of the words (eight measured in the browser, one with only its typeface measured, eight judged by eye, each marked), builds with their verdicts, and twelve rules drawn from both. `ledger.py` searches it with a brief and checks a type plan before building; `measure.js` reads the type of any site from the console.
+- METHOD and RECIPE start from the ledger. The check before showing has two new questions: does the type hold, and could each effect happen in that place. Three new fixes: quieting a picture behind words, holding a horizon on every screen shape, and timing on the visitor's kind of graphics card.
+
 ## 0.4.1, 12 December 2026
 
 - The repo now holds only what you need to use it: the four early pages from 0.1 (Pixel Desk, Projection Room, Endpaper, Apiary) and the development notes are removed. METHOD.md keeps the way of working, the check every build passes before it is shown, and the fixes that check has found.

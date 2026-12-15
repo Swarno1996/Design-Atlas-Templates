@@ -1,0 +1,191 @@
+[
+ {
+  "id": "T1",
+  "rule": "When the picture leads, the headline is a caption to it: 3.6 to 5.5 percent of the screen's width, weight 300 to 400, spacing from 0 to -0.04 em, lines at 1.0 to 1.1.",
+  "applies": [
+   "3d",
+   "film",
+   "space",
+   "dark",
+   "neural",
+   "world",
+   "planet"
+  ],
+  "evidence": [
+   "spacex",
+   "axiom",
+   "neuralink",
+   "peachweb",
+   "vesper"
+  ],
+  "against": []
+ },
+ {
+  "id": "T2",
+  "rule": "An expressive face carries at most four words, and it must share something visible with the picture (a curve, a material, a tool). Everything longer goes to a light sans.",
+  "applies": [
+   "art",
+   "sculpture",
+   "jewellery",
+   "product",
+   "glow",
+   "space",
+   "stars",
+   "planet"
+  ],
+  "evidence": [
+   "laocoon",
+   "lumiere",
+   "soda",
+   "textura"
+  ],
+  "against": []
+ },
+ {
+  "id": "T3",
+  "rule": "Do not dress the subject in costume letters. Companies that fly to space use plain DIN and neutral sans faces, not square techno faces.",
+  "applies": [
+   "space",
+   "rocket",
+   "technology",
+   "ai",
+   "neural"
+  ],
+  "evidence": [
+   "spacex",
+   "axiom",
+   "vast",
+   "neuralink"
+  ],
+  "against": []
+ },
+ {
+  "id": "T4",
+  "rule": "Never stretch or squeeze letters to fill a measure. Use the width the face was drawn at.",
+  "applies": [
+   "*"
+  ],
+  "evidence": [
+   "spacex",
+   "axiom",
+   "neuralink",
+   "peachweb",
+   "linear"
+  ],
+  "against": []
+ },
+ {
+  "id": "T5",
+  "rule": "Type goes very large (over 7 percent of the width) only with one or two words, or on a screen with no picture.",
+  "applies": [
+   "*"
+  ],
+  "evidence": [
+   "lusion",
+   "leeward",
+   "laocoon"
+  ],
+  "against": []
+ },
+ {
+  "id": "T6",
+  "rule": "One family, or a display face plus one sans. Never three voices.",
+  "applies": [
+   "*"
+  ],
+  "evidence": [
+   "spacex",
+   "axiom",
+   "neuralink",
+   "textura",
+   "laocoon"
+  ],
+  "against": []
+ },
+ {
+  "id": "T7",
+  "rule": "Words are one colour, near white on dark. Colour stays in the picture. To stress a line, dim the others.",
+  "applies": [
+   "dark",
+   "3d",
+   "space",
+   "neural"
+  ],
+  "evidence": [
+   "spacex",
+   "axiom",
+   "neuralink",
+   "vesper",
+   "ai-studio",
+   "laocoon"
+  ],
+  "against": []
+ },
+ {
+  "id": "T8",
+  "rule": "The headline sits low left or in the empty part of the picture, never across its brightest part.",
+  "applies": [
+   "3d",
+   "film",
+   "photograph",
+   "space"
+  ],
+  "evidence": [
+   "spacex",
+   "axiom",
+   "vast",
+   "neuralink",
+   "peachweb",
+   "laocoon"
+  ],
+  "against": []
+ },
+ {
+  "id": "B1",
+  "rule": "Buttons are plain and small: one white shape with dark text, the second one outlined or only words. No bevels, no metal, no glow.",
+  "applies": [
+   "*"
+  ],
+  "evidence": [
+   "spacex",
+   "neuralink",
+   "peachweb",
+   "linear",
+   "laocoon",
+   "vesper"
+  ],
+  "against": []
+ },
+ {
+  "id": "S1",
+  "rule": "Everything on the screen must be able to exist in that place. Ask of each effect: would it be there? Rain outside a shop, yes; water on a window in space, no.",
+  "applies": [
+   "*"
+  ],
+  "evidence": [
+   "video-glass"
+  ],
+  "against": []
+ },
+ {
+  "id": "S2",
+  "rule": "Keep what was liked as it is and change only the rest. A liked picture is moved to a better place, not redrawn smaller.",
+  "applies": [
+   "*"
+  ],
+  "evidence": [],
+  "against": []
+ },
+ {
+  "id": "S3",
+  "rule": "The idea never outranks the eye. A reason for a typeface (its story, its name) does not count until it looks right over the real picture beside the references.",
+  "applies": [
+   "*"
+  ],
+  "evidence": [
+   "laocoon",
+   "axiom"
+  ],
+  "against": []
+ }
+]
