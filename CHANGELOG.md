@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1, 15 December 2026
+
+- Ledger: two new rules. Quiet the picture behind the words instead of covering it, and let the person choose the typeface on the real page.
+
 ## 0.5.0, 15 December 2026
 
 - New: the design ledger (`ledger/`). Seventeen references with the typeface, size, weight, spacing, buttons and place of the words (eight measured in the browser, one with only its typeface measured, eight judged by eye, each marked), builds with their verdicts, and twelve rules drawn from both. `ledger.py` searches it with a brief and checks a type plan before building; `measure.js` reads the type of any site from the console.

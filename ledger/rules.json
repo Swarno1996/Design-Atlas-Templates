@@ -187,5 +187,28 @@
    "axiom"
   ],
   "against": []
+ },
+ {
+  "id": "S4",
+  "rule": "Keep the words readable by quieting the picture, not by covering it: lower its own lights where the words stand, and put no dark box behind them.",
+  "applies": [
+   "3d",
+   "webgl",
+   "space",
+   "planet",
+   "particles",
+   "film"
+  ],
+  "evidence": [],
+  "against": []
+ },
+ {
+  "id": "S5",
+  "rule": "Over a strong picture, show the person two or three typefaces on the real page and let them choose. Do not choose the expressive one for them.",
+  "applies": [
+   "*"
+  ],
+  "evidence": [],
+  "against": []
  }
 ]
