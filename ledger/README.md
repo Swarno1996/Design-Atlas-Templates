@@ -1,43 +1,24 @@
-# The design ledger
+# The templates as a ledger pack
 
-What good sites really do with type, what our own builds taught, and a check to run before building. A model that starts from nothing draws the most likely page; this is the memory that stops it.
+`templates.design-ledger.json` holds the five pages of this repo as entries for a design ledger: the picture, the typefaces with their size, the motion, the colour, and what made each page work or fail on the way. Two are marked `unjudged`: they passed the check against their reference, and nobody has given them a verdict yet.
 
-| File | Holds |
-|---|---|
-| `references.json` | Sites and templates: the picture, the typefaces, size as a share of the screen, weight, spacing, buttons, where the words sit, and why it works |
-| `builds.json` | What was built here, what the person said about it, what to keep and what to avoid |
-| `rules.json` | Rules drawn from both, each with the references that show it and the builds that broke it |
-| `ledger.py` | `search`, `check`, `add`, `verdict`. Python, standard library only |
-| `measure.js` | Paste it into the browser's console on a site to read its type as drawn |
+The ledger itself is part of the [Design Atlas](https://github.com/Swarno1996/Design-Atlas) skill: how it searches, mixes, checks, records and shares is in its [ledger/README.md](https://github.com/Swarno1996/Design-Atlas/blob/main/ledger/README.md).
 
-## Before building
+## Import it
+
+With Design Atlas installed, give Claude the file and say "import this into my design ledger". Claude shows what is new before anything changes. Or, in the Design Atlas folder:
 
 ```bash
-python3 ledger/ledger.py search "planetarium, night sky, dark, 3d"
+python3 scripts/ledger.py import path/to/templates.design-ledger.json            # the plan
+python3 scripts/ledger.py import path/to/templates.design-ledger.json --write
 ```
 
-It prints the closest references with their numbers, the middle of the plain ones, the expressive option, our builds with their verdicts, and the rules that apply. Then:
+Importing it twice adds nothing, and `ledger.py forget "Design Atlas Templates"` takes it out again. The file is an ai-blueprint, so [Atlas Mapper](https://github.com/Swarno1996/Atlas-Mapper) can read it too.
 
-1. Set the real headline in two or three faces from that answer **over the real picture**. Put the closest reference beside them and look.
-2. Write the choice as a plan, like [plan.example.json](plan.example.json).
-3. Run `python3 ledger/ledger.py check plan.json`. It names every fault and the rule behind it. Fix them before building.
+## When a page is added or changed
 
-The check cannot see. A plan that holds still has to be looked at beside its references; the last line of the check asks what it was looked at beside.
-
-## After showing it
+Add it as a build with the tag `template` to the ledger it was made with, record the verdict, and write the pack again:
 
 ```bash
-python3 ledger/ledger.py add build build.json
-python3 ledger/ledger.py verdict <build id> "liked" "what the person said, in one sentence"
+python3 scripts/ledger.py share --name "Design Atlas Templates" --for others --only builds --tag template --write templates.design-ledger.json
 ```
-
-Record the verdict in the person's words, the same day, good or bad. A rejected build is the most useful entry: add it to the `against` list of the rule it broke, or write the rule it shows is missing.
-
-## Adding a reference
-
-Open the site, paste `measure.js` into the console, copy the numbers, then say what the picture is, where the words sit and why the pairing works. `seen` says how it was read:
-
-- `measured`: the numbers come from the browser.
-- `by eye`: judged from a picture. Use it for direction, not for exact sizes. The typeface named is the closest match, not a fact.
-
-Entries are facts and notes about public pages. No pictures, code or text are copied from them.

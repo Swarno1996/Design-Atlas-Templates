@@ -33,7 +33,7 @@ Open them in a browser; the root `index.html` is a gallery. With GitHub Pages on
 
 ## Make a new one
 
-1. Search the [design ledger](ledger/) with your brief: it answers with measured references, what past builds taught and the rules that apply.
+1. Let Claude search your design ledger with the brief: it answers with measured references, what past builds taught and the rules that apply. These pages come as a [ledger pack](ledger/) you can add to it.
 2. Read [METHOD.md](METHOD.md): the way of working, the check every build passes before it is shown, and how reveal pages for products are built.
 3. Read [RECIPE.md](RECIPE.md). It has the brief card to fill in, the steps, and a worked example.
 4. Pick or invent an effect: [LEXICON.md](LEXICON.md) lists the built effects and single words with the mechanisms they can become.
@@ -54,12 +54,13 @@ Floor: [constraints]
 
 ## The design ledger
 
-Building from nothing gives the most likely page. [ledger/](ledger/) keeps what is already known: the type of good sites measured in the browser, every build with the verdict it got, and rules drawn from both.
+Building from nothing gives the most likely page. The design ledger is the memory that stops it: which typefaces held with which pictures, which motion and colour went with them, what was rejected and why. It is part of the [Design Atlas](https://github.com/Swarno1996/Design-Atlas) skill, so Claude can use it wherever the skill is installed.
+
+This repo adds its five pages as a pack, [ledger/templates.design-ledger.json](ledger/templates.design-ledger.json): their type, motion, colour and what made them work. Give the file to Claude and say "import this into my design ledger", or:
 
 ```bash
-python3 ledger/ledger.py search "planetarium, night sky, dark, 3d"   # closest references, builds, rules
-python3 ledger/ledger.py check plan.json                              # does this type plan hold?
-python3 ledger/ledger.py verdict <build> "liked" "why"                # what the person said
+python3 scripts/ledger.py import templates.design-ledger.json --write     # in the Design Atlas folder
+python3 scripts/ledger.py search "planetarium, night sky, dark, 3d"
 ```
 
 ## Use a template
@@ -82,7 +83,7 @@ index.html            gallery of the plates
 catalog.json          one table that the cards and the gallery are built from
 METHOD.md             the way of working, the check before showing, reveal pages for products
 RECIPE.md             the brief card and the steps
-ledger/               references, builds, rules, and the check for a type plan
+ledger/               the five pages as a design ledger pack, to import into Design Atlas
 LEXICON.md            reference words and their mechanisms
 IDEAS.md              combinations not built yet
 templates/<name>/     index.html, README.md, REFERENCES.md, fonts/

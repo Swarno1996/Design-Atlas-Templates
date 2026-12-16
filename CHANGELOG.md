@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0, 16 December 2026
+
+- The design ledger moved into the Design Atlas skill (0.8.0), where Claude can use it without this repo. Its references and rules are the starter pack there.
+- `ledger/` now holds this repo's own knowledge as a pack: the five pages with their type, motion, colour and verdicts, ready to import into anyone's ledger.
+- METHOD, RECIPE and README point to the ledger in the skill. Wording in two REFERENCES files cleaned.
+
 ## 0.5.1, 15 December 2026
 
 - Ledger: two new rules. Quiet the picture behind the words instead of covering it, and let the person choose the typeface on the real page.

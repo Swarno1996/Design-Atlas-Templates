@@ -13,11 +13,11 @@ Nothing: this was a new build. If you adapt it, list here what you want kept (la
 
 ## Words
 
-bas-relief. Given as an effect, with a reference: half the screen is a blank 3D plaster wall where pictures rise from the mould (Immersive Garden's site was the reference he sent).
+bas-relief. Given as an effect, with a reference: half the screen is a blank 3D plaster wall where pictures rise from the mould (Immersive Garden's site was the reference).
 
 ## Works
 
-- Immersive Garden studio site: a white plaster wall with flowers in relief (seen in a screen recording he sent)
+- Immersive Garden studio site: a white plaster wall with flowers in relief (seen in a screen recording)
 - Plaster ceiling roses and casts
 - Carved stone garlands and friezes
 

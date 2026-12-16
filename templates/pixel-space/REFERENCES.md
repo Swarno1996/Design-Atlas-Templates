@@ -13,11 +13,11 @@ Nothing: this was a new build. If you adapt it, list here what you want kept (la
 
 ## Words
 
-pixel, space. Given as an effect: an anti gravity space where pixels are alive, keep forming shapes about the website, and do something under the hand; with a reference he sent (mengto's Saltmere tree that turns to pixel dust on touch).
+pixel, space. Given as an effect: an anti gravity space where pixels are alive, keep forming shapes about the website, and do something under the hand; with a reference (mengto's Saltmere tree that turns to pixel dust on touch).
 
 ## Works
 
-- mengto's Saltmere site: a blossoming 3D tree in a misty forest that scatters into pixel dust on touch (seen in a screen recording he sent)
+- mengto's Saltmere site: a blossoming 3D tree in a misty forest that scatters into pixel dust on touch (seen in a screen recording)
 - Cherry viewing at night (yozakura)
 - Tree rings in a cut trunk
 

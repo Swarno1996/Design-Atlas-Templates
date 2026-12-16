@@ -16,7 +16,7 @@ pixel space            no gravity; pixels gather into shapes about the page and 
 
 ## 0. Search the ledger
 
-`python3 ledger/ledger.py search "<the brief in a few words>"` gives the closest references with their type, what past builds taught and the rules that apply. Start from its answer, never from nothing. See [ledger/](ledger/).
+The design ledger of Design Atlas (`scripts/ledger.py search "<the brief in a few words>"` in its folder) gives the closest references with their type, what past builds taught and the rules that apply. Start from its answer, never from nothing. `mix` joins parts that held in different designs into something new. The pages of this repo come as a pack for it: [ledger/](ledger/).
 
 ## 1. Write the effect in one line
 

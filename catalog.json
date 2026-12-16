@@ -110,7 +110,7 @@
     "bas-relief"
    ],
    "effect": "The page is a white plaster wall. As each section arrives, flowers, leaves and moths swell out of the flat wall the way a cast fills its mould: first a faint imprint, then the full relief, lit from the side so every petal throws a soft shadow. Near the hand they lift further into the light and their petals open a little.",
-   "words_from": "Given as an effect, with a reference: half the screen is a blank 3D plaster wall where pictures rise from the mould (Immersive Garden's site was the reference he sent).",
+   "words_from": "Given as an effect, with a reference: half the screen is a blank 3D plaster wall where pictures rise from the mould (Immersive Garden's site was the reference).",
    "subject": "a plaster casting studio",
    "summary": "A plaster studio's page that is itself a cast wall: sprays of roses, a peony garland and a moth frieze rise out of the plaster as you scroll, and lift toward your hand.",
    "mode": "Persuade, studio and portfolio",
@@ -121,7 +121,7 @@
    "thirdparty": "three.js 0.187.0, vendored in `vendor/three` and checked (no dependencies, npm audit 0 vulnerabilities); everything else hand written; fonts self hosted (OFL).",
    "purpose": "Persuade. A client sees the studio's casts on its own plaster wall and commissions a piece.",
    "works": [
-    "Immersive Garden studio site: a white plaster wall with flowers in relief (seen in a screen recording he sent)",
+    "Immersive Garden studio site: a white plaster wall with flowers in relief (seen in a screen recording)",
     "Plaster ceiling roses and casts",
     "Carved stone garlands and friezes"
    ],
@@ -208,7 +208,7 @@
     "space"
    ],
    "effect": "An old cherry tree stands on a mossy stone in a misty wood at night, and every part of it is a pixel: thousands of square points making bark, blossom and stone, lit by the moon. Touch it and the pixels under your hand blow away like petals, float a while without weight, glowing, then drift home. Drag to turn the tree. Scroll and the pixels lift off and gather into the next shape: a pair of cherries, a single blossom, the rings of a cut trunk.",
-   "words_from": "Given as an effect: an anti gravity space where pixels are alive, keep forming shapes about the website, and do something under the hand; with a reference he sent (mengto's Saltmere tree that turns to pixel dust on touch).",
+   "words_from": "Given as an effect: an anti gravity space where pixels are alive, keep forming shapes about the website, and do something under the hand; with a reference (mengto's Saltmere tree that turns to pixel dust on touch).",
    "subject": "a night garden of old cherry trees",
    "summary": "A garden's page for its flowering nights: a cherry tree made of pixels that scatters under the hand and reforms, section by section, into cherries, a blossom and tree rings.",
    "mode": "Persuade, place and membership",
@@ -220,7 +220,7 @@
    "webgl": true,
    "purpose": "Persuade. A visitor meets the garden through one tree, adopts a tree or comes on a flowering night.",
    "works": [
-    "mengto's Saltmere site: a blossoming 3D tree in a misty forest that scatters into pixel dust on touch (seen in a screen recording he sent)",
+    "mengto's Saltmere site: a blossoming 3D tree in a misty forest that scatters into pixel dust on touch (seen in a screen recording)",
     "Cherry viewing at night (yozakura)",
     "Tree rings in a cut trunk"
    ],

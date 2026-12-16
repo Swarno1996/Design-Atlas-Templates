@@ -46,7 +46,7 @@ Show the first effect before building the rest. When feedback comes, change what
 
 ### 7. Record it
 
-Add the build and the person's verdict to the [design ledger](ledger/), good or bad, the same day. Write the brief, the one line and the references into the plate's `README.md` and `REFERENCES.md`. Add any fix the check found to the list below.
+Record the build and the person's verdict in the design ledger (Design Atlas, module 13), good or bad, part by part, the same day. Write the brief, the one line and the references into the plate's `README.md` and `REFERENCES.md`. Add any fix the check found to the list below.
 
 ## The check before showing
 
@@ -58,7 +58,7 @@ Before code:
 2. **One line.** What the page is made of, what scroll does, what the hand does. Where the person described it, use their words.
 3. **What it is made of.** Name the material and form. Anything sculpted, grown or a product gets real 3D geometry or real pictures, never a brightness map or a stand in.
 4. **The bar.** Name the plate it has to match in quality.
-5. **Type.** Search the [ledger](ledger/) with the brief, set the real words in two or three faces over the real picture, and run its check on the choice. A typeface picked for its story, not by looking, is the fault to expect.
+5. **Type.** Search the design ledger with the brief, set the real words in two or three faces over the real picture, and run its check on the choice. A typeface picked for its story, not by looking, is the fault to expect.
 6. **Is it true there?** Ask of every effect whether it could happen in that place. Rain belongs on a shop window in the street, not on a window in space.
 
 While building:

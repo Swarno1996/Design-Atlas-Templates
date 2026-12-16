@@ -1,0 +1,410 @@
+{
+ "format": "ai-blueprint",
+ "version": "1.0",
+ "id": "bp_design_ledger_20261216",
+ "created": "2026-12-16T19:16:37Z",
+ "title": "Design Atlas Templates",
+ "ledger_pack": {
+  "version": 1,
+  "type": "design-ledger",
+  "name": "Design Atlas Templates",
+  "for": "others",
+  "ledger_id": "dl_5c71e2a9",
+  "licence": "MIT",
+  "note": "The five pages of the Design-Atlas-Templates repo, with their type, motion and verdicts.",
+  "checksum": "f58b2ab2f44f793d636c2bdc5693fe8ba25fbd2f5e6a3b8560c44eaf7aff7027"
+ },
+ "source": {
+  "system": "design-ledger",
+  "account_label": "Design Atlas Templates",
+  "surfaces": [
+   "ledger"
+  ]
+ },
+ "scope": {
+  "included": [
+   "design-ledger/*"
+  ],
+  "excluded": [],
+  "gaps": []
+ },
+ "nodes": [
+  {
+   "id": "k_7f07323d93fe",
+   "kind": "casebook",
+   "domain": "design-ledger/build/dl_5c71e2a9",
+   "title": "Planetarium page where every picture is made of particles on springs",
+   "body": "Planetarium page where every picture is made of particles on springs. Tags: 3d, dark, particles, place, planet, space, stars, template. picture (liked): particles, Saturn, the Moon, a galaxy and a dome, up to 32,000 particles.  title: techno sans, Michroma, 3.6vw, weight 400, lines 1.14, 7 words.  text: neutral sans, Red Hat Text.  motion (liked): scatter and return, the hand scatters the particles and springs bring them home; scroll flies them into the next picture.  colour: dark, one accent, night, gold, star blue. Verdict: liked. Real physics: the particles scatter under the hand and come home.",
+   "confidence": "stated",
+   "sensitivity": "internal",
+   "provenance": [
+    {
+     "type": "session",
+     "ref": "design-ledger dl_5c71e2a9",
+     "date": "2026-12"
+    }
+   ],
+   "author": "dl_5c71e2a9",
+   "local": "particle-scatter",
+   "updated": "2026-12-16T19:14:29Z",
+   "data": {
+    "what": "Planetarium page where every picture is made of particles on springs",
+    "tags": [
+     "3d",
+     "dark",
+     "particles",
+     "place",
+     "planet",
+     "space",
+     "stars",
+     "template"
+    ],
+    "parts": {
+     "picture": {
+      "kind": "particles",
+      "is": "Saturn, the Moon, a galaxy and a dome, up to 32,000 particles",
+      "verdict": "liked"
+     },
+     "title": {
+      "kind": "techno sans",
+      "is": "Michroma",
+      "vw": 3.6,
+      "weight": 400,
+      "line_height": 1.14,
+      "words": 7
+     },
+     "text": {
+      "kind": "neutral sans",
+      "is": "Red Hat Text"
+     },
+     "motion": {
+      "kind": "scatter and return",
+      "is": "the hand scatters the particles and springs bring them home; scroll flies them into the next picture",
+      "verdict": "liked"
+     },
+     "colour": {
+      "kind": "dark, one accent",
+      "is": "night, gold, star blue"
+     }
+    },
+    "verdict": "liked",
+    "because": "Real physics: the particles scatter under the hand and come home.",
+    "date": "2026-12-11",
+    "keep": "Simulated motion as the core of the page",
+    "type": "build",
+    "key": "particle-scatter"
+   }
+  },
+  {
+   "id": "k_05889a9e4dd9",
+   "kind": "casebook",
+   "domain": "design-ledger/build/dl_5c71e2a9",
+   "title": "Glass museum page, with the sections hung round one turning crystal",
+   "body": "Glass museum page, with the sections hung round one turning crystal. Tags: 3d, art, crystal, dark, glass, museum, place, template. picture (liked): 3d object, one tall twisted crystal that bends and splits the light.  title: classical serif, Newsreader, 7vw, weight 400, spacing -0.02em, lines 1.02, 2 words.  text: humanist sans, Work Sans.  motion (liked): carousel turn, scroll turns a ring of glass panes, each swings and settles.  colour (liked): colour from the material, the crystal runs from violet through blue, green and honey to rose. Verdict: liked. A real material that bends light, and colour that belongs to it.",
+   "confidence": "stated",
+   "sensitivity": "internal",
+   "provenance": [
+    {
+     "type": "session",
+     "ref": "design-ledger dl_5c71e2a9",
+     "date": "2026-12"
+    }
+   ],
+   "author": "dl_5c71e2a9",
+   "local": "crystal-glass-spiral",
+   "updated": "2026-12-16T19:14:29Z",
+   "data": {
+    "what": "Glass museum page, with the sections hung round one turning crystal",
+    "tags": [
+     "3d",
+     "art",
+     "crystal",
+     "dark",
+     "glass",
+     "museum",
+     "place",
+     "template"
+    ],
+    "parts": {
+     "picture": {
+      "kind": "3d object",
+      "is": "one tall twisted crystal that bends and splits the light",
+      "verdict": "liked"
+     },
+     "title": {
+      "kind": "classical serif",
+      "is": "Newsreader",
+      "vw": 7.0,
+      "weight": 400,
+      "track_em": -0.02,
+      "line_height": 1.02,
+      "words": 2
+     },
+     "text": {
+      "kind": "humanist sans",
+      "is": "Work Sans"
+     },
+     "motion": {
+      "kind": "carousel turn",
+      "is": "scroll turns a ring of glass panes, each swings and settles",
+      "verdict": "liked"
+     },
+     "colour": {
+      "kind": "colour from the material",
+      "is": "the crystal runs from violet through blue, green and honey to rose",
+      "verdict": "liked"
+     }
+    },
+    "verdict": "liked",
+    "because": "A real material that bends light, and colour that belongs to it.",
+    "date": "2026-12-12",
+    "keep": "Material first, quiet text beside it",
+    "type": "build",
+    "key": "crystal-glass-spiral"
+   }
+  },
+  {
+   "id": "k_3cad5810f383",
+   "kind": "casebook",
+   "domain": "design-ledger/build/dl_5c71e2a9",
+   "title": "Perfumery page seen through a rainy, misted shop window",
+   "body": "Perfumery page seen through a rainy, misted shop window. Tags: 3d, dark, glass, perfume, product, rain, shop, template, window. picture (liked): 3d world, a lit shop behind wet glass, on a wet evening.  title: high contrast serif, Bodoni Moda, as gold leaf lettering on the pane, 9vw, weight 400, spacing 0.02em, lines 1, 1 words.  text: geometric sans, Jost.  motion (liked): wipe clear, the hand wipes the mist and the drops, and the mist returns.  colour: dark, one accent, wet night, warm plaster, gold leaf. Verdict: liked. The rain belongs to the street outside a shop, and the hand wipes the pane.",
+   "confidence": "stated",
+   "sensitivity": "internal",
+   "provenance": [
+    {
+     "type": "session",
+     "ref": "design-ledger dl_5c71e2a9",
+     "date": "2026-12"
+    }
+   ],
+   "author": "dl_5c71e2a9",
+   "local": "video-glass",
+   "updated": "2026-12-16T19:14:29Z",
+   "data": {
+    "what": "Perfumery page seen through a rainy, misted shop window",
+    "tags": [
+     "3d",
+     "dark",
+     "glass",
+     "perfume",
+     "product",
+     "rain",
+     "shop",
+     "template",
+     "window"
+    ],
+    "parts": {
+     "picture": {
+      "kind": "3d world",
+      "is": "a lit shop behind wet glass, on a wet evening",
+      "verdict": "liked"
+     },
+     "title": {
+      "kind": "high contrast serif",
+      "is": "Bodoni Moda, as gold leaf lettering on the pane",
+      "vw": 9.0,
+      "weight": 400,
+      "track_em": 0.02,
+      "line_height": 1.0,
+      "words": 1
+     },
+     "text": {
+      "kind": "geometric sans",
+      "is": "Jost"
+     },
+     "motion": {
+      "kind": "wipe clear",
+      "is": "the hand wipes the mist and the drops, and the mist returns",
+      "verdict": "liked"
+     },
+     "colour": {
+      "kind": "dark, one accent",
+      "is": "wet night, warm plaster, gold leaf"
+     }
+    },
+    "verdict": "liked",
+    "because": "The rain belongs to the street outside a shop, and the hand wipes the pane.",
+    "date": "2026-12-12",
+    "keep": "An effect that belongs to the place",
+    "type": "build",
+    "key": "video-glass"
+   }
+  },
+  {
+   "id": "k_dc73c9f19df1",
+   "kind": "casebook",
+   "domain": "design-ledger/build/dl_5c71e2a9",
+   "title": "Plaster casting studio page, with modelled flowers rising out of the wall",
+   "body": "Plaster casting studio page, with modelled flowers rising out of the wall. Tags: 3d, art, flowers, light, plaster, sculpture, studio, template. picture: 3d world, a plaster wall with modelled roses, peonies and moths under one low light.  title: classical serif, Libre Caslon Text, 2vw, weight 400, lines 1.15, 4 words.  text: humanist sans, Karla.  motion: rise from surface, flowers swell out of the flat wall like a filling mould and lift toward the hand.  colour: light, plain, plaster grey white, soft shadow, ink.  buttons: text link. Verdict: unjudged. It passed the side by side check with its reference once the flowers were modelled as real shapes.",
+   "confidence": "stated",
+   "sensitivity": "internal",
+   "provenance": [
+    {
+     "type": "session",
+     "ref": "design-ledger dl_5c71e2a9",
+     "date": "2026-12"
+    }
+   ],
+   "author": "dl_5c71e2a9",
+   "local": "bas-relief",
+   "updated": "2026-12-16T19:14:29Z",
+   "data": {
+    "what": "Plaster casting studio page, with modelled flowers rising out of the wall",
+    "tags": [
+     "3d",
+     "art",
+     "flowers",
+     "light",
+     "plaster",
+     "sculpture",
+     "studio",
+     "template"
+    ],
+    "parts": {
+     "picture": {
+      "kind": "3d world",
+      "is": "a plaster wall with modelled roses, peonies and moths under one low light"
+     },
+     "title": {
+      "kind": "classical serif",
+      "is": "Libre Caslon Text",
+      "vw": 2.0,
+      "weight": 400,
+      "line_height": 1.15,
+      "words": 4
+     },
+     "text": {
+      "kind": "humanist sans",
+      "is": "Karla"
+     },
+     "motion": {
+      "kind": "rise from surface",
+      "is": "flowers swell out of the flat wall like a filling mould and lift toward the hand"
+     },
+     "colour": {
+      "kind": "light, plain",
+      "is": "plaster grey white, soft shadow, ink"
+     },
+     "buttons": {
+      "kind": "text link"
+     }
+    },
+    "verdict": "unjudged",
+    "because": "It passed the side by side check with its reference once the flowers were modelled as real shapes.",
+    "date": "2026-12-12",
+    "keep": "Modelled form under one low light",
+    "avoid": "Depth faked from a picture's brightness",
+    "type": "build",
+    "key": "bas-relief"
+   }
+  },
+  {
+   "id": "k_6cf3d1aab730",
+   "kind": "casebook",
+   "domain": "design-ledger/build/dl_5c71e2a9",
+   "title": "Night garden page, with an old cherry tree made of pixels",
+   "body": "Night garden page, with an old cherry tree made of pixels. Tags: 3d, dark, garden, nature, night, particles, pixels, place, template, tree. picture: particles, a cherry tree of 30,000 pixels in a misty wood.  title: classical serif, Newsreader, 6.4vw, weight 400, spacing -0.01em, lines 1.02, 4 words.  text: classical serif, Newsreader, with IBM Plex Mono for labels.  motion: scatter and return, pixels blow away like petals, float and drift home; scroll gathers them into the next shape.  colour: dark, colour in the picture, night blue, mist grey, blossom pink. Verdict: unjudged. It passed the side by side check with its reference once it was a real tree that blows apart.",
+   "confidence": "stated",
+   "sensitivity": "internal",
+   "provenance": [
+    {
+     "type": "session",
+     "ref": "design-ledger dl_5c71e2a9",
+     "date": "2026-12"
+    }
+   ],
+   "author": "dl_5c71e2a9",
+   "local": "pixel-space",
+   "updated": "2026-12-16T19:14:29Z",
+   "data": {
+    "what": "Night garden page, with an old cherry tree made of pixels",
+    "tags": [
+     "3d",
+     "dark",
+     "garden",
+     "nature",
+     "night",
+     "particles",
+     "pixels",
+     "place",
+     "template",
+     "tree"
+    ],
+    "parts": {
+     "picture": {
+      "kind": "particles",
+      "is": "a cherry tree of 30,000 pixels in a misty wood"
+     },
+     "title": {
+      "kind": "classical serif",
+      "is": "Newsreader",
+      "vw": 6.4,
+      "weight": 400,
+      "track_em": -0.01,
+      "line_height": 1.02,
+      "words": 4
+     },
+     "text": {
+      "kind": "classical serif",
+      "is": "Newsreader, with IBM Plex Mono for labels"
+     },
+     "motion": {
+      "kind": "scatter and return",
+      "is": "pixels blow away like petals, float and drift home; scroll gathers them into the next shape"
+     },
+     "colour": {
+      "kind": "dark, colour in the picture",
+      "is": "night blue, mist grey, blossom pink"
+     }
+    },
+    "verdict": "unjudged",
+    "because": "It passed the side by side check with its reference once it was a real tree that blows apart.",
+    "date": "2026-12-12",
+    "keep": "A thing from the world first, then the effect",
+    "avoid": "An effect with no subject",
+    "type": "build",
+    "key": "pixel-space"
+   }
+  }
+ ],
+ "edges": [],
+ "ledger": [
+  {
+   "seq": 1,
+   "at": "2026-12-16T19:16:37Z",
+   "op": "add",
+   "node": "k_7f07323d93fe",
+   "note": "design-ledger"
+  },
+  {
+   "seq": 2,
+   "at": "2026-12-16T19:16:37Z",
+   "op": "add",
+   "node": "k_05889a9e4dd9",
+   "note": "design-ledger"
+  },
+  {
+   "seq": 3,
+   "at": "2026-12-16T19:16:37Z",
+   "op": "add",
+   "node": "k_3cad5810f383",
+   "note": "design-ledger"
+  },
+  {
+   "seq": 4,
+   "at": "2026-12-16T19:16:37Z",
+   "op": "add",
+   "node": "k_dc73c9f19df1",
+   "note": "design-ledger"
+  },
+  {
+   "seq": 5,
+   "at": "2026-12-16T19:16:37Z",
+   "op": "add",
+   "node": "k_6cf3d1aab730",
+   "note": "design-ledger"
+  }
+ ],
+ "attachments": []
+}
